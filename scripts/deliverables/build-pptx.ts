@@ -19,6 +19,7 @@ import {
   coveragePct,
   defects,
   milestoneCommit,
+  perf,
   pngSize,
   testTotals,
   timeSaved,
@@ -638,7 +639,7 @@ ${body.join("\n\n")}
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
 - **How do you know the AI code is correct?** ${testTotals.all.length} automated tests named after the requirements, ${covText} line coverage on the domain, CI, and human review of every milestone; the AI log lists the mistakes found.
 - **Is the audit log really immutable?** Yes: database triggers reject any update or delete of audit entries, and the application has no edit or delete function (NFR-07).
-- **Why SQLite?** Zero installation for an MVP and a demo; Prisma allows moving to PostgreSQL by changing the provider.
+${perf ? `- **Is it fast enough?** With ${perf.employees} employees and ${perf.tasks} tasks, the slowest page answers in ${Math.max(...perf.pages.map((x) => x.p95))} ms at the 95th percentile, against a target of 500 ms (NFR-02, \`npm run perf:check\`).\n` : ""}- **Why SQLite?** Zero installation for an MVP and a demo; Prisma allows moving to PostgreSQL by changing the provider.
 - **What about personal data (GDPR)?** Only the data the process needs is stored (name, work email, department, optional GitHub username, dates); retention would be defined with the company.
 
 ## Rehearsal guide

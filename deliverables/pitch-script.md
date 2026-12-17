@@ -99,7 +99,7 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 69 source files, 115 automated tests, 24 problems found and fixed, and an estimated 52 to 65 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 69 source files, 115 automated tests, 25 problems found and fixed, and an estimated 54 to 68 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 
@@ -131,6 +131,7 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
 - **How do you know the AI code is correct?** 115 automated tests named after the requirements, 100 % line coverage on the domain, CI, and human review of every milestone; the AI log lists the mistakes found.
 - **Is the audit log really immutable?** Yes: database triggers reject any update or delete of audit entries, and the application has no edit or delete function (NFR-07).
+- **Is it fast enough?** With 200 employees and 1423 tasks, the slowest page answers in 129 ms at the 95th percentile, against a target of 500 ms (NFR-02, `npm run perf:check`).
 - **Why SQLite?** Zero installation for an MVP and a demo; Prisma allows moving to PostgreSQL by changing the provider.
 - **What about personal data (GDPR)?** Only the data the process needs is stored (name, work email, department, optional GitHub username, dates); retention would be defined with the company.
 

@@ -1,6 +1,6 @@
 # Test results summary
 
-Generated: 2026-12-17 17:02 UTC — from the latest local runs (mock GitHub mode).
+Generated: 2026-12-17 17:27 UTC — from the latest local runs (mock GitHub mode).
 
 ## Totals
 
@@ -34,6 +34,17 @@ Generated: 2026-12-17 17:02 UTC — from the latest local runs (mock GitHub mode
 
 Serious + critical violations on key pages: **0**.
 
+## Performance (NFR-02, target p95 < 500 ms)
+
+Measured 2026-12-17 17:27 UTC with 200 employees and 1423 access tasks, 50 requests per page (production build, `npm run perf:check`).
+
+| Page | p50 (ms) | p95 (ms) | Max (ms) | Result |
+|---|---|---|---|---|
+| /dashboard | 19 | 28 | 39 | Pass |
+| /employees | 51 | 69 | 75 | Pass |
+| /tasks (open tasks, default) | 70 | 90 | 97 | Pass |
+| /tasks (all statuses) | 107 | 129 | 138 | Pass |
+
 ## Files
 
 - `vitest-results.json` — Vitest JSON report (unit + integration)
@@ -41,3 +52,4 @@ Serious + critical violations on key pages: **0**.
 - `playwright-results.json` — Playwright JSON report
 - `playwright-report/index.html` — Playwright HTML report
 - `axe-results.json` — axe results per page
+- `perf-results.json` — NFR-02 performance check

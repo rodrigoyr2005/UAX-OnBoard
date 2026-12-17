@@ -734,7 +734,7 @@ function testingReport(): Block[] {
       evidence = perf ? "`scripts/perf-check.ts`" : "Stretch goal";
       result = perf ? (perf.pages.every((x) => x.p95 < 500) ? "Pass" : "Fail") : "Not measured";
     }
-    return [id, evidence, `${passed}/${t.length}`, result];
+    return [id, evidence, t.length > 0 ? `${passed}/${t.length}` : "—", result];
   });
   const defectRows = aiLog.flatMap((e) =>
     (e.fields["Problems found and how they were fixed"] ?? "")
@@ -820,7 +820,7 @@ function testingReport(): Block[] {
     ...table("Defects and issues found and fixed", ["Milestone", "Problem and fix"], defectRows, [0.9, 5.5], 17),
     h2("6.7 Conclusion"),
     p(
-      `All ${testTotals.all.length} automated tests pass (${testTotals.unit.length} unit, ${testTotals.integration.length} integration, ${testTotals.e2e.length} end-to-end), line coverage of the domain layer is ${pct(coveragePct("lines"))} (target ≥ 80 %), and axe reports ${axeSeriousCritical} serious or critical violations on the key pages (target 0). Every functional requirement is covered by at least one automated test. Open verification items: the first CI run on \`main\` (after merge), the real-GitHub check with a token before the pitch, and the stretch performance measurement (NFR-02)${perf ? " (measured, see 5.5)" : ""}.`,
+      `All ${testTotals.all.length} automated tests pass (${testTotals.unit.length} unit, ${testTotals.integration.length} integration, ${testTotals.e2e.length} end-to-end), line coverage of the domain layer is ${pct(coveragePct("lines"))} (target ≥ 80 %), and axe reports ${axeSeriousCritical} serious or critical violations on the key pages (target 0). Every functional requirement is covered by at least one automated test. ${perf ? `The stretch performance requirement NFR-02 was measured: the worst p95 is ${Math.max(...perf.pages.map((x) => x.p95))} ms (target < 500 ms). ` : ""}Open verification items: the first CI run on \`main\` (after merge) and the real-GitHub check with a token before the pitch${perf ? "" : ", and the stretch performance measurement (NFR-02)"}.`,
     ),
   ];
 }

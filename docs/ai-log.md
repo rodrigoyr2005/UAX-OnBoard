@@ -76,3 +76,13 @@ completed by the team.
   - Consistency check across README, documentation, slides, script, diagrams and tests: same requirement IDs, team names, repository URL, demo names (Ana García, Sofía Herrera) and numbers; the backup video lasts 67 s as stated.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 6–8 hours (estimate).
+
+## 2026-12-17 — Stretch: performance seed and NFR-02 check
+
+- Task requested: performance seed and `scripts/perf-check.ts` to verify NFR-02 (with 200 employees and ~1,500 tasks, dashboard, employee list and task queue respond in < 500 ms p95 locally), with the results in the documentation.
+- What Claude Code generated: `prisma/seed-perf.ts` (`npm run seed:perf`; deterministic generator that tops the demo seed up to 200 employees in all four statuses with consistent GRANT/REVOKE tasks) and `scripts/perf-check.ts` (`npm run perf:check`; recreates a separate `perf.db`, starts the production build in mock mode, logs in with Playwright, warms up and times 50 requests per page, writes `docs/test-results/perf-results.json`). The test summary, traceability matrix, README, Word document and pitch script now include the measured results.
+- Results of the run: 200 employees and 1,423 access tasks (the generator's realistic mix gives slightly fewer than the ~1,500 of the specification); p95 between 28 ms (dashboard) and 129 ms (task queue with all statuses), all under the 500 ms target. Measured in the cloud development container, not on the team's Windows laptops.
+- Problems found and how they were fixed:
+  - The first data mix produced 1,347 tasks; the share of developers (5 systems each) and offboarded employees was increased to get closer to the target volume.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 2–3 hours (estimate).

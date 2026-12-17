@@ -56,6 +56,14 @@ const vitest = readJson<VitestReport>(path.join(OUT, "vitest-results.json"));
 const coverage = readJson<CoverageSummary>(path.join(OUT, "coverage-summary.json"));
 const playwright = readJson<PlaywrightReport>(path.join(OUT, "playwright-results.json"));
 const axe = readJson<AxeEntry[]>(path.join(OUT, "axe-results.json"));
+interface PerfReport {
+  generatedAt: string;
+  employees: number;
+  tasks: number;
+  samples: number;
+  pages: { path: string; p50: number; p95: number; max: number }[];
+}
+const perf = readJson<PerfReport>(path.join(OUT, "perf-results.json"));
 
 const byLevel = (level: string) => {
   const files =
@@ -112,6 +120,20 @@ const lines = [
     ? `Serious + critical violations on key pages: **${axe.reduce((n, a) => n + a.serious + a.critical, 0)}**.`
     : "Accessibility checks: not run.",
   "",
+  "## Performance (NFR-02, target p95 < 500 ms)",
+  "",
+  ...(perf
+    ? [
+        `Measured ${perf.generatedAt} with ${perf.employees} employees and ${perf.tasks} access tasks, ${perf.samples} requests per page (production build, \`npm run perf:check\`).`,
+        "",
+        "| Page | p50 (ms) | p95 (ms) | Max (ms) | Result |",
+        "|---|---|---|---|---|",
+        ...perf.pages.map(
+          (p) => `| ${p.path} | ${p.p50} | ${p.p95} | ${p.max} | ${p.p95 < 500 ? "Pass" : "Fail"} |`,
+        ),
+      ]
+    : ["Not measured (stretch goal)."]),
+  "",
   "## Files",
   "",
   "- `vitest-results.json` — Vitest JSON report (unit + integration)",
@@ -119,6 +141,7 @@ const lines = [
   "- `playwright-results.json` — Playwright JSON report",
   "- `playwright-report/index.html` — Playwright HTML report",
   "- `axe-results.json` — axe results per page",
+  "- `perf-results.json` — NFR-02 performance check",
   "",
 ];
 writeFileSync(path.join(OUT, "summary.md"), lines.join("\n"));

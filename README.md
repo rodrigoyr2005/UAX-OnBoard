@@ -182,6 +182,7 @@ GitHub usernames containing `fail` simulate an API error to demonstrate failure 
 | `npm run screenshots`                                   | Captures every main page into `docs/screenshots/`                                                            |
 | `npm run demo:video`                                    | Records the backup demo video to `deliverables/demo-backup.webm`                                             |
 | `npm run diagrams`                                      | Renders `docs/architecture/*.mmd` to PNG                                                                     |
+| `npm run seed:perf` · `npm run perf:check`              | Performance data (200 employees) · NFR-02 check on the production build (run `npm run build` first)          |
 | `npm run build:docx` · `npm run build:pptx`             | Regenerates the Word documentation and the pitch deck                                                        |
 
 ## Docker (one command)
@@ -199,6 +200,7 @@ start and the demo data is seeded on the first start only. Reset: `docker compos
 - **Unit** (`tests/unit`): task generation, status transitions, orphan detection, RBAC, audit events and CSV, GitHub connector and error mapping, services with in-memory repositories.
 - **Integration** (`tests/integration`): onboarding/offboarding services on a real SQLite test database with the mock connector; database-level immutability of the audit log.
 - **E2E** (`tests/e2e`, Playwright, mock mode): login and navigation per role, onboarding with GitHub automation, IT queue, offboarding, orphan alert, audit + CSV, axe accessibility checks.
+- **Performance** (NFR-02, `npm run perf:check`): 200 employees and ~1,400 tasks on the production build; p95 of the dashboard, employee list and task queue well under 500 ms (see the summary).
 
 Every test suite is named after its requirement ID. Latest results: [`docs/test-results/summary.md`](docs/test-results/summary.md).
 Requirement → code → tests: [`docs/traceability.md`](docs/traceability.md).
