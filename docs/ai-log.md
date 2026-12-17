@@ -86,3 +86,15 @@ completed by the team.
   - The first data mix produced 1,347 tasks; the share of developers (5 systems each) and offboarded employees was increased to get closer to the target volume.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 2–3 hours (estimate).
+
+## 2026-12-17 — Final review: completeness check against the course brief and polishing
+
+- Task requested: check that every deliverable of the course brief (documentation package, source code, architecture diagrams, slides, MVP) is complete and works, and improve what can be improved.
+- What Claude Code generated: a review of every page of the application (screenshots), of the Word document against the eight required documents and of the deck against the eight required pitch topics; a fix on the employee page; `scripts/ci-status.ts` (`npm run ci:status`), which records the latest CI run on `main` so the documents cite it; a new "Innovation" subsection in the business case (innovation is an evaluation criterion); regenerated screenshots, test reports, Word document and slides.
+- Problems found and how they were fixed:
+  - The employee page showed the seeded orphaned VPN revocation only as "Overdue", while the dashboard and the task queue flagged it as "Orphaned access". The page now applies the same orphan rule; an E2E assertion was added.
+  - Due dates wrapped onto two lines in the employee task tables; the column no longer wraps.
+  - The Word document and the slides still described the CI run on `main` as pending after the merge; they now read the real run (all steps passed) from `docs/test-results/ci-status.json`.
+  - The GitHub repository is private: the evaluators need to be given access (or the repository made public) to see the source code.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 2–3 hours (estimate).

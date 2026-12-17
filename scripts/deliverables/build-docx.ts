@@ -46,6 +46,8 @@ import {
   axe,
   axeSeriousCritical,
   axeTotal,
+  ci,
+  ciGreen,
   codeStats,
   commits,
   coverage,
@@ -161,7 +163,16 @@ function businessCase(): Block[] {
       "“For SMEs without an identity team, OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day — with alerts when something is forgotten and an audit trail to prove it.”",
       { italic: true, align: "center" },
     ),
-    h2("1.5 MVP scope"),
+    h2("1.5 Innovation"),
+    p("OnBoard is not a new category of product; its innovation lies in how it applies identity governance ideas to small companies and in how it was built:"),
+    ...bullets([
+      "**Focus on the access lifecycle, not on HR paperwork:** the unit of work is the access task per system, so every grant has a matching revocation when the employee leaves.",
+      "**Proactive detection of orphaned access:** a revocation still open N days after the end date becomes a red alert, instead of being discovered in an audit months later.",
+      "**Evidence by design:** the audit log is insert-only at the database level and exportable as CSV, which turns daily work into compliance evidence (ISO/IEC 27001 access control).",
+      "**Real automation with a safe fallback:** GitHub access is granted and removed through the API; failures never block the process (mock mode, readable errors, retry), and the same connector interface allows new systems.",
+      "**AI-first engineering:** the product was specified in a single document with requirement IDs and built by an AI coding agent under automated quality gates, with full traceability from requirement to test (section 8).",
+    ]),
+    h2("1.6 MVP scope"),
     ...table(
       "MVP scope",
       ["In scope (MVP)", "Out of scope (roadmap)"],
@@ -173,21 +184,21 @@ function businessCase(): Block[] {
       ],
       [1, 1],
     ),
-    h2("1.6 Success criteria"),
+    h2("1.7 Success criteria"),
     p("Status values are taken from the latest real runs (see the Testing Report, section 6)."),
     ...table(
       "Measurable success criteria and current status",
       ["#", "Criterion", "Status at the time of writing"],
       [
         ["1", "All 10 functional requirements demonstrated working in the final demo", `All 10 FRs covered by passing automated tests (${testTotals.passed}/${testTotals.all.length}); live demonstration on 21 Dec 2026`],
-        ["2", "CI pipeline green on `main`", "Pipeline defined in `.github/workflows/ci.yml`; all its steps pass locally. It runs on GitHub once the work is merged into `main`"],
+        ["2", "CI pipeline green on `main`", ciGreen && ci ? `Green: run of ${ci.date} on commit \`${ci.commit}\` (all steps passed)` : "Pipeline defined in `.github/workflows/ci.yml`; no run on `main` recorded yet"],
         ["3", "≥ 80 % line coverage on the domain layer", `${pct(coveragePct("lines"))} lines on \`src/domain\``],
         ["4", "0 serious/critical accessibility violations on key pages (axe)", `${axeSeriousCritical} serious/critical (${axeTotal} in total) on ${axe.length} page states`],
         ["5", "Pitch delivered within 10 minutes with a live demo", "Pitch scheduled for Monday 21 December 2026 (deck timed at 10:00)"],
       ],
       [0.4, 3, 3.6],
     ),
-    h2("1.7 Business model"),
+    h2("1.8 Business model"),
     p(
       "OnBoard is designed as a **SaaS subscription priced per active employee per month**. The price scales with the size of the customer, which matches the target segment (20–500 employees) and keeps the entry cost low compared with enterprise identity platforms. No exact figures are defined at this stage; the model is presented as a direction for a future business plan.",
     ),
@@ -198,7 +209,7 @@ function businessCase(): Block[] {
       "**Roadmap 4:** multi-tenant SaaS (several companies on one deployment).",
       "**Roadmap 5:** periodic access reviews (recertification campaigns).",
     ]),
-    h2("1.8 Agentic tools and skills used"),
+    h2("1.9 Agentic tools and skills used"),
     ...table(
       "Agentic tools used in the project",
       ["Tool", "Use in the project"],
@@ -724,7 +735,7 @@ function testingReport(): Block[] {
     let evidence = t.length > 0 ? `${t.length} tests (${["Unit", "Integration", "E2E"].map((l) => `${l}: ${t.filter((x) => x.level === l).length}`).join(", ")})` : "";
     if (id === "NFR-04") {
       evidence = `Coverage gate in Vitest config; ${pct(coveragePct("lines"))} lines`;
-      result = coveragePct("lines") >= 80 ? "Pass (local); CI on main pending merge" : "Fail";
+      result = coveragePct("lines") >= 80 ? (ciGreen ? "Pass (local and CI on main)" : "Pass (local); CI on main pending") : "Fail";
     }
     if (id === "NFR-06") {
       evidence = "Docker image built and container smoke-tested (login + orphan alert); `npm run setup` + `npm run dev`";
@@ -807,10 +818,18 @@ function testingReport(): Block[] {
       axe.map((a) => [a.page, String(a.violations), String(a.serious), String(a.critical)]),
       [2, 1, 1, 1],
     ),
-    p(
-      "**CI status.** The workflow `.github/workflows/ci.yml` runs the same steps (lint, type-check, migrate and seed, unit and integration tests with coverage, build, E2E). It is triggered on pushes and pull requests to `main`; at the time of writing the work is on the development branch and has not been merged, so no run on `main` is recorded yet. Every step was executed locally with the results above.",
-    ),
-    placeholder("after merging into main, add the link and date of the first green CI run"),
+    ...(ciGreen && ci
+      ? [
+          p(
+            `**CI status.** The workflow \`.github/workflows/ci.yml\` runs the same steps on GitHub Actions (install, lint, type-check, migrate and seed, unit and integration tests with coverage, build, E2E with axe, upload of reports) on every push and pull request to \`main\`. The latest recorded run on \`main\` (${ci.date}, commit \`${ci.commit}\`) **passed every step**: ${ci.url}`,
+          ),
+        ]
+      : [
+          p(
+            "**CI status.** The workflow `.github/workflows/ci.yml` runs the same steps on every push and pull request to `main`. No run on `main` is recorded yet; every step was executed locally with the results above.",
+          ),
+          placeholder("add the link and date of the first green CI run on main"),
+        ]),
     h2("6.5 Requirement → tests → result"),
     ...table("Traceability of tests to requirements", ["Requirement", "Evidence", "Passed", "Result"], traceRows, [0.9, 3.6, 0.7, 1.6], 17),
     h2("6.6 Defects and issues found during development"),
@@ -820,7 +839,7 @@ function testingReport(): Block[] {
     ...table("Defects and issues found and fixed", ["Milestone", "Problem and fix"], defectRows, [0.9, 5.5], 17),
     h2("6.7 Conclusion"),
     p(
-      `All ${testTotals.all.length} automated tests pass (${testTotals.unit.length} unit, ${testTotals.integration.length} integration, ${testTotals.e2e.length} end-to-end), line coverage of the domain layer is ${pct(coveragePct("lines"))} (target ≥ 80 %), and axe reports ${axeSeriousCritical} serious or critical violations on the key pages (target 0). Every functional requirement is covered by at least one automated test. ${perf ? `The stretch performance requirement NFR-02 was measured: the worst p95 is ${Math.max(...perf.pages.map((x) => x.p95))} ms (target < 500 ms). ` : ""}Open verification items: the first CI run on \`main\` (after merge) and the real-GitHub check with a token before the pitch${perf ? "" : ", and the stretch performance measurement (NFR-02)"}.`,
+      `All ${testTotals.all.length} automated tests pass (${testTotals.unit.length} unit, ${testTotals.integration.length} integration, ${testTotals.e2e.length} end-to-end), line coverage of the domain layer is ${pct(coveragePct("lines"))} (target ≥ 80 %), and axe reports ${axeSeriousCritical} serious or critical violations on the key pages (target 0). Every functional requirement is covered by at least one automated test. ${perf ? `The stretch performance requirement NFR-02 was measured: the worst p95 is ${Math.max(...perf.pages.map((x) => x.p95))} ms (target < 500 ms). ` : ""}${ciGreen ? "The CI pipeline is green on \`main\`. " : ""}Open verification items: ${ciGreen ? "" : "the first CI run on \`main\`, "}the real-GitHub check with a token before the pitch${perf ? "" : ", and the stretch performance measurement (NFR-02)"}.`,
     ),
   ];
 }

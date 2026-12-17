@@ -28,6 +28,7 @@
     "demo:video": "playwright test --config playwright.demo.config.ts",
     "test:report": "tsx scripts/test-summary.ts",
     "perf:check": "tsx scripts/perf-check.ts",
+    "ci:status": "tsx scripts/ci-status.ts",
     "diagrams": "tsx scripts/deliverables/render-diagrams.ts",
     "build:docx": "tsx scripts/deliverables/build-docx.ts",
     "build:pptx": "tsx scripts/deliverables/build-pptx.ts",

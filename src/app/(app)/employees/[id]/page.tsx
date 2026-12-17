@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
+import { isOrphaned } from "@/domain/alerts/orphans";
 import { canStartOffboarding } from "@/domain/employees/status";
 import { can } from "@/domain/rbac/permissions";
 import { isOverdue } from "@/domain/tasks/rules";
-import { getEmployee } from "@/infra/db/queries";
+import { getEmployee, orphanThreshold } from "@/infra/db/queries";
 import { requirePermission } from "@/infra/session/session";
 import { formatDate, formatDateTime } from "@/lib/dates";
 import { OffboardForm } from "./OffboardForm";
@@ -22,7 +23,7 @@ export default async function EmployeePage({ params, searchParams }: Props) {
   const user = await requirePermission("employees:view");
   const { id } = await params;
   const { created, offboarded } = await searchParams;
-  const employee = await getEmployee(id);
+  const [employee, threshold] = await Promise.all([getEmployee(id), orphanThreshold()]);
   if (!employee) notFound();
   const now = new Date();
   const grants = employee.tasks.filter((t) => t.type === "GRANT");
@@ -56,10 +57,14 @@ export default async function EmployeePage({ params, searchParams }: Props) {
                 <td>
                   <span className="flex flex-wrap gap-1">
                     <StatusBadge status={task.status} />
-                    {isOverdue(task, now) ? <StatusBadge status="OVERDUE" /> : null}
+                    {isOrphaned({ task, employeeEndDate: employee.endDate }, threshold, now) ? (
+                      <StatusBadge status="ORPHANED" label="Orphaned access" />
+                    ) : isOverdue(task, now) ? (
+                      <StatusBadge status="OVERDUE" />
+                    ) : null}
                   </span>
                 </td>
-                <td>{formatDate(task.dueDate)}</td>
+                <td className="whitespace-nowrap">{formatDate(task.dueDate)}</td>
                 <td className="text-slate-700">
                   {task.completedAt
                     ? `${formatDateTime(task.completedAt)} · ${task.completedBy?.name ?? "System (automation)"}`

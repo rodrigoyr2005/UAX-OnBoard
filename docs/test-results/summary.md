@@ -1,6 +1,6 @@
 # Test results summary
 
-Generated: 2026-12-17 17:27 UTC — from the latest local runs (mock GitHub mode).
+Generated: 2026-12-17 17:57 UTC — from the latest local runs (mock GitHub mode).
 
 ## Totals
 
@@ -34,6 +34,10 @@ Generated: 2026-12-17 17:27 UTC — from the latest local runs (mock GitHub mode
 
 Serious + critical violations on key pages: **0**.
 
+## Continuous integration (GitHub Actions)
+
+Latest run on `main`: **success** — 2026-12-17 17:46 UTC, commit `622db6b` — https://github.com/rodrigoyr2005/UAX-OnBoard/actions/runs/50117742507 (refresh with `npm run ci:status`).
+
 ## Performance (NFR-02, target p95 < 500 ms)
 
 Measured 2026-12-17 17:27 UTC with 200 employees and 1423 access tasks, 50 requests per page (production build, `npm run perf:check`).
@@ -53,3 +57,4 @@ Measured 2026-12-17 17:27 UTC with 200 employees and 1423 access tasks, 50 reque
 - `playwright-report/index.html` — Playwright HTML report
 - `axe-results.json` — axe results per page
 - `perf-results.json` — NFR-02 performance check
+- `ci-status.json` — latest CI run on `main`

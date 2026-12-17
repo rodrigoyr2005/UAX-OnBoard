@@ -21,11 +21,11 @@ short on purpose.
 | 7 | Physical architecture | Gabriel Hernanz | 0:40 | 5:00 | 71 | 0:33 |
 | 8 | Live demo | Rodrigo Yepes Rubio (drives the demo) and Gabriel Hernanz (narrates) | 2:30 | 7:30 | 107 | 0:49 |
 | 9 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
-| 10 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 50 | 0:23 |
+| 10 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
 | 11 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
 | 12 | Roadmap & business value | [Team member 3 — TBC] | 0:30 | 9:50 | 44 | 0:20 |
 | 13 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | spoken slides (without demo): 6:23 |
+| | **Total** | | **10:00** | | | spoken slides (without demo): 6:27 |
 
 The third member's slides (2, 3 and 12) can be reassigned if the member is not confirmed (risk R4).
 
@@ -99,13 +99,13 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 69 source files, 115 automated tests, 25 problems found and fixed, and an estimated 54 to 68 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 69 source files, 115 automated tests, 29 problems found and fixed, and an estimated 56 to 71 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 
 **Presenter:** Gabriel Hernanz
 
-> Quality in numbers: 115 of 115 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies.
+> Quality in numbers: 115 of 115 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies, and the whole pipeline is green on main.
 
 ### 11. Lessons learned — 0:30
 
