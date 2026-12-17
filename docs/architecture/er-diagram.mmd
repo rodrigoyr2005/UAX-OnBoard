@@ -1,0 +1,69 @@
+%% OnBoard — information model
+erDiagram
+  USER ||--o{ ACCESS_TASK : "completes (0..n)"
+  USER |o--o{ AUDIT_LOG : "acts in (null = system)"
+  ROLE_TEMPLATE }o--o{ SYSTEM : "requires"
+  ROLE_TEMPLATE ||--o{ EMPLOYEE : "assigned to"
+  EMPLOYEE ||--o{ ACCESS_TASK : "has"
+  SYSTEM ||--o{ ACCESS_TASK : "targets"
+
+  USER {
+    string id PK
+    string name
+    string email UK
+    string passwordHash "bcrypt"
+    enum role "HR | IT | SECURITY_ADMIN"
+    boolean active
+    datetime createdAt
+  }
+  SYSTEM {
+    string id PK
+    string name UK
+    string description
+    enum type "MANUAL | AUTOMATED_GITHUB"
+    boolean active
+  }
+  ROLE_TEMPLATE {
+    string id PK
+    string name UK
+    string description
+  }
+  EMPLOYEE {
+    string id PK
+    string fullName "personal data"
+    string email UK "personal data"
+    string department
+    string githubUsername "optional"
+    string roleTemplateId FK
+    enum status "ONBOARDING | ACTIVE | OFFBOARDING | OFFBOARDED"
+    datetime startDate
+    datetime endDate "optional"
+    datetime createdAt
+  }
+  ACCESS_TASK {
+    string id PK
+    string employeeId FK
+    string systemId FK
+    enum type "GRANT | REVOKE"
+    enum status "PENDING | DONE | FAILED"
+    boolean automated
+    datetime dueDate
+    datetime completedAt
+    string completedById FK
+    string notes
+    string lastError
+    datetime createdAt
+  }
+  AUDIT_LOG {
+    string id PK
+    datetime timestamp
+    string actorId FK "null = system"
+    string action
+    string entityType
+    string entityId
+    string details "JSON"
+  }
+  SETTING {
+    string key PK
+    string value
+  }

@@ -1,0 +1,9 @@
+%% OnBoard — AI-assisted delivery pipeline
+flowchart LR
+  idea["Claude (chat)<br/>idea · business case<br/>requirements · architecture"] --> spec["CLAUDE.md<br/>written specification<br/>FR / NFR IDs"]
+  spec --> agent["Claude Code<br/>code · tests · diagrams<br/>docs · slides"]
+  agent --> tests["Automated checks<br/>ESLint · tsc · Vitest<br/>Playwright · axe"]
+  tests -- "failures fed back" --> agent
+  tests --> ci["Git + GitHub Actions CI"]
+  ci --> review["Human review<br/>by the team"]
+  review -- "decisions" --> spec

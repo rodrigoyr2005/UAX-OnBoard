@@ -40,3 +40,17 @@ completed by the team.
   - Real GitHub mode could not be exercised from the development container (no token available, by design). It is covered by unit tests with a faked API; the team must run the real-mode check before the pitch (see README).
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 6–8 hours (estimate).
+
+## 2026-12-17 — Milestone 4: Full test suite, accessibility, Docker, reports, diagrams and backup video
+
+- Task requested: complete E2E suite, coverage, axe checks, screenshots of every page, Dockerfile + Compose, test reports and summary, final README, traceability, all architecture diagrams (Mermaid + PNG) and the backup demo video.
+- What Claude Code generated: axe accessibility suite (WCAG 2.1 A/AA rules on 7 page states, including a 360 px viewport); screenshot and demo-video Playwright configurations; 14 screenshots; a 67-second captioned backup video of the section-17 demo; multi-stage `Dockerfile`, `docker-compose.yml` and an entrypoint that migrates and seeds the SQLite volume; `scripts/test-summary.ts` (collects Vitest, coverage, Playwright and axe results into `docs/test-results/summary.md`); 7 Mermaid diagrams rendered to PNG; final README.
+- Results of the run: 92 unit/integration tests and 23 E2E tests passed (115/115); 100 % line coverage on `src/domain`; 0 axe violations of any severity on the key pages; Docker image built and smoke-tested.
+- Problems found and how they were fixed:
+  - Mermaid's default layout produced cluttered or very tall diagrams; the component and deployment diagrams were redesigned as layer columns with fewer arrows, and the renderer was given a size limit. (`mmdc` has no `-w` option in v12; the script uses `--size`.)
+  - The Docker build type-checked the tests and failed because `@axe-core/playwright` pulled an older `playwright-core` whose types clash with `@playwright/test`. Fixed with an npm `overrides` entry (single `playwright-core` version) and a `tsconfig.build.json` so `next build` only checks application code.
+  - The slim Node image needed `apt-get install openssl`, which is not reachable from the development sandbox; the image now uses `node:22-bookworm`, which already ships OpenSSL (larger but simpler).
+  - The first backup video was too fast to narrate (36 s); captions and pauses were lengthened (67 s).
+  - Small UI fixes found in the screenshots: truncated filter labels in the task queue.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 10–12 hours (estimate).

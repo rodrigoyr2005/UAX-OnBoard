@@ -1,0 +1,51 @@
+[
+  {
+    "page": "/login",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/dashboard",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/employees",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/employees/[id]",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/employees/new",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/tasks",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  },
+  {
+    "page": "/dashboard (360 px)",
+    "violations": 0,
+    "serious": 0,
+    "critical": 0,
+    "ids": []
+  }
+]

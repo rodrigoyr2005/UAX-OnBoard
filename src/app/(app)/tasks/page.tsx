@@ -61,7 +61,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
             Status
           </label>
           <select id="f-status" name="status" defaultValue={filters.status ?? ""} className="input">
-            <option value="OPEN">Open (pending or failed)</option>
+            <option value="OPEN">Open tasks</option>
             <option value="">All statuses</option>
             {TASK_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -110,10 +110,10 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
           </select>
         </div>
         <div className="flex items-end gap-2">
-          <button type="submit" className="btn-primary">
+          <button type="submit" className="btn-primary whitespace-nowrap">
             Apply filters
           </button>
-          <Link href="/tasks?status=" className="btn-secondary">
+          <Link href="/tasks?status=" className="btn-secondary whitespace-nowrap">
             Show all
           </Link>
         </div>

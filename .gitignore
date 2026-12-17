@@ -18,11 +18,12 @@ next-env.d.ts
 prisma/*.db*
 
 # test output (curated reports are copied into docs/test-results)
-coverage/
-playwright-report/
-test-results/
+/coverage/
+/playwright-report/
+/test-results/
 blob-report/
 
 # misc
 .DS_Store
 *.log
+.ci-ca.crt

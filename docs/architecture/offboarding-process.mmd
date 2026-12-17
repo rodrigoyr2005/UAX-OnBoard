@@ -1,0 +1,20 @@
+%% OnBoard — offboarding business process (FR-06, FR-07, FR-08)
+flowchart TB
+  start([Employee leaves]) --> hr1["HR starts offboarding with the end date"]
+  hr1 --> sys["System: employee OFFBOARDING<br/>open GRANT tasks cancelled<br/>one REVOKE per granted system + audit entry"]
+  sys --> auto{GitHub task?}
+  auto -- "yes (automated)" --> gh["Connector cancels pending invitation<br/>and removes collaborator (idempotent)"]
+  gh -- success --> done["Task DONE"]
+  gh -- error --> failed["Task FAILED + error"] -- "IT retries" --> gh
+  auto -- "no (manual)" --> queue["IT task queue (PENDING)"]
+  queue -- "access revoked" --> done
+  queue -. "still open > N days after end date" .-> orphan["ORPHANED ACCESS<br/>red alert on admin dashboard"]
+  failed -. "still open > N days" .-> orphan
+  orphan -- "security admin follows up" --> queue
+  done --> check{All REVOKE tasks DONE?}
+  check -- no --> queue
+  check -- yes --> off(["Employee OFFBOARDED"])
+  classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+  class done,off ok
+  class failed,orphan bad

@@ -1,0 +1,18 @@
+# One command: docker compose up --build   →   http://localhost:3000
+services:
+  onboard:
+    build: .
+    image: onboard:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      # The container always uses the SQLite file on the named volume.
+      DATABASE_URL: "file:/data/onboard.db"
+    volumes:
+      - onboard-data:/data
+    restart: unless-stopped
+
+volumes:
+  onboard-data:

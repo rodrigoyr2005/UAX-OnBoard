@@ -29,7 +29,8 @@
     "diagrams": "tsx scripts/deliverables/render-diagrams.ts",
     "build:docx": "tsx scripts/deliverables/build-docx.ts",
     "build:pptx": "tsx scripts/deliverables/build-pptx.ts",
-    "build:deliverables": "npm run build:docx && npm run build:pptx"
+    "build:deliverables": "npm run build:docx && npm run build:pptx",
+    "test:all": "npm run test:coverage && npm run build && npm run test:e2e && npm run test:report"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -67,5 +68,8 @@
     "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
   }
 }
