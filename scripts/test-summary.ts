@@ -64,6 +64,9 @@ interface PerfReport {
   pages: { path: string; p50: number; p95: number; max: number }[];
 }
 const perf = readJson<PerfReport>(path.join(OUT, "perf-results.json"));
+const ci = readJson<{ conclusion: string; url: string; commit: string; date: string }>(
+  path.join(OUT, "ci-status.json"),
+);
 
 const byLevel = (level: string) => {
   const files =
@@ -120,6 +123,12 @@ const lines = [
     ? `Serious + critical violations on key pages: **${axe.reduce((n, a) => n + a.serious + a.critical, 0)}**.`
     : "Accessibility checks: not run.",
   "",
+  "## Continuous integration (GitHub Actions)",
+  "",
+  ci
+    ? `Latest run on \`main\`: **${ci.conclusion}** — ${ci.date}, commit \`${ci.commit}\` — ${ci.url} (refresh with \`npm run ci:status\`).`
+    : "No CI run on `main` recorded (`npm run ci:status`).",
+  "",
   "## Performance (NFR-02, target p95 < 500 ms)",
   "",
   ...(perf
@@ -142,6 +151,7 @@ const lines = [
   "- `playwright-report/index.html` — Playwright HTML report",
   "- `axe-results.json` — axe results per page",
   "- `perf-results.json` — NFR-02 performance check",
+  "- `ci-status.json` — latest CI run on `main`",
   "",
 ];
 writeFileSync(path.join(OUT, "summary.md"), lines.join("\n"));

@@ -183,6 +183,7 @@ GitHub usernames containing `fail` simulate an API error to demonstrate failure 
 | `npm run demo:video`                                    | Records the backup demo video to `deliverables/demo-backup.webm`                                             |
 | `npm run diagrams`                                      | Renders `docs/architecture/*.mmd` to PNG                                                                     |
 | `npm run seed:perf` · `npm run perf:check`              | Performance data (200 employees) · NFR-02 check on the production build (run `npm run build` first)          |
+| `npm run ci:status`                                     | Saves the latest CI run on `main` for the documents (needs the GitHub CLI logged in)                         |
 | `npm run build:docx` · `npm run build:pptx`             | Regenerates the Word documentation and the pitch deck                                                        |
 
 ## Docker (one command)

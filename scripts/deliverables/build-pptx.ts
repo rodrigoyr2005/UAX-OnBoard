@@ -15,6 +15,8 @@ import {
   asset,
   axe,
   axeSeriousCritical,
+  ci,
+  ciGreen,
   codeStats,
   coveragePct,
   defects,
@@ -170,7 +172,7 @@ const SLIDES: SlideSpec[] = [
     title: "Testing & quality",
     seconds: 30,
     presenter: GABRIEL,
-    script: `Quality in numbers: ${testTotals.passed} of ${testTotals.all.length} automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is ${covText}, above our 80 percent target, and axe finds ${axeSeriousCritical} serious or critical accessibility violations. Every test is named after the requirement it verifies.`,
+    script: `Quality in numbers: ${testTotals.passed} of ${testTotals.all.length} automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is ${covText}, above our 80 percent target, and axe finds ${axeSeriousCritical} serious or critical accessibility violations. Every test is named after the requirement it verifies${ciGreen ? ", and the whole pipeline is green on main" : ""}.`,
   },
   {
     title: "Lessons learned",
@@ -526,7 +528,7 @@ function buildDeck(): PptxGenJS {
       s.addText(`${label}: ${n}`, { x: 0.6 + i * 4.12, y: 4.7, w: 3.9, h: 0.8, fontFace: FONT, fontSize: 18, bold: true, color: ACCENT, align: "center", valign: "middle", margin: 0 });
     });
     s.addText("CI (GitHub Actions): lint → type-check → migrate + seed → tests + coverage → build → E2E", { x: 0.6, y: 5.9, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 18, color: INK, margin: 0 });
-    s.addText("Runs on every push and pull request to main", { x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0 });
+    s.addText(ciGreen && ci ? `✓ Green on main (run of ${ci.date}, commit ${ci.commit})` : "Runs on every push and pull request to main", { x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontFace: FONT, fontSize: 16, bold: ciGreen, color: ciGreen ? GREEN : MUTED, margin: 0 });
     notes(s, 9);
   }
 

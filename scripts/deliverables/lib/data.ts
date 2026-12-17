@@ -316,6 +316,18 @@ export interface PerfResult {
 
 export const perf = readJson<PerfResult>(rel("docs/test-results/perf-results.json"));
 
+export interface CiStatus {
+  branch: string;
+  conclusion: string;
+  url: string;
+  commit: string;
+  date: string;
+}
+
+/** Latest CI run on main, saved by `npm run ci:status`. */
+export const ci = readJson<CiStatus>(rel("docs/test-results/ci-status.json"));
+export const ciGreen = ci?.conclusion === "success";
+
 /** Sum of the "about X–Y hours" estimates recorded in the AI log. */
 export const timeSaved = aiLog.reduce(
   (acc, e) => {

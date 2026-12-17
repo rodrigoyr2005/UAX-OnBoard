@@ -120,6 +120,9 @@ test.describe("FR-08 / FR-10 dashboard", () => {
     await expect(page.getByTestId("kpi-orphanedAccesses")).not.toHaveText("0");
     await expect(page.getByTestId("kpi-activeEmployees")).toBeVisible();
     await expect(page.getByTestId("kpi-pendingTasks")).toBeVisible();
+    // The employee page flags the same task as orphaned access.
+    await alert.getByRole("link", { name: "Sofía Herrera" }).click();
+    await expect(page.getByTestId("task-REVOKE-VPN")).toContainText("Orphaned access");
   });
 
   test("HR sees employee KPIs but no orphan alert; IT sees task KPIs", async ({ page }) => {
