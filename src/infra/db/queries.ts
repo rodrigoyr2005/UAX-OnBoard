@@ -63,31 +63,44 @@ export function getEmployee(id: string) {
 }
 
 export interface TaskFilters {
-  /** "OPEN" = PENDING or FAILED (the default view of the queue). */
-  status?: TaskStatus | "OPEN";
+  /** "OPEN" = PENDING or FAILED (the default view of the queue); "OVERDUE" = open and past the due date. */
+  status?: TaskStatus | "OPEN" | "OVERDUE";
   type?: TaskType;
   systemId?: string;
   employeeId?: string;
 }
 
-/** FR-05: the IT task queue with filters. Open tasks first, oldest due date first. */
-export function listTasks(filters: TaskFilters) {
+/** The queue shows at most this many rows; the page says so when there are more. */
+export const TASK_PAGE_SIZE = 300;
+
+function taskWhere(filters: TaskFilters, now: Date): Prisma.AccessTaskWhereInput {
   const where: Prisma.AccessTaskWhereInput = {};
-  if (filters.status === "OPEN") where.status = { in: ["PENDING", "FAILED"] };
+  if (filters.status === "OPEN" || filters.status === "OVERDUE") where.status = { in: ["PENDING", "FAILED"] };
   else if (filters.status) where.status = filters.status;
+  if (filters.status === "OVERDUE") where.dueDate = { lt: startOfUtcDay(now) };
   if (filters.type) where.type = filters.type;
   if (filters.systemId) where.systemId = filters.systemId;
   if (filters.employeeId) where.employeeId = filters.employeeId;
-  return prisma.accessTask.findMany({
-    where,
-    orderBy: [{ status: "desc" }, { dueDate: "asc" }, { createdAt: "asc" }],
-    include: {
-      system: { select: { name: true, type: true } },
-      employee: { select: { id: true, fullName: true, githubUsername: true, endDate: true } },
-      completedBy: { select: { name: true } },
-    },
-    take: 300,
-  });
+  return where;
+}
+
+/** FR-05: the IT task queue with filters. Open tasks first, oldest due date first. */
+export async function listTasks(filters: TaskFilters, now: Date = new Date()) {
+  const where = taskWhere(filters, now);
+  const [rows, total] = await Promise.all([
+    prisma.accessTask.findMany({
+      where,
+      orderBy: [{ status: "desc" }, { dueDate: "asc" }, { createdAt: "asc" }],
+      include: {
+        system: { select: { name: true, type: true } },
+        employee: { select: { id: true, fullName: true, githubUsername: true, endDate: true } },
+        completedBy: { select: { name: true } },
+      },
+      take: TASK_PAGE_SIZE,
+    }),
+    prisma.accessTask.count({ where }),
+  ]);
+  return { rows, total };
 }
 
 export function listEmployeeOptions() {

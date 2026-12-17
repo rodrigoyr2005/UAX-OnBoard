@@ -41,19 +41,26 @@ export const templateSchema = z.object({
   systemIds: z.array(z.string().min(1)).max(50),
 });
 
+const githubUsernameField = z
+  .string()
+  .trim()
+  .optional()
+  .default("")
+  .refine((value) => value === "" || isValidGithubUsername(value), "Enter a valid GitHub username")
+  .transform((value) => (value === "" ? null : value));
+
 export const employeeSchema = z.object({
   fullName: z.string().trim().min(2, "Enter the full name").max(100),
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
   department: z.string().trim().min(2, "Enter the department").max(60),
   roleTemplateId: z.string().min(1, "Choose a role template"),
   startDate: dateOnly,
-  githubUsername: z
-    .string()
-    .trim()
-    .optional()
-    .default("")
-    .refine((value) => value === "" || isValidGithubUsername(value), "Enter a valid GitHub username")
-    .transform((value) => (value === "" ? null : value)),
+  githubUsername: githubUsernameField,
+});
+
+export const githubUsernameSchema = z.object({
+  employeeId: z.string().min(1),
+  githubUsername: githubUsernameField,
 });
 
 export const offboardSchema = z.object({

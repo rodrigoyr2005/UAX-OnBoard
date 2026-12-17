@@ -12,7 +12,9 @@ export function createOctokitApi(token: string, owner: string, repo: string): Gi
         username,
         permission: "pull",
       });
-      return { status: response.status };
+      // 201 carries the invitation (with the permission GitHub granted); 204 has no body.
+      const permission = response.status === 201 ? (response.data?.permissions ?? null) : null;
+      return { status: response.status, permission };
     },
     async listInvitations() {
       const response = await octokit.rest.repos.listInvitations({ owner, repo, per_page: 100 });

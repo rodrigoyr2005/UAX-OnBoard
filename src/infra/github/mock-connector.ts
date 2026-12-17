@@ -11,7 +11,7 @@ export class MockGitHubConnector implements AccessConnector {
     if (username.toLowerCase().includes("fail")) {
       return { ok: false, error: `Mock GitHub error: could not add '${username}' (simulated failure).` };
     }
-    return { ok: true, message: `[mock] Invitation sent to @${username} (read access).` };
+    return { ok: true, message: `[mock] Invitation sent to @${username} (collaborator access).` };
   }
 
   async revoke(username: string): Promise<ConnectorResult> {

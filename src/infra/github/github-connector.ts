@@ -4,8 +4,11 @@ import { isNotFound, mapGitHubError } from "./errors";
 
 /** The four GitHub REST calls OnBoard needs. Implemented with Octokit in octokit-api.ts. */
 export interface GitHubApi {
-  /** PUT /repos/{owner}/{repo}/collaborators/{username} — 201 invitation created, 204 already a collaborator. */
-  addCollaborator(username: string): Promise<{ status: number }>;
+  /**
+   * PUT /repos/{owner}/{repo}/collaborators/{username} — 201 invitation created, 204 already a collaborator.
+   * `permission` is the level GitHub reports in the invitation ("read", "write"…), when it returns one.
+   */
+  addCollaborator(username: string): Promise<{ status: number; permission?: string | null }>;
   /** GET /repos/{owner}/{repo}/invitations */
   listInvitations(): Promise<{ id: number; login: string | null }[]>;
   /** DELETE /repos/{owner}/{repo}/invitations/{invitation_id} */
@@ -14,7 +17,11 @@ export interface GitHubApi {
   removeCollaborator(username: string): Promise<void>;
 }
 
-/** FR-07: real connector. Grants read ("pull") access to the demo repository and revokes it. */
+/**
+ * FR-07: real connector. Requests read ("pull") access to the demo repository and revokes it.
+ * GitHub only honours the requested level on organisation-owned repositories; collaborators of a
+ * personal repository always receive write access, so the message reports the level GitHub granted.
+ */
 export class GitHubConnector implements AccessConnector {
   readonly mode = "real" as const;
 
@@ -27,10 +34,11 @@ export class GitHubConnector implements AccessConnector {
     if (!isValidGithubUsername(username))
       return { ok: false, error: `'${username}' is not a valid GitHub username.` };
     try {
-      const { status } = await this.api.addCollaborator(username);
+      const { status, permission } = await this.api.addCollaborator(username);
+      const level = permission ? `${permission} access` : "collaborator access";
       return status === 201
-        ? { ok: true, message: `Invitation sent to @${username} (read access to ${this.repository}).` }
-        : { ok: true, message: `@${username} already has read access to ${this.repository}.` };
+        ? { ok: true, message: `Invitation sent to @${username} (${level} to ${this.repository}).` }
+        : { ok: true, message: `@${username} already has access to ${this.repository}.` };
     } catch (error) {
       return { ok: false, error: mapGitHubError(error, username) };
     }

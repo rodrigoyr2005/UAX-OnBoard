@@ -44,6 +44,13 @@ describe("FR-08 / FR-10 dashboard queries on SQLite", () => {
     expect(kpis.overdueTasks).toBeGreaterThanOrEqual(1);
 
     const queue = await listTasks({ status: "OPEN", type: "REVOKE", employeeId: employee.id });
-    expect(queue.map((t) => t.id)).toEqual([orphan.id]);
+    expect(queue.rows.map((t) => t.id)).toEqual([orphan.id]);
+    expect(queue.total).toBe(1);
+
+    // "OVERDUE" = open and past the due date (the link behind the "overdue tasks" KPI).
+    const overdue = await listTasks({ status: "OVERDUE", employeeId: employee.id });
+    expect(overdue.rows.map((t) => t.id)).toEqual([orphan.id]);
+    const notYet = await listTasks({ status: "OVERDUE", employeeId: employee.id }, new Date("2000-01-01"));
+    expect(notYet.total).toBe(0);
   });
 });

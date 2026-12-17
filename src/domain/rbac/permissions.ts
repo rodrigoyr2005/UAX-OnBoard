@@ -5,6 +5,7 @@ export const PERMISSIONS = [
   "dashboard:view",
   "employees:view",
   "employees:create",
+  "employees:update",
   "employees:offboard",
   "tasks:view",
   "tasks:update",
@@ -20,6 +21,7 @@ const HR_PERMISSIONS: readonly Permission[] = [
   "dashboard:view",
   "employees:view",
   "employees:create",
+  "employees:update",
   "employees:offboard",
 ];
 

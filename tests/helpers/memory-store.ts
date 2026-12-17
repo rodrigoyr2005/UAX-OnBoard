@@ -116,6 +116,11 @@ export class MemoryStore implements Store {
       employee.endDate = endDate;
       return employee;
     },
+    updateGithubUsername: async (id: string, githubUsername: string | null) => {
+      const employee = this.employeesData.find((e) => e.id === id)!;
+      employee.githubUsername = githubUsername;
+      return employee;
+    },
   };
 
   tasks = {

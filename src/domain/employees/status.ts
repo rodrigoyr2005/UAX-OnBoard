@@ -1,4 +1,4 @@
-import type { EmployeeStatus, TaskRecord } from "../types";
+import type { EmployeeRecord, EmployeeStatus, TaskRecord } from "../types";
 
 /**
  * Status transition rules (CLAUDE.md section 5). Computed by the domain, never set from the UI.
@@ -20,4 +20,18 @@ export function computeEmployeeStatus(
 /** Offboarding can only start for employees who are onboarding or active. */
 export function canStartOffboarding(status: EmployeeStatus): boolean {
   return status === "ONBOARDING" || status === "ACTIVE";
+}
+
+/**
+ * FR-07: the GitHub username can be corrected until GitHub access has been processed for it.
+ * After an automated task is DONE for the current username, changing it would make the
+ * revocation target a different account (an orphaned access), so it is locked.
+ */
+export function canChangeGithubUsername(
+  employee: Pick<EmployeeRecord, "status" | "githubUsername">,
+  tasks: readonly Pick<TaskRecord, "automated" | "status">[],
+): boolean {
+  if (employee.status === "OFFBOARDED") return false;
+  const processed = tasks.some((task) => task.automated && task.status === "DONE");
+  return !(employee.githubUsername && processed);
 }

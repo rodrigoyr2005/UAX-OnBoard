@@ -3,12 +3,13 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { isOrphaned } from "@/domain/alerts/orphans";
-import { canStartOffboarding } from "@/domain/employees/status";
+import { canChangeGithubUsername, canStartOffboarding } from "@/domain/employees/status";
 import { can } from "@/domain/rbac/permissions";
 import { isOverdue } from "@/domain/tasks/rules";
 import { getEmployee, orphanThreshold } from "@/infra/db/queries";
 import { requirePermission } from "@/infra/session/session";
 import { formatDate, formatDateTime } from "@/lib/dates";
+import { GithubUsernameForm } from "./GithubUsernameForm";
 import { OffboardForm } from "./OffboardForm";
 
 export const metadata = { title: "Employee" };
@@ -28,6 +29,9 @@ export default async function EmployeePage({ params, searchParams }: Props) {
   const now = new Date();
   const grants = employee.tasks.filter((t) => t.type === "GRANT");
   const revokes = employee.tasks.filter((t) => t.type === "REVOKE");
+  const canEditUsername =
+    can(user.role, "employees:update") && canChangeGithubUsername(employee, employee.tasks);
+  const githubFailed = employee.tasks.some((t) => t.automated && t.status === "FAILED");
 
   const taskTable = (title: string, tasks: typeof employee.tasks) => (
     <section className="card overflow-x-auto" aria-labelledby={`${title}-heading`}>
@@ -129,7 +133,15 @@ export default async function EmployeePage({ params, searchParams }: Props) {
         </div>
         <div>
           <dt className="text-xs font-semibold uppercase text-slate-600">GitHub username</dt>
-          <dd className="mt-1">{employee.githubUsername ?? "—"}</dd>
+          <dd className="mt-1" data-testid="github-username">
+            {employee.githubUsername ?? "—"}
+            {canEditUsername ? (
+              <details className="mt-1 text-sm" open={githubFailed}>
+                <summary className="link cursor-pointer">Change GitHub username</summary>
+                <GithubUsernameForm employeeId={employee.id} current={employee.githubUsername ?? ""} />
+              </details>
+            ) : null}
+          </dd>
         </div>
       </dl>
 

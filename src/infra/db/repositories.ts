@@ -88,6 +88,8 @@ export function employeeRepository(db: Db): EmployeeRepository {
     updateStatus: (id, status) => db.employee.update({ where: { id }, data: { status } }),
     startOffboarding: (id, endDate) =>
       db.employee.update({ where: { id }, data: { status: "OFFBOARDING", endDate } }),
+    updateGithubUsername: (id, githubUsername) =>
+      db.employee.update({ where: { id }, data: { githubUsername } }),
   };
 }
 

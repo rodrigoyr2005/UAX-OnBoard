@@ -19,9 +19,14 @@ export function readGitHubConfig(env: Record<string, string | undefined> = proce
   };
 }
 
+/** Real mode needs the complete configuration; anything else falls back to mock mode (NFR-03). */
+export function usesRealGitHub(config: GitHubConfig = readGitHubConfig()): boolean {
+  return config.mode === "real" && Boolean(config.token && config.owner && config.repo);
+}
+
 /** Chooses the connector from environment variables. Without a complete configuration it uses mock mode. */
 export function createAccessConnector(config: GitHubConfig = readGitHubConfig()): AccessConnector {
-  if (config.mode === "real" && config.token && config.owner && config.repo) {
+  if (usesRealGitHub(config)) {
     return new GitHubConnector(
       createOctokitApi(config.token, config.owner, config.repo),
       `${config.owner}/${config.repo}`,

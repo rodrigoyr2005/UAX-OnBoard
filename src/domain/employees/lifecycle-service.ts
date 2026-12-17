@@ -3,9 +3,10 @@ import { DomainError, NotFoundError } from "@/lib/errors";
 import { recordAudit } from "../audit/record";
 import type { DomainDeps, NewEmployee } from "../ports";
 import { generateGrantTasks, generateRevokeTasks, openGrantTasks } from "../tasks/generation";
+import { isOpen } from "../tasks/rules";
 import { runAutomatedTasks } from "../tasks/task-service";
 import type { EmployeeRecord, TaskRecord } from "../types";
-import { canStartOffboarding } from "./status";
+import { canChangeGithubUsername, canStartOffboarding } from "./status";
 import { syncEmployeeStatus } from "./sync-status";
 
 export interface LifecycleResult {
@@ -116,6 +117,52 @@ export async function offboardEmployee(
   });
 
   await runAutomatedTasks(deps, created.tasks);
+  return reload(deps, employeeId);
+}
+
+/**
+ * FR-07: HR corrects the GitHub username of an employee (for example a typo that made the
+ * automated task fail). Open automated tasks are retried straight away with the new username.
+ * Once GitHub access has been processed for the current username it can no longer be changed,
+ * otherwise the revocation would target a different account and leave an orphaned access.
+ */
+export async function updateGithubUsername(
+  deps: DomainDeps,
+  actorId: string,
+  employeeId: string,
+  githubUsername: string | null,
+): Promise<LifecycleResult> {
+  const openAutomated = await deps.uow.run(async (store) => {
+    const employee = await store.employees.findById(employeeId);
+    if (!employee) throw new NotFoundError("Employee");
+    const tasks = await store.tasks.listByEmployee(employeeId);
+    if (!canChangeGithubUsername(employee, tasks)) {
+      throw new DomainError(
+        employee.status === "OFFBOARDED"
+          ? "This employee has already been offboarded"
+          : `GitHub access was already processed for @${employee.githubUsername}; the username can no longer be changed`,
+      );
+    }
+    if (employee.githubUsername === githubUsername) {
+      throw new DomainError("The GitHub username has not changed");
+    }
+    const previous = employee.githubUsername;
+    await store.employees.updateGithubUsername(employeeId, githubUsername);
+    await recordAudit(
+      store,
+      {
+        actorId,
+        action: "EMPLOYEE_UPDATED",
+        entityType: "Employee",
+        entityId: employeeId,
+        details: { field: "githubUsername", from: previous, to: githubUsername },
+      },
+      deps.now(),
+    );
+    return tasks.filter((task) => task.automated && isOpen(task));
+  });
+
+  if (githubUsername) await runAutomatedTasks(deps, openAutomated);
   return reload(deps, employeeId);
 }
 
