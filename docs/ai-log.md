@@ -65,3 +65,14 @@ completed by the team.
   - Results that do not exist yet are not invented: the CI run on `main` (branch not merged), the real-GitHub check and the NFR-02 measurement are stated as pending, and `[Team input: …]` placeholders mark the team's reflections.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 12–15 hours of writing and formatting (estimate).
+
+## 2026-12-17 — Milestone 6: Pitch presentation, pitch script and consistency check
+
+- Task requested: build the 10-minute pitch deck with speaker notes (CLAUDE.md section 16), the spoken pitch script with the demo script (section 17), and check that code, documentation and slides are consistent.
+- What Claude Code generated: `scripts/deliverables/build-pptx.ts` (`npm run build:pptx`), which writes `deliverables/OnBoard_Pitch.pptx` (13 slides, 16:9, navy + teal palette, titles 32 pt, body ≥ 16 pt, speaker notes with presenter, target time and cumulative time on every slide) and `deliverables/pitch-script.md` (timing table, pre-pitch checklist, full script per slide, demo steps with fallback, prepared answers to likely questions, rehearsal guide) from one source, so notes and script cannot diverge. All numbers come from the shared data module. The generator fails if the slide timings exceed 10:00 and prints a read-aloud estimate per slide at 130 words per minute (every slide fits its target).
+- Problems found and how they were fixed:
+  - The wide Mermaid PNGs (component, deployment and AI pipeline diagrams) were unreadable when projected; slides 6, 7 and 9 now draw the same elements natively with large text, and the documentation keeps the full diagrams. The component diagram itself was made more compact (wider labels, less spacing) for the Word document.
+  - Rendering the deck to PDF showed clipped text in chevron shapes and overflowing demo-card text; replaced with boxes and arrows and with short, explicit step summaries.
+  - Consistency check across README, documentation, slides, script, diagrams and tests: same requirement IDs, team names, repository URL, demo names (Ana García, Sofía Herrera) and numbers; the backup video lasts 67 s as stated.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 6–8 hours (estimate).
