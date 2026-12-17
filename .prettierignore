@@ -1,0 +1,10 @@
+node_modules
+.next
+coverage
+playwright-report
+test-results
+docs/test-results
+deliverables
+package-lock.json
+prisma/migrations
+CLAUDE.md

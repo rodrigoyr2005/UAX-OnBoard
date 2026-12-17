@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment and secrets
+.env
+.env.local
+.env.*.local
+
+# databases
+*.db
+*.db-journal
+prisma/*.db*
+
+# test output (curated reports are copied into docs/test-results)
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# misc
+.DS_Store
+*.log

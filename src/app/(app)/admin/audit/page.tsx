@@ -1,0 +1,7 @@
+import { PageHeader } from "@/components/PageHeader";
+import { requirePermission } from "@/infra/session/session";
+
+export default async function Page() {
+  await requirePermission("audit:view");
+  return <PageHeader title="Audit log" description="Implemented in the next milestone." />;
+}

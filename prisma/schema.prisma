@@ -1,0 +1,125 @@
+// OnBoard data model (CLAUDE.md section 8).
+// SQLite for the MVP; the same schema moves to PostgreSQL by changing the provider.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  HR
+  IT
+  SECURITY_ADMIN
+}
+
+enum SystemType {
+  MANUAL
+  AUTOMATED_GITHUB
+}
+
+enum EmployeeStatus {
+  ONBOARDING
+  ACTIVE
+  OFFBOARDING
+  OFFBOARDED
+}
+
+enum TaskType {
+  GRANT
+  REVOKE
+}
+
+enum TaskStatus {
+  PENDING
+  DONE
+  FAILED
+}
+
+model User {
+  id             String       @id @default(cuid())
+  name           String
+  email          String       @unique
+  passwordHash   String
+  role           Role
+  active         Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  completedTasks AccessTask[] @relation("CompletedBy")
+  auditEntries   AuditLog[]
+}
+
+model System {
+  id          String         @id @default(cuid())
+  name        String         @unique
+  description String         @default("")
+  type        SystemType     @default(MANUAL)
+  active      Boolean        @default(true)
+  templates   RoleTemplate[]
+  tasks       AccessTask[]
+}
+
+model RoleTemplate {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  description String     @default("")
+  systems     System[]
+  employees   Employee[]
+}
+
+model Employee {
+  id             String         @id @default(cuid())
+  fullName       String
+  email          String         @unique
+  department     String
+  githubUsername String?
+  roleTemplateId String
+  roleTemplate   RoleTemplate   @relation(fields: [roleTemplateId], references: [id])
+  status         EmployeeStatus @default(ONBOARDING)
+  startDate      DateTime
+  endDate        DateTime?
+  createdAt      DateTime       @default(now())
+  tasks          AccessTask[]
+}
+
+model AccessTask {
+  id            String     @id @default(cuid())
+  employeeId    String
+  employee      Employee   @relation(fields: [employeeId], references: [id])
+  systemId      String
+  system        System     @relation(fields: [systemId], references: [id])
+  type          TaskType
+  status        TaskStatus @default(PENDING)
+  automated     Boolean    @default(false)
+  dueDate       DateTime
+  completedAt   DateTime?
+  completedById String?
+  completedBy   User?      @relation("CompletedBy", fields: [completedById], references: [id])
+  notes         String?
+  lastError     String?
+  createdAt     DateTime   @default(now())
+
+  @@index([status, type, dueDate])
+  @@index([employeeId])
+}
+
+// Insert-only: the application never updates or deletes rows (NFR-07).
+model AuditLog {
+  id         String   @id @default(cuid())
+  timestamp  DateTime @default(now())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id])
+  action     String
+  entityType String
+  entityId   String
+  details    String   @default("{}")
+
+  @@index([timestamp])
+}
+
+model Setting {
+  key   String @id
+  value String
+}
