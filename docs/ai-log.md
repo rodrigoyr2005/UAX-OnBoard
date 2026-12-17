@@ -16,3 +16,15 @@ completed by the team.
   - `npm audit` reports advisories only in development tooling (Prisma 6 CLI config loader, pptxgenjs image-size). Runtime dependencies have none; upgrading would require Prisma 7 (breaking). Accepted and documented.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 10–12 hours of setup and boilerplate (estimate).
+
+## 2026-12-17 — Milestone 2: Employee lifecycle, IT task queue, orphaned access and dashboard
+
+- Task requested: employee registration with GRANT task generation (FR-04), IT task queue with filters and DONE/FAILED actions (FR-05), offboarding with REVOKE task generation (FR-06), automatic status transitions, orphaned access detection with configurable N (FR-08) and the role-aware dashboard (FR-10).
+- What Claude Code generated: domain services `onboardEmployee`, `offboardEmployee`, `completeTask`, `failTask`, `retryTask`, `runAutomatedTask` and `syncEmployeeStatus` (status is always recomputed by the domain, never set by the UI); pages `/employees`, `/employees/new`, `/employees/[id]`, `/tasks`, `/dashboard`, `/admin/settings`; read queries with indexed `COUNT`s for the KPIs; 29 new unit tests, 4 integration tests on a real SQLite database (including a transaction rollback check) and 7 new E2E tests.
+- Problems found and how they were fixed:
+  - Design gap found while implementing FR-06: the specification does not say what happens to GRANT tasks still open when an employee leaves. Decision: they are cancelled (deleted) and the cancellation is recorded in the audit log (`GRANT_TASKS_CANCELLED`), so the IT queue does not show work for someone who has left. Documented as a design decision.
+  - The offboarding success message disappeared because the form is no longer rendered once the employee is in `OFFBOARDING`; fixed with a redirect and a status banner on the employee page.
+  - A Playwright `selectOption` call used a regular expression, which the API does not accept; replaced with a lookup of the option value.
+  - The task queue initially defaulted to `PENDING`, hiding `FAILED` tasks from IT; changed to an "Open (pending or failed)" default.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 8–10 hours (estimate).

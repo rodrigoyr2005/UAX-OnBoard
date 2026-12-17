@@ -63,7 +63,8 @@ export function getEmployee(id: string) {
 }
 
 export interface TaskFilters {
-  status?: TaskStatus;
+  /** "OPEN" = PENDING or FAILED (the default view of the queue). */
+  status?: TaskStatus | "OPEN";
   type?: TaskType;
   systemId?: string;
   employeeId?: string;
@@ -72,7 +73,8 @@ export interface TaskFilters {
 /** FR-05: the IT task queue with filters. Open tasks first, oldest due date first. */
 export function listTasks(filters: TaskFilters) {
   const where: Prisma.AccessTaskWhereInput = {};
-  if (filters.status) where.status = filters.status;
+  if (filters.status === "OPEN") where.status = { in: ["PENDING", "FAILED"] };
+  else if (filters.status) where.status = filters.status;
   if (filters.type) where.type = filters.type;
   if (filters.systemId) where.systemId = filters.systemId;
   if (filters.employeeId) where.employeeId = filters.employeeId;
