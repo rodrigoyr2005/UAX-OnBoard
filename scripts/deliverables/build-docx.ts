@@ -353,7 +353,7 @@ function plannedVsActual(): string[][] {
       m.title,
       m.planned,
       c ? `${c.date.slice(0, 10)} (commit \`${c.hash}\`)` : m.id === "Stretch" ? "Not done" : "In progress when this document was generated",
-      c ? "Completed ahead of plan" : m.id === "Stretch" ? "Optional item" : "Pending",
+      c ? (m.id === "Stretch" ? "Optional item completed" : "Completed ahead of plan") : m.id === "Stretch" ? "Optional item" : "Pending",
     ];
   });
 }
