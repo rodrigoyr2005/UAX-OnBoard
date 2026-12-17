@@ -632,7 +632,7 @@ function physicalArchitecture(): Block[] {
       [1.5, 1.4, 3.6],
     ),
     p(
-      "**CI pipeline** (`.github/workflows/ci.yml`, on push and pull request to `main`): `npm ci` → lint → type-check → Prisma migrate and seed on a fresh SQLite file → Vitest with coverage (fails under 80 % lines on `src/domain`) → `next build` → Playwright E2E in mock mode → upload of test reports as artifacts.",
+      "**CI pipeline** (`.github/workflows/ci.yml`, on push and pull request to `main`): `npm ci` → lint → format check → type-check → Prisma migrate and seed on a fresh SQLite file → Vitest with coverage (fails under 80 % lines on `src/domain`) → `next build` → Playwright E2E in mock mode → upload of test reports as artifacts.",
     ),
     h2("5.3 Database architecture"),
     ...bullets([
@@ -817,7 +817,7 @@ function testingReport(): Block[] {
     ...(ciGreen && ci
       ? [
           p(
-            `**CI status.** The workflow \`.github/workflows/ci.yml\` runs the same steps on GitHub Actions (install, lint, type-check, migrate and seed, unit and integration tests with coverage, build, E2E with axe, upload of reports) on every push and pull request to \`main\`. The latest recorded run on \`main\` (${ci.date}, commit \`${ci.commit}\`) **passed every step**: ${ci.url}`,
+            `**CI status.** The workflow \`.github/workflows/ci.yml\` runs the same steps on GitHub Actions (install, lint, format check, type-check, migrate and seed, unit and integration tests with coverage, build, E2E with axe, upload of reports) on every push and pull request to \`main\`. The latest recorded run on \`main\` (${ci.date}, commit \`${ci.commit}\`) **passed every step**: ${ci.url}`,
           ),
         ]
       : [
