@@ -98,3 +98,19 @@ completed by the team.
   - The GitHub repository is private: the evaluators need to be given access (or the repository made public) to see the source code.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 2–3 hours (estimate).
+
+## 2026-12-17 — Quality audit: code, security, GitHub accuracy and planning diagrams
+
+- Task requested: review the whole project critically (code, security, compliance with the specification, documents and slides) and improve whatever can be improved.
+- What Claude Code generated: a line-by-line audit of the domain, the server actions, the session and RBAC code and the GitHub connector; a review of the Word document, the slides and the pitch script against the running application. Resulting changes: HR can correct an employee's GitHub username and the failed automated task is retried at once (`updateGithubUsername`, audit action `EMPLOYEE_UPDATED`, permission `employees:update`); the GitHub connector reports the access level GitHub actually grants; baseline security headers on every response; an "Overdue tasks" filter behind the overdue KPI and an explicit notice when the queue shows only the first 300 tasks; a new end-to-end suite (`tests/e2e/nfr01-security.spec.ts`) that requests every protected page as an anonymous user and as each role and checks the session cookie and the headers; a Prettier check in the CI workflow; WBS and Gantt diagrams for the project plan; a "known security limitations" list in the physical architecture document.
+- Problems found and how they were fixed:
+  - The documents and the UI said that the invited GitHub collaborator receives read access. GitHub only applies the requested `pull` level on organisation-owned repositories; collaborators of a personal repository (the demo repository) always get write access. The connector now reports the level returned by the API, and the README, the documentation and the settings page explain the difference.
+  - A wrong or missing GitHub username left the automated task FAILED for ever, because the username could not be edited (the user guide wrongly told the reader to "fix it and retry"). HR can now correct it on the employee page; the username is locked once access has been granted, so the revocation always targets the same account.
+  - While writing that feature, a unit test caught the audit entry recording the new username as the "previous" value; the previous value is now captured before the update (the same class of defect as in Milestone 1).
+  - The "mock mode" banner and the settings page decided the mode with a different rule from the connector factory (they ignored a missing owner or repository); all three now use one function, `usesRealGitHub`.
+  - The task queue silently cut the list at 300 rows and reported "300 tasks found"; it now shows the real total and says when only the first 300 are listed. The "overdue tasks" KPI linked to all open tasks; it now links to the overdue filter.
+  - The user guide and the demo script named buttons that do not exist ("Mark done", "New employee"); the texts now use the labels of the application ("Done", "Register employee").
+  - The WBS was a text tree with two items per line that was hard to read; it is now a diagram, and the schedule has a Gantt chart.
+  - The defects table of the testing report had an empty first column for entries that are not milestones.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 4–6 hours (estimate).

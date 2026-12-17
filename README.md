@@ -50,18 +50,18 @@ identity team or an affordable tool to control this. OnBoard focuses on exactly 
 
 ## Features (MVP)
 
-| ID    | Feature                                                                                                                                                               |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-01 | Login with email and password; one role per user (HR, IT, SECURITY_ADMIN) that controls what each user sees and does                                                  |
-| FR-02 | Systems catalog (Email, VPN, GitHub, Jira, CRM, Slack…), each `MANUAL` or `AUTOMATED_GITHUB`                                                                          |
-| FR-03 | Role templates (Developer, Sales, Support, Intern) listing the systems a job role needs                                                                               |
-| FR-04 | Register a joiner → one GRANT task per template system, due on the start date                                                                                         |
-| FR-05 | IT task queue filterable by status, type, system and employee; mark DONE or FAILED with a note                                                                        |
-| FR-06 | Offboard a leaver → one REVOKE task for every system that was granted                                                                                                 |
-| FR-07 | Real GitHub automation: GRANT adds the user as read-only collaborator of the demo repository; REVOKE cancels the invitation and removes them; failures can be retried |
-| FR-08 | **Orphaned access alerts**: a REVOKE still open more than N days (default 3) after the end date is shown in red on the dashboard                                      |
-| FR-09 | Insert-only audit log of every state-changing action, with filters and CSV export                                                                                     |
-| FR-10 | Role-aware dashboard KPIs: active, onboarding and offboarding employees, pending, overdue and failed tasks, orphaned accesses                                         |
+| ID    | Feature                                                                                                                                                                                                                   |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-01 | Login with email and password; one role per user (HR, IT, SECURITY_ADMIN) that controls what each user sees and does                                                                                                      |
+| FR-02 | Systems catalog (Email, VPN, GitHub, Jira, CRM, Slack…), each `MANUAL` or `AUTOMATED_GITHUB`                                                                                                                              |
+| FR-03 | Role templates (Developer, Sales, Support, Intern) listing the systems a job role needs                                                                                                                                   |
+| FR-04 | Register a joiner → one GRANT task per template system, due on the start date                                                                                                                                             |
+| FR-05 | IT task queue filterable by status, type, system and employee; mark DONE or FAILED with a note                                                                                                                            |
+| FR-06 | Offboard a leaver → one REVOKE task for every system that was granted                                                                                                                                                     |
+| FR-07 | Real GitHub automation: GRANT adds the user as collaborator of the demo repository (lowest level requested); REVOKE cancels the invitation and removes them; failures can be retried, and HR can correct a wrong username |
+| FR-08 | **Orphaned access alerts**: a REVOKE still open more than N days (default 3) after the end date is shown in red on the dashboard                                                                                          |
+| FR-09 | Insert-only audit log of every state-changing action, with filters and CSV export                                                                                                                                         |
+| FR-10 | Role-aware dashboard KPIs: active, onboarding and offboarding employees, pending, overdue and failed tasks, orphaned accesses                                                                                             |
 
 Employee status is computed by the domain, never set from the UI: `ONBOARDING → ACTIVE` when every GRANT task is done, `OFFBOARDING → OFFBOARDED` when every REVOKE task is done.
 
@@ -102,14 +102,19 @@ every page, server action and route handler; the sidebar only hides what the rol
 ![Component diagram](docs/architecture/component-diagram.png)
 
 Diagrams (Mermaid sources + PNG) in [`docs/architecture/`](docs/architecture/): component, ER, onboarding and
-offboarding processes, onboarding sequence, deployment and the AI pipeline. Regenerate them with `npm run diagrams`.
+offboarding processes, onboarding sequence, deployment, the AI pipeline, the WBS and the planned schedule (Gantt).
+Regenerate them with `npm run diagrams`.
 
 ### Design decision: one repository only
 
 There is a single GitHub repository — this one. `GITHUB_DEMO_REPO` points to it, so during the demo the onboarded
-teammate receives **read access to this repository** and loses it when offboarded. Trade-off: in a real company the
+teammate receives **access to this repository** and loses it when offboarded. Trade-off: in a real company the
 target would be the company's own repositories (and other systems such as Google Workspace or Slack); the connector
 interface allows adding those without touching the domain.
+
+Access level: the connector requests the lowest level (`pull`, read-only). GitHub only applies the requested level
+on **organisation-owned** repositories; collaborators of a repository owned by a personal account (this one) always
+get write access. The task note records the level GitHub actually reports.
 
 ## Setup (Windows PowerShell)
 
@@ -165,7 +170,12 @@ GitHub usernames containing `fail` simulate an API error to demonstrate failure 
 3. Repository permissions: **Administration → Read and write** (Metadata read-only is added automatically). Short expiry (e.g. 7 days).
 4. In `.env`: `GITHUB_MODE="real"` and `GITHUB_TOKEN="<the token>"`. Never commit `.env`.
 5. Restart `npm run dev`. _Settings_ (admin) shows "Real (GitHub REST API)".
-6. Onboard a Developer with a **teammate's** GitHub username (not the repository owner): they receive an invitation to the repository. Offboarding removes them (or cancels the pending invitation).
+6. Onboard a Developer with a **teammate's** GitHub username: they receive an invitation to the repository.
+   Offboarding removes them (or cancels the pending invitation).
+7. Use an account that is **not** the repository owner and **not** already a collaborator: for an existing
+   collaborator the grant only reports "already has access" and the revocation would remove them from the repository.
+8. If the username was mistyped, the GitHub task fails with a readable error: HR opens the employee page, uses
+   **Change GitHub username** and saves; the task is retried automatically.
 
 ## Scripts
 
@@ -200,7 +210,7 @@ start and the demo data is seeded on the first start only. Reset: `docker compos
 
 - **Unit** (`tests/unit`): task generation, status transitions, orphan detection, RBAC, audit events and CSV, GitHub connector and error mapping, services with in-memory repositories.
 - **Integration** (`tests/integration`): onboarding/offboarding services on a real SQLite test database with the mock connector; database-level immutability of the audit log.
-- **E2E** (`tests/e2e`, Playwright, mock mode): login and navigation per role, onboarding with GitHub automation, IT queue, offboarding, orphan alert, audit + CSV, axe accessibility checks.
+- **E2E** (`tests/e2e`, Playwright, mock mode): login and navigation per role, onboarding with GitHub automation, IT queue, offboarding, orphan alert, audit + CSV, server-side access control on every protected route for every role, session cookie flags and security headers (NFR-01), axe accessibility checks.
 - **Performance** (NFR-02, `npm run perf:check`): 200 employees and ~1,400 tasks on the production build; p95 of the dashboard, employee list and task queue well under 500 ms (see the summary).
 
 Every test suite is named after its requirement ID. Latest results: [`docs/test-results/summary.md`](docs/test-results/summary.md).

@@ -34,7 +34,9 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
 2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera), then `npm run dev`.
 3. Real GitHub mode: `.env` with `GITHUB_MODE="real"` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
-   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator.
+   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
+   (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
+   If the username is mistyped during the demo, use _Change GitHub username_ on the employee page: the task is retried.
 4. Open the backup video `deliverables/demo-backup.webm` in a second window, ready to play.
 5. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter).
 
@@ -88,24 +90,24 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 | Step | Time | Role | Action on screen | What to say |
 |---|---|---|---|---|
-| 1 | 0:00–0:45 | HR | Log in as hr@onboard.local. Employees → New employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Register. | “HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: our teammate has just received the invitation to the repository.” |
-| 2 | 0:45–1:20 | IT | Log out. Log in as it@onboard.local. Tasks → filter by employee Ana García → Mark done on Email, VPN, Slack and Jira. | “IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.” |
+| 1 | 0:00–0:45 | HR | Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Click Register and generate tasks. | “HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: our teammate has just received the invitation to the repository.” |
+| 2 | 0:45–1:20 | IT | Log out. Log in as it@onboard.local. Task queue → filter by employee Ana García → click Done on Email, VPN, Slack and Jira. | “IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.” |
 | 3 | 1:20–1:55 | HR | Log out. Log in as HR. Employees → Ana García → Offboard with end date today. | “One action generates a revoke task for every access that was granted, and the GitHub access is removed automatically.” |
 | 4 | 1:55–2:30 | Admin | Log out. Log in as admin@onboard.local. Point at the red orphaned access alert (Sofía Herrera, VPN). Open Audit log → filter → Export CSV. | “This is the forgotten case: Sofía's VPN access is still open five days after she left, and the admin sees it immediately. Every action is in an insert-only audit log that we can export as evidence.” |
 
-**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (67 s, mock mode, same steps) and narrate over it.
+**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (about one minute, mock mode, same steps) and narrate over it.
 
 ### 9. AI pipeline — 0:50
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 69 source files, 115 automated tests, 29 problems found and fixed, and an estimated 56 to 71 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 37 problems found and fixed, and an estimated 60 to 77 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 
 **Presenter:** Gabriel Hernanz
 
-> Quality in numbers: 115 of 115 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies, and the whole pipeline is green on main.
+> Quality in numbers: 129 of 129 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies, and the whole pipeline is green on main.
 
 ### 11. Lessons learned — 0:30
 
@@ -128,10 +130,13 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 ## Likely questions (prepared answers)
 
 - **Why only GitHub is automated?** It has a free, well-documented API and shows the full pattern (grant, revoke, errors, retry). Other systems are tracked as manual tasks; new connectors implement the same `AccessConnector` interface.
+- **What access does the teammate get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
+- **What if HR types the wrong GitHub username?** The task fails with a readable error; HR corrects the username on the employee page and OnBoard retries the task. Once access is granted the username is locked, so the revocation always targets the same account.
+- **Is the application itself secure?** Passwords are hashed with bcrypt, the session cookie is encrypted and httpOnly, every page and action checks the role on the server, and automated tests request every protected page as each role. Known limits of the MVP: no login rate limiting, no MFA or SSO.
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
-- **How do you know the AI code is correct?** 115 automated tests named after the requirements, 100 % line coverage on the domain, CI, and human review of every milestone; the AI log lists the mistakes found.
+- **How do you know the AI code is correct?** 129 automated tests named after the requirements, 100 % line coverage on the domain, CI, and human review of every milestone; the AI log lists the mistakes found.
 - **Is the audit log really immutable?** Yes: database triggers reject any update or delete of audit entries, and the application has no edit or delete function (NFR-07).
-- **Is it fast enough?** With 200 employees and 1423 tasks, the slowest page answers in 129 ms at the 95th percentile, against a target of 500 ms (NFR-02, `npm run perf:check`).
+- **Is it fast enough?** With 200 employees and 1423 tasks, the slowest page answers in 122 ms at the 95th percentile, against a target of 500 ms (NFR-02, `npm run perf:check`).
 - **Why SQLite?** Zero installation for an MVP and a demo; Prisma allows moving to PostgreSQL by changing the provider.
 - **What about personal data (GDPR)?** Only the data the process needs is stored (name, work email, department, optional GitHub username, dates); retention would be defined with the company.
 

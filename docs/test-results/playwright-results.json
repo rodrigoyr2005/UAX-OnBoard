@@ -3,7 +3,9 @@
     "argv": [
       "/opt/node22/bin/node",
       "/home/user/OnBoard/node_modules/.bin/playwright",
-      "test"
+      "test",
+      "--trace",
+      "off"
     ],
     "configFile": "/home/user/OnBoard/playwright.config.ts",
     "rootDir": "/home/user/OnBoard/tests/e2e",
@@ -114,12 +116,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 882,
+                      "duration": 694,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:55:57.686Z",
+                      "startTime": "2026-12-17T18:32:05.180Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -148,12 +150,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1840,
+                      "duration": 1713,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:55:58.893Z",
+                      "startTime": "2026-12-17T18:32:05.973Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -182,12 +184,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2918,
+                      "duration": 2765,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:00.747Z",
+                      "startTime": "2026-12-17T18:32:07.706Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -216,12 +218,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2112,
+                      "duration": 1958,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:03.675Z",
+                      "startTime": "2026-12-17T18:32:10.479Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -250,12 +252,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1575,
+                      "duration": 1448,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:05.796Z",
+                      "startTime": "2026-12-17T18:32:12.445Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -301,12 +303,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 235,
+                      "duration": 209,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:07.392Z",
+                      "startTime": "2026-12-17T18:32:13.914Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -335,12 +337,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1132,
+                      "duration": 1108,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:07.638Z",
+                      "startTime": "2026-12-17T18:32:14.131Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -369,12 +371,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1464,
+                      "duration": 1432,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:08.782Z",
+                      "startTime": "2026-12-17T18:32:15.246Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -403,12 +405,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1299,
+                      "duration": 1224,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:10.258Z",
+                      "startTime": "2026-12-17T18:32:16.688Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -437,12 +439,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1190,
+                      "duration": 1128,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:11.568Z",
+                      "startTime": "2026-12-17T18:32:17.921Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -471,12 +473,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1200,
+                      "duration": 1176,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:12.772Z",
+                      "startTime": "2026-12-17T18:32:19.059Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -513,12 +515,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1747,
+                      "duration": 1676,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:13.983Z",
+                      "startTime": "2026-12-17T18:32:20.243Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -547,12 +549,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1491,
+                      "duration": 1461,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:15.741Z",
+                      "startTime": "2026-12-17T18:32:21.931Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -598,12 +600,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2698,
+                      "duration": 2638,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:17.250Z",
+                      "startTime": "2026-12-17T18:32:23.404Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -640,12 +642,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1610,
+                      "duration": 1488,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:19.959Z",
+                      "startTime": "2026-12-17T18:32:26.051Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -674,12 +676,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1233,
+                      "duration": 1156,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:21.581Z",
+                      "startTime": "2026-12-17T18:32:27.548Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -725,12 +727,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1430,
+                      "duration": 1376,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:22.833Z",
+                      "startTime": "2026-12-17T18:32:28.722Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -759,12 +761,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1425,
+                      "duration": 1350,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:24.272Z",
+                      "startTime": "2026-12-17T18:32:30.108Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -775,6 +777,40 @@
               "id": "1f1785dee40219527314-4c51287e44f441f4d482",
               "file": "lifecycle.spec.ts",
               "line": 39,
+              "column": 7
+            },
+            {
+              "title": "FR-07 HR corrects a wrong GitHub username and the failed task is retried automatically",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1484,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:31.465Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f1785dee40219527314-3915b91e4842b759854e",
+              "file": "lifecycle.spec.ts",
+              "line": 46,
               "column": 7
             },
             {
@@ -793,12 +829,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1341,
+                      "duration": 1299,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:25.705Z",
+                      "startTime": "2026-12-17T18:32:32.959Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -808,7 +844,7 @@
               ],
               "id": "1f1785dee40219527314-a5c204d30a1237eb5292",
               "file": "lifecycle.spec.ts",
-              "line": 46,
+              "line": 62,
               "column": 7
             }
           ]
@@ -816,7 +852,7 @@
         {
           "title": "FR-05 / FR-06 IT completes tasks and HR offboards",
           "file": "lifecycle.spec.ts",
-          "line": 60,
+          "line": 76,
           "column": 6,
           "specs": [
             {
@@ -835,12 +871,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6773,
+                      "duration": 6401,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:27.058Z",
+                      "startTime": "2026-12-17T18:32:34.265Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -850,7 +886,7 @@
               ],
               "id": "1f1785dee40219527314-1c5f36b245ed75ed044f",
               "file": "lifecycle.spec.ts",
-              "line": 61,
+              "line": 77,
               "column": 7
             }
           ]
@@ -858,11 +894,232 @@
         {
           "title": "FR-08 / FR-10 dashboard",
           "file": "lifecycle.spec.ts",
-          "line": 113,
+          "line": 129,
           "column": 6,
           "specs": [
             {
               "title": "admin sees the seeded orphaned access as a red alert and all KPIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1147,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:40.675Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f1785dee40219527314-66c609648893e819e2db",
+              "file": "lifecycle.spec.ts",
+              "line": 130,
+              "column": 7
+            },
+            {
+              "title": "HR sees employee KPIs but no orphan alert; IT sees task KPIs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2052,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:41.828Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f1785dee40219527314-8dd5491ed49737e1df64",
+              "file": "lifecycle.spec.ts",
+              "line": 144,
+              "column": 7
+            },
+            {
+              "title": "changing the threshold N updates the alert (FR-08 setting)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1596,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:43.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f1785dee40219527314-a56d1d44d234ee35a754",
+              "file": "lifecycle.spec.ts",
+              "line": 155,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "nfr01-security.spec.ts",
+      "file": "nfr01-security.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NFR-01 server-side access control on every protected route",
+          "file": "nfr01-security.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "anonymous requests to every protected page are sent to the login page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 196,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:45.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75c85debff63232fd9ce-37729b69790caa3112c4",
+              "file": "nfr01-security.spec.ts",
+              "line": 23,
+              "column": 7
+            },
+            {
+              "title": "HR is refused the task queue and every administration page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:45.706Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75c85debff63232fd9ce-4a49fa4c72d6099d8ab6",
+              "file": "nfr01-security.spec.ts",
+              "line": 28,
+              "column": 7
+            },
+            {
+              "title": "IT is refused the employee pages and every administration page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:46.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75c85debff63232fd9ce-70785222b6ff1940c181",
+              "file": "nfr01-security.spec.ts",
+              "line": 38,
+              "column": 7
+            },
+            {
+              "title": "SECURITY_ADMIN can open every protected page",
               "ok": true,
               "tags": [],
               "tests": [
@@ -882,7 +1139,7 @@
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:33.847Z",
+                      "startTime": "2026-12-17T18:32:48.102Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -890,13 +1147,21 @@
                   "status": "expected"
                 }
               ],
-              "id": "1f1785dee40219527314-66c609648893e819e2db",
-              "file": "lifecycle.spec.ts",
-              "line": 114,
+              "id": "75c85debff63232fd9ce-f6f0668a75b6888cc016",
+              "file": "nfr01-security.spec.ts",
+              "line": 55,
               "column": 7
-            },
+            }
+          ]
+        },
+        {
+          "title": "NFR-01 session cookie and security headers",
+          "file": "nfr01-security.spec.ts",
+          "line": 63,
+          "column": 6,
+          "specs": [
             {
-              "title": "HR sees employee KPIs but no orphan alert; IT sees task KPIs",
+              "title": "the session cookie is httpOnly and SameSite=Lax, and never readable from scripts",
               "ok": true,
               "tags": [],
               "tests": [
@@ -911,12 +1176,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2143,
+                      "duration": 1094,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:35.103Z",
+                      "startTime": "2026-12-17T18:32:49.357Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -924,13 +1189,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "1f1785dee40219527314-8dd5491ed49737e1df64",
-              "file": "lifecycle.spec.ts",
-              "line": 128,
+              "id": "75c85debff63232fd9ce-d5c1e965fb2f993dd61e",
+              "file": "nfr01-security.spec.ts",
+              "line": 64,
               "column": 7
             },
             {
-              "title": "changing the threshold N updates the alert (FR-08 setting)",
+              "title": "a tampered session cookie is rejected",
               "ok": true,
               "tags": [],
               "tests": [
@@ -945,12 +1210,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1721,
+                      "duration": 1095,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-17T17:56:37.259Z",
+                      "startTime": "2026-12-17T18:32:50.460Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -958,9 +1223,43 @@
                   "status": "expected"
                 }
               ],
-              "id": "1f1785dee40219527314-a56d1d44d234ee35a754",
-              "file": "lifecycle.spec.ts",
-              "line": 139,
+              "id": "75c85debff63232fd9ce-29ec815a206c1266f0cc",
+              "file": "nfr01-security.spec.ts",
+              "line": 76,
+              "column": 7
+            },
+            {
+              "title": "responses carry the baseline security headers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-17T18:32:51.564Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "75c85debff63232fd9ce-c574c56acb08d191bbb3",
+              "file": "nfr01-security.spec.ts",
+              "line": 83,
               "column": 7
             }
           ]
@@ -970,9 +1269,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-17T17:55:51.883Z",
-    "duration": 47179.473,
-    "expected": 23,
+    "startTime": "2026-12-17T18:31:59.576Z",
+    "duration": 52191.336,
+    "expected": 31,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0
