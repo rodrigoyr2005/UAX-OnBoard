@@ -1,6 +1,6 @@
 # Test results summary
 
-Generated: 2026-12-17 18:35 UTC — from the latest local runs (mock GitHub mode).
+Generated: 2026-12-17 18:43 UTC — from the latest local runs (mock GitHub mode).
 
 ## Totals
 
@@ -36,7 +36,7 @@ Serious + critical violations on key pages: **0**.
 
 ## Continuous integration (GitHub Actions)
 
-Latest run on `main`: **success** — 2026-12-17 18:01 UTC, commit `f7f3024` — https://github.com/rodrigoyr2005/UAX-OnBoard/actions/runs/50120791984 (refresh with `npm run ci:status`).
+Latest run on `main`: **success** — 2026-12-17 18:40 UTC, commit `5a20c7c` — https://github.com/rodrigoyr2005/UAX-OnBoard/actions/runs/50128834620 (refresh with `npm run ci:status`).
 
 ## Performance (NFR-02, target p95 < 500 ms)
 
