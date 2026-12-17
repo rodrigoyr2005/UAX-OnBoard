@@ -181,7 +181,9 @@ Add indexes on `AccessTask(status, type, dueDate)`, `AccessTask(employeeId)` and
 
 ## 9. GitHub integration (FR-07)
 
-Env vars: `GITHUB_MODE` (`real` | `mock`, default `mock`), `GITHUB_TOKEN` (fine-grained PAT with **Administration: Read and write** on the demo repository only), `GITHUB_OWNER`, `GITHUB_DEMO_REPO` (a **separate** repo, `onboard-demo-workspace`, never this project's repo).
+Env vars: `GITHUB_MODE` (`real` | `mock`, default `mock`), `GITHUB_TOKEN` (fine-grained PAT with **Administration: Read and write** on this repository only), `GITHUB_OWNER`, `GITHUB_DEMO_REPO`.
+
+**There is only one repository: this one (`OnBoard`).** The team does not want a second repository or an organization. `GITHUB_DEMO_REPO` is set to this same repository. During the demo, the onboarded teammate receives read access to this repository and loses it when offboarded. Document this decision (and its trade-off: in a real company the target would be the company's own repositories) in the architecture and the README.
 
 - GRANT: `PUT /repos/{owner}/{repo}/collaborators/{username}` with `pull` permission.
 - REVOKE: delete the pending invitation for that username if present, then `DELETE /repos/{owner}/{repo}/collaborators/{username}`. "Not found" = success (idempotent).
@@ -283,7 +285,7 @@ Generate it with a script (`scripts/deliverables/build-docx.ts`, `npm run build:
 
 ## 16. Presentation specification — `deliverables/OnBoard_Pitch.pptx`
 
-Generate with `pptxgenjs` (`scripts/deliverables/build-pptx.ts`, `npm run build:pptx`). 16:9, clean professional design, consistent colour palette (dark navy + one accent colour), large readable fonts (titles ≥ 28 pt, body ≥ 16 pt), few words per slide, visuals over text. **Speaker notes on every slide** with what to say and the target time. Total ≈ 10 minutes.
+Generate with `pptxgenjs` (`scripts/deliverables/build-pptx.ts`, `npm run build:pptx`). 16:9, clean professional design, consistent colour palette (dark navy + one accent colour), large readable fonts (titles ≥ 28 pt, body ≥ 16 pt), few words per slide, visuals over text. **Speaker notes on every slide** with what to say and the target time. **Total must be 10 minutes maximum** (the timings below add up to exactly 10:00); the pitch script must fit that when read aloud at a normal pace (~130 words per minute).
 
 | # | Slide | Time | Content |
 |---|---|---|---|
@@ -294,7 +296,7 @@ Generate with `pptxgenjs` (`scripts/deliverables/build-pptx.ts`, `npm run build:
 | 5 | Project planning | 0:50 | WBS summary, 4-day timeline, milestones, top risks, planned vs actual |
 | 6 | Logical architecture | 0:50 | Component diagram (BCE) + one-line explanation |
 | 7 | Physical architecture | 0:40 | Deployment diagram + stack |
-| 8 | Live demo | 3:00 | Title slide "Live demo" + demo steps in notes (section 17) |
+| 8 | Live demo | 2:30 | Title slide "Live demo" + demo steps in notes (section 17) |
 | 9 | AI pipeline | 0:50 | Chat → CLAUDE.md → Claude Code → tests → CI; key numbers from the AI log |
 | 10 | Testing & quality | 0:30 | Tests passed, coverage %, axe, CI badge |
 | 11 | Lessons learned | 0:30 | 3 lessons (scope control, specification quality, human review of AI output) |
