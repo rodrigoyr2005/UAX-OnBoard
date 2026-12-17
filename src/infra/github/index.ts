@@ -10,7 +10,7 @@ export interface GitHubConfig {
   repo: string;
 }
 
-export function readGitHubConfig(env: NodeJS.ProcessEnv = process.env): GitHubConfig {
+export function readGitHubConfig(env: Record<string, string | undefined> = process.env): GitHubConfig {
   return {
     mode: env.GITHUB_MODE === "real" ? "real" : "mock",
     token: env.GITHUB_TOKEN ?? "",

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ROLES, SYSTEM_TYPES } from "@/domain/types";
-import { parseDateOnly } from "./dates";
+import { AUDIT_ACTIONS, ENTITY_TYPES } from "@/domain/audit/events";
+import { addDays, parseDateOnly } from "./dates";
 
 /** GitHub usernames: alphanumeric or single hyphens, cannot start/end with a hyphen, max 39 chars. */
 export const GITHUB_USERNAME = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
@@ -74,4 +75,32 @@ export const roleSchema = z.enum(ROLES);
 /** First validation message of a failed parse, for showing next to a form. */
 export function firstIssue(error: z.ZodError): string {
   return error.issues[0]?.message ?? "Invalid input";
+}
+
+const optionalDate = z
+  .string()
+  .trim()
+  .optional()
+  .transform((value) => (value ? (parseDateOnly(value) ?? undefined) : undefined));
+
+/** FR-09: audit log filters from the query string. Unknown values are ignored, never trusted. */
+export const auditFilterSchema = z.object({
+  action: z.enum(AUDIT_ACTIONS).optional().catch(undefined),
+  entityType: z.enum(ENTITY_TYPES).optional().catch(undefined),
+  actorId: z.string().trim().max(40).optional().catch(undefined),
+  from: optionalDate.catch(undefined),
+  to: optionalDate.catch(undefined),
+});
+
+export type ParsedAuditFilters = z.infer<typeof auditFilterSchema>;
+
+/** Converts the parsed filters to a query (the "to" date is inclusive). */
+export function auditFiltersToQuery(filters: ParsedAuditFilters) {
+  return {
+    action: filters.action,
+    entityType: filters.entityType,
+    actorId: filters.actorId || undefined,
+    from: filters.from,
+    to: filters.to ? addDays(filters.to, 1) : undefined,
+  };
 }

@@ -28,3 +28,15 @@ completed by the team.
   - The task queue initially defaulted to `PENDING`, hiding `FAILED` tasks from IT; changed to an "Open (pending or failed)" default.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 8–10 hours (estimate).
+
+## 2026-12-17 — Milestone 3: GitHub automation, retries and audit log
+
+- Task requested: real and mock GitHub connectors behind the `AccessConnector` interface (FR-07), automatic completion and retry of automated tasks, readable error mapping (NFR-03), audit entries for every state-changing action, the audit page with filters and CSV export (FR-09), and proof that audit entries cannot be changed (NFR-07).
+- What Claude Code generated: `GitHubConnector` (Octokit: add collaborator with `pull` permission; revoke = cancel pending invitation + remove collaborator, "not found" treated as success) behind a small `GitHubApi` interface so it can be tested without network; `MockGitHubConnector` (fails for usernames containing `fail`); environment-based connector selection that falls back to mock mode without a token; `mapGitHubError` for 401/403/404/422/429/5xx and network errors; `/admin/audit` with filters by action, entity, actor and dates; `/admin/audit/export` CSV route (RFC 4180 escaping, formula-injection protection, export itself audited); 21 new unit tests, 2 integration tests on the SQLite triggers and 3 new E2E tests.
+- Problems found and how they were fixed:
+  - Prisma reports the SQLite trigger's `RAISE(ABORT)` as a "foreign key constraint" error, so the first immutability test expected the wrong message. The test now checks that Prisma updates/deletes are rejected and that raw SQL shows the trigger message, and that the row is unchanged.
+  - `next build` type-checks the tests too and rejected a plain object passed as `NodeJS.ProcessEnv` (Next.js makes `NODE_ENV` required). The config reader now accepts a simple string map.
+  - The GitHub repository was renamed to `UAX-OnBoard` during development; `.env.example` was updated (`GITHUB_DEMO_REPO="UAX-OnBoard"`).
+  - Real GitHub mode could not be exercised from the development container (no token available, by design). It is covered by unit tests with a faked API; the team must run the real-mode check before the pitch (see README).
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 6–8 hours (estimate).
