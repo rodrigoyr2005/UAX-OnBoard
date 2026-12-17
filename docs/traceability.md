@@ -24,3 +24,10 @@ Results come from the latest local run (see `docs/test-results/summary.md`).
 | NFR-07 Auditability                   | `prisma/migrations/*_init/migration.sql` (triggers), `src/domain/ports.ts` (`AuditRepository`), `src/infra/db/repositories.ts`                                                                    | `tests/unit/audit.test.ts`, `tests/integration/audit-immutability.test.ts`                                                                                                                                               | Pass                                                |
 
 Test totals of the latest run: see [`test-results/summary.md`](test-results/summary.md).
+
+## Where each requirement is documented
+
+| Artefact                                                         | Content                                                                                                                                        |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `deliverables/OnBoard_Documentation.docx` (`npm run build:docx`) | Section 2: FR/NFR tables, user stories US-01–US-11, use cases UC-01–UC-04, V-Model table. Section 6.5 and Appendix B: this matrix with results |
+| `deliverables/OnBoard_Pitch.pptx` (`npm run build:pptx`)         | Slides 3–4 (scope), 8 (demo of FR-01 to FR-10), 10 (testing and quality)                                                                       |

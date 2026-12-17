@@ -54,3 +54,14 @@ completed by the team.
   - Small UI fixes found in the screenshots: truncated filter labels in the task queue.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 10–12 hours (estimate).
+
+## 2026-12-17 — Milestone 5: Word documentation package
+
+- Task requested: generate `deliverables/OnBoard_Documentation.docx` with the 8 documents required by the course (CLAUDE.md section 15), built from real repository data and regenerable with `npm run build:docx`.
+- What Claude Code generated: `scripts/deliverables/lib/data.ts` (single source of real data shared by the Word and PowerPoint generators: Vitest and Playwright JSON reports, coverage, axe results, git history, AI log, traceability matrix, source statistics, installed package versions), `scripts/deliverables/lib/docx-helpers.ts` (headings, rich text, shaded tables, figures with numbered captions) and `scripts/deliverables/build-docx.ts`. The document (A4, 2.5 cm margins, Calibri 11 pt, header, page numbers, Word table of contents) contains the cover page, sections 1–8 (business case, requirements with 11 user stories, 4 use cases and V-Model table, project plan with WBS, RACI, risk register and planned vs actual from git, logical and physical architecture with the 7 diagrams, testing report with per-file inventory and real results, user guide with screenshots, use of AI tools) and appendices A–D.
+- Problems found and how they were fixed:
+  - The first layout check (document converted to PDF and rendered page by page) showed code blocks (WBS, repository tree) wrapping and a cramped milestone column; lines were shortened and column widths adjusted.
+  - ESLint's React rules flagged a helper named `useCase` as a React Hook; renamed to `ucTable`.
+  - Results that do not exist yet are not invented: the CI run on `main` (branch not merged), the real-GitHub check and the NFR-02 measurement are stated as pending, and `[Team input: …]` placeholders mark the team's reflections.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 12–15 hours of writing and formatting (estimate).
