@@ -29,18 +29,18 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
     status:
       params.status === undefined
         ? ("OPEN" as const)
-        : pick<TaskStatus | "OPEN">(params.status, [...TASK_STATUSES, "OPEN"]),
+        : pick<TaskStatus | "OPEN" | "OVERDUE">(params.status, [...TASK_STATUSES, "OPEN", "OVERDUE"]),
     type: pick<TaskType>(params.type, TASK_TYPES),
     systemId: params.systemId || undefined,
     employeeId: params.employeeId || undefined,
   };
-  const [tasks, systems, employees, threshold] = await Promise.all([
-    listTasks(filters),
+  const now = new Date();
+  const [{ rows: tasks, total }, systems, employees, threshold] = await Promise.all([
+    listTasks(filters, now),
     listSystems(),
     listEmployeeOptions(),
     orphanThreshold(),
   ]);
-  const now = new Date();
   const canUpdate = can(user.role, "tasks:update");
   const canSeeEmployees = can(user.role, "employees:view");
 
@@ -62,6 +62,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
           </label>
           <select id="f-status" name="status" defaultValue={filters.status ?? ""} className="input">
             <option value="OPEN">Open tasks</option>
+            <option value="OVERDUE">Overdue tasks</option>
             <option value="">All statuses</option>
             {TASK_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -120,7 +121,10 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
       </form>
 
       <p className="mb-2 text-sm text-slate-700" aria-live="polite">
-        {tasks.length} task{tasks.length === 1 ? "" : "s"} found
+        {total} task{total === 1 ? "" : "s"} found
+        {total > tasks.length
+          ? ` — showing the first ${tasks.length}; use the filters to narrow the list`
+          : ""}
       </p>
       {tasks.length === 0 ? (
         <EmptyState>No tasks match these filters.</EmptyState>

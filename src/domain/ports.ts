@@ -63,6 +63,7 @@ export interface EmployeeRepository {
   create(input: NewEmployee): Promise<EmployeeRecord>;
   updateStatus(id: string, status: EmployeeStatus): Promise<EmployeeRecord>;
   startOffboarding(id: string, endDate: Date): Promise<EmployeeRecord>;
+  updateGithubUsername(id: string, githubUsername: string | null): Promise<EmployeeRecord>;
 }
 
 export interface TaskPatch {

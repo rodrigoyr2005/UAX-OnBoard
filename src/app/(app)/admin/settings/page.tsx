@@ -2,7 +2,7 @@ import { ActionForm } from "@/components/ActionForm";
 import { PageHeader } from "@/components/PageHeader";
 import { SubmitButton } from "@/components/SubmitButton";
 import { orphanThreshold } from "@/infra/db/queries";
-import { readGitHubConfig } from "@/infra/github";
+import { readGitHubConfig, usesRealGitHub } from "@/infra/github";
 import { requirePermission } from "@/infra/session/session";
 import { updateSettingsAction } from "./actions";
 
@@ -13,7 +13,7 @@ export default async function SettingsPage() {
   await requirePermission("settings:manage");
   const threshold = await orphanThreshold();
   const github = readGitHubConfig();
-  const realMode = github.mode === "real" && Boolean(github.token);
+  const realMode = usesRealGitHub(github);
 
   return (
     <>
@@ -64,8 +64,11 @@ export default async function SettingsPage() {
           <dd>{github.owner && github.repo ? `${github.owner}/${github.repo}` : "Not configured"}</dd>
           <dt className="font-medium">Token</dt>
           <dd>{github.token ? "Configured (hidden)" : "Not configured"}</dd>
-          <dt className="font-medium">Permission granted</dt>
-          <dd>Read (pull) access as collaborator</dd>
+          <dt className="font-medium">Permission requested</dt>
+          <dd>
+            Read (pull) access as collaborator. GitHub applies it on organisation repositories; collaborators
+            of a personal repository always get write access.
+          </dd>
         </dl>
       </section>
     </>

@@ -2,12 +2,13 @@ import Link from "next/link";
 import { navItemsFor } from "@/components/navigation";
 import { Sidebar } from "@/components/Sidebar";
 import { ROLE_LABELS } from "@/domain/rbac/permissions";
+import { usesRealGitHub } from "@/infra/github";
 import { requireUser } from "@/infra/session/session";
 import { logoutAction } from "./actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const mockMode = process.env.GITHUB_MODE !== "real" || !process.env.GITHUB_TOKEN;
+  const mockMode = !usesRealGitHub();
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">

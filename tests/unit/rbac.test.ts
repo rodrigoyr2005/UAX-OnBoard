@@ -10,6 +10,7 @@ describe("FR-01 / NFR-01 role-based access control", () => {
 
   it("lets HR manage employees but not tasks or administration", () => {
     expect(can("HR", "employees:create")).toBe(true);
+    expect(can("HR", "employees:update")).toBe(true);
     expect(can("HR", "employees:offboard")).toBe(true);
     expect(can("HR", "tasks:update")).toBe(false);
     expect(can("HR", "systems:manage")).toBe(false);
@@ -20,6 +21,7 @@ describe("FR-01 / NFR-01 role-based access control", () => {
     expect(can("IT", "tasks:view")).toBe(true);
     expect(can("IT", "tasks:update")).toBe(true);
     expect(can("IT", "employees:create")).toBe(false);
+    expect(can("IT", "employees:update")).toBe(false);
     expect(can("IT", "templates:manage")).toBe(false);
     expect(can("IT", "alerts:view")).toBe(false);
   });

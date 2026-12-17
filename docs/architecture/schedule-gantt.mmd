@@ -1,0 +1,21 @@
+%% OnBoard — Planned schedule (project plan, section 3.3)
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "17px", "taskBkgColor": "#0F766E", "taskBorderColor": "#0B1F3A", "taskTextColor": "#ffffff", "taskTextOutsideColor": "#0B1F3A", "sectionBkgColor": "#F1F5F9", "altSectionBkgColor": "#ffffff", "sectionBkgColor2": "#F1F5F9", "gridColor": "#94A3B8"}, "gantt": {"useWidth": 1250, "barHeight": 30, "barGap": 8, "fontSize": 16, "sectionFontSize": 16, "leftPadding": 120, "topPadding": 60}}}%%
+gantt
+  title Planned schedule, 17–21 December 2026
+  todayMarker off
+  dateFormat YYYY-MM-DD HH:mm
+  axisFormat %a %d
+  tickInterval 1day
+  section Development
+  M1 Foundation (FR-01–03)                 :m1, 2026-12-17 00:00, 2026-12-18 14:00
+  M2 Employee lifecycle (FR-04–06, 08, 10) :m2, 2026-12-18 14:00, 2026-12-19 12:00
+  M3 GitHub + audit (FR-07, FR-09)         :m3, 2026-12-19 12:00, 2026-12-19 21:00
+  section Quality
+  M4 Tests, Docker, diagrams, video        :m4, 2026-12-20 09:00, 2026-12-20 14:00
+  section Delivery
+  M5 Word documentation                    :m5, 2026-12-20 14:00, 2026-12-20 18:00
+  M6 Slides, script, consistency           :m6, 2026-12-20 18:00, 2026-12-20 22:00
+  Stretch NFR-02 (if time remains)         :st, 2026-12-20 22:00, 2026-12-20 23:59
+  section Pitch
+  Rehearsal                                :re, 2026-12-21 08:00, 2026-12-21 10:00
+  Final pitch (10 minutes)                 :milestone, pt, 2026-12-21 10:00, 0m

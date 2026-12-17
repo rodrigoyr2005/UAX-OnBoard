@@ -1,24 +1,24 @@
 # Test results summary
 
-Generated: 2026-12-17 17:57 UTC — from the latest local runs (mock GitHub mode).
+Generated: 2026-12-17 18:35 UTC — from the latest local runs (mock GitHub mode).
 
 ## Totals
 
 | Level | Tool | Files | Tests | Passed | Failed |
 |---|---|---|---|---|---|
-| Unit | Vitest | 11 | 86 | 86 | 0 |
+| Unit | Vitest | 11 | 92 | 92 | 0 |
 | Integration (SQLite + mock connector) | Vitest | 3 | 6 | 6 | 0 |
-| System / E2E (incl. accessibility) | Playwright + axe | 4 | 23 | 23 | 0 |
-| **Total** | | | **115** | **115** | **0** |
+| System / E2E (incl. accessibility) | Playwright + axe | 5 | 31 | 31 | 0 |
+| **Total** | | | **129** | **129** | **0** |
 
 ## Coverage of the domain layer (`src/domain`, NFR-04 threshold: 80 % lines)
 
 | Metric | Coverage |
 |---|---|
-| Lines | 100.00 % (228/228) |
-| Statements | 99.25 % (267/269) |
-| Functions | 100.00 % (76/76) |
-| Branches | 97.94 % (143/146) |
+| Lines | 100.00 % (245/245) |
+| Statements | 99.31 % (289/291) |
+| Functions | 100.00 % (81/81) |
+| Branches | 98.17 % (161/164) |
 
 ## Accessibility (axe-core, WCAG 2.1 A/AA rules, NFR-05)
 
@@ -36,18 +36,18 @@ Serious + critical violations on key pages: **0**.
 
 ## Continuous integration (GitHub Actions)
 
-Latest run on `main`: **success** — 2026-12-17 17:46 UTC, commit `622db6b` — https://github.com/rodrigoyr2005/UAX-OnBoard/actions/runs/50117742507 (refresh with `npm run ci:status`).
+Latest run on `main`: **success** — 2026-12-17 18:01 UTC, commit `f7f3024` — https://github.com/rodrigoyr2005/UAX-OnBoard/actions/runs/50120791984 (refresh with `npm run ci:status`).
 
 ## Performance (NFR-02, target p95 < 500 ms)
 
-Measured 2026-12-17 17:27 UTC with 200 employees and 1423 access tasks, 50 requests per page (production build, `npm run perf:check`).
+Measured 2026-12-17 18:34 UTC with 200 employees and 1423 access tasks, 50 requests per page (production build, `npm run perf:check`).
 
 | Page | p50 (ms) | p95 (ms) | Max (ms) | Result |
 |---|---|---|---|---|
-| /dashboard | 19 | 28 | 39 | Pass |
-| /employees | 51 | 69 | 75 | Pass |
-| /tasks (open tasks, default) | 70 | 90 | 97 | Pass |
-| /tasks (all statuses) | 107 | 129 | 138 | Pass |
+| /dashboard | 18 | 26 | 35 | Pass |
+| /employees | 47 | 73 | 76 | Pass |
+| /tasks (open tasks, default) | 55 | 78 | 89 | Pass |
+| /tasks (all statuses) | 99 | 122 | 153 | Pass |
 
 ## Files
 

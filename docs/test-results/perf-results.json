@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-12-17 17:27 UTC",
+  "generatedAt": "2026-12-17 18:34 UTC",
   "employees": 200,
   "tasks": 1423,
   "samples": 50,
   "pages": [
     {
       "path": "/dashboard",
-      "p50": 19,
-      "p95": 28,
-      "max": 39
+      "p50": 18,
+      "p95": 26,
+      "max": 35
     },
     {
       "path": "/employees",
-      "p50": 51,
-      "p95": 69,
-      "max": 75
+      "p50": 47,
+      "p95": 73,
+      "max": 76
     },
     {
       "path": "/tasks (open tasks, default)",
-      "p50": 70,
-      "p95": 90,
-      "max": 97
+      "p50": 55,
+      "p95": 78,
+      "max": 89
     },
     {
       "path": "/tasks (all statuses)",
-      "p50": 107,
-      "p95": 129,
-      "max": 138
+      "p50": 99,
+      "p95": 122,
+      "max": 153
     }
   ]
 }

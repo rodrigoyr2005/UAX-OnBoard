@@ -97,8 +97,8 @@ export default async function EmployeesPage({ searchParams }: { searchParams: Se
                     <td>
                       <StatusBadge status={employee.status} />
                     </td>
-                    <td>{formatDate(employee.startDate)}</td>
-                    <td>{formatDate(employee.endDate)}</td>
+                    <td className="whitespace-nowrap">{formatDate(employee.startDate)}</td>
+                    <td className="whitespace-nowrap">{formatDate(employee.endDate)}</td>
                     <td className="whitespace-nowrap text-slate-700">
                       {done}/{relevant.length} {relevantType === "GRANT" ? "granted" : "revoked"}
                     </td>

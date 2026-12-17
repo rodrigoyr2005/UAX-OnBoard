@@ -43,6 +43,22 @@ test.describe("FR-04 / FR-07 HR registers a Developer", () => {
     await expect(page.getByTestId("task-GRANT-GitHub")).toContainText("simulated failure");
   });
 
+  test("FR-07 HR corrects a wrong GitHub username and the failed task is retried automatically", async ({
+    page,
+  }) => {
+    await login(page, USERS.HR);
+    await registerEmployee(page, `Typo User ${unique()}`, "Developer", "typo-fail-user");
+    await expect(page.getByTestId("task-GRANT-GitHub")).toContainText("Failed");
+    const form = page.getByRole("form", { name: "Change GitHub username" });
+    await form.getByLabel("GitHub username").fill("typo-fixed-user");
+    await form.getByRole("button", { name: "Save" }).click();
+    await expect(page.getByTestId("task-GRANT-GitHub")).toContainText("Done");
+    await expect(page.getByTestId("task-GRANT-GitHub")).toContainText("@typo-fixed-user");
+    // Access has now been granted to that account, so the username is locked.
+    await expect(page.getByRole("form", { name: "Change GitHub username" })).toHaveCount(0);
+    await expect(page.getByTestId("github-username")).toHaveText("typo-fixed-user");
+  });
+
   test("shows validation errors", async ({ page }) => {
     await login(page, USERS.HR);
     await page.goto("/employees/new");

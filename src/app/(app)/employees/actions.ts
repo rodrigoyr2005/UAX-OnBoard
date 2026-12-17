@@ -3,9 +3,13 @@
 import { redirect } from "next/navigation";
 import { runAction } from "@/app/action-utils";
 import type { ActionState } from "@/components/FormMessage";
-import { offboardEmployee, onboardEmployee } from "@/domain/employees/lifecycle-service";
+import {
+  offboardEmployee,
+  onboardEmployee,
+  updateGithubUsername,
+} from "@/domain/employees/lifecycle-service";
 import { DomainError } from "@/lib/errors";
-import { employeeSchema, firstIssue, offboardSchema } from "@/lib/validation";
+import { employeeSchema, firstIssue, githubUsernameSchema, offboardSchema } from "@/lib/validation";
 
 const LIFECYCLE_PATHS = ["/dashboard", "/employees", "/tasks", "/admin/audit"];
 
@@ -58,4 +62,34 @@ export async function offboardEmployeeAction(_prev: ActionState, formData: FormD
   );
   if (result.ok) redirect(`/employees/${employeeId}?offboarded=1`);
   return result;
+}
+
+/** FR-07: HR corrects the GitHub username; open automated tasks are retried with the new one. */
+export async function updateGithubUsernameAction(
+  _prev: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  return runAction(
+    "employees:update",
+    async (user, deps) => {
+      const parsed = githubUsernameSchema.safeParse({
+        employeeId: formData.get("employeeId"),
+        githubUsername: formData.get("githubUsername") ?? "",
+      });
+      if (!parsed.success) throw new DomainError(firstIssue(parsed.error));
+      const { tasks } = await updateGithubUsername(
+        deps,
+        user.id,
+        parsed.data.employeeId,
+        parsed.data.githubUsername,
+      );
+      const failed = tasks.find((task) => task.automated && task.status === "FAILED");
+      if (failed)
+        return `GitHub username saved. The automated task still fails: ${failed.lastError ?? "see the task"}`;
+      return parsed.data.githubUsername
+        ? "GitHub username saved. Open GitHub tasks were retried."
+        : "GitHub username removed.";
+    },
+    LIFECYCLE_PATHS,
+  );
 }

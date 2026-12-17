@@ -23,7 +23,7 @@ const KPI_LINKS: Partial<Record<KpiCard["key"], string>> = {
   offboardingEmployees: "/employees?status=OFFBOARDING",
   pendingTasks: "/tasks?status=PENDING",
   failedTasks: "/tasks?status=FAILED",
-  overdueTasks: "/tasks?status=OPEN",
+  overdueTasks: "/tasks?status=OVERDUE",
   orphanedAccesses: "#orphaned-access",
 };
 

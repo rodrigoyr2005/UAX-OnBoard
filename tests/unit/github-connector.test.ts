@@ -11,6 +11,7 @@ function httpError(status: number, message = "", headers: Record<string, string>
 class FakeApi implements GitHubApi {
   calls: string[] = [];
   addStatus = 201;
+  addPermission: string | null = "read";
   invitations: { id: number; login: string | null }[] = [];
   addError?: Error;
   removeError?: Error;
@@ -19,7 +20,7 @@ class FakeApi implements GitHubApi {
   async addCollaborator(username: string) {
     this.calls.push(`PUT collaborators/${username}`);
     if (this.addError) throw this.addError;
-    return { status: this.addStatus };
+    return { status: this.addStatus, permission: this.addStatus === 201 ? this.addPermission : null };
   }
   async listInvitations() {
     this.calls.push("GET invitations");
@@ -50,7 +51,19 @@ describe("FR-07 GitHub connector (real mode, API faked)", () => {
     const api = new FakeApi();
     api.addStatus = 204;
     const result = await new GitHubConnector(api, "acme/OnBoard").grant("ana-garcia");
-    expect(result.ok && result.message).toContain("already has read access");
+    expect(result).toEqual({ ok: true, message: "@ana-garcia already has access to acme/OnBoard." });
+  });
+
+  it("GRANT reports the access level GitHub actually granted (write on personal repositories)", async () => {
+    const api = new FakeApi();
+    api.addPermission = "write";
+    const result = await new GitHubConnector(api, "ana/personal-repo").grant("ana-garcia");
+    expect(result.ok && result.message).toBe(
+      "Invitation sent to @ana-garcia (write access to ana/personal-repo).",
+    );
+    api.addPermission = null;
+    const unknown = await new GitHubConnector(api, "ana/personal-repo").grant("ana-garcia");
+    expect(unknown.ok && unknown.message).toContain("(collaborator access to ana/personal-repo)");
   });
 
   it("REVOKE cancels the pending invitation first, then removes the collaborator", async () => {

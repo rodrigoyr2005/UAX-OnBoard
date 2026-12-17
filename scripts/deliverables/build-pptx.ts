@@ -73,7 +73,7 @@ const DEMO_STEPS = [
     title: "Register Ana García",
     summary: "5 GRANT tasks; GitHub done automatically",
     action:
-      "Log in as hr@onboard.local. Employees → New employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Register.",
+      "Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Click Register and generate tasks.",
     say: "HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: our teammate has just received the invitation to the repository.",
   },
   {
@@ -81,7 +81,7 @@ const DEMO_STEPS = [
     time: "0:45–1:20",
     title: "Complete the tasks",
     summary: "All tasks done → Ana is ACTIVE",
-    action: "Log out. Log in as it@onboard.local. Tasks → filter by employee Ana García → Mark done on Email, VPN, Slack and Jira.",
+    action: "Log out. Log in as it@onboard.local. Task queue → filter by employee Ana García → click Done on Email, VPN, Slack and Jira.",
     say: "IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.",
   },
   {
@@ -141,7 +141,7 @@ const SLIDES: SlideSpec[] = [
     title: "Logical architecture",
     seconds: 50,
     presenter: RODRIGO,
-    cues: "The slide is a simplified drawing of docs/architecture/component-diagram (Figure 1 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.",
+    cues: "The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.",
     script: `The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has ${covText} line coverage.`,
   },
   {
@@ -159,7 +159,7 @@ const SLIDES: SlideSpec[] = [
     script: DEMO_STEPS.map((s) => s.say).join(" "),
     cues: [
       ...DEMO_STEPS.map((s, i) => `Step ${i + 1} (${s.time}) — ${s.role}: ${s.action}`),
-      "Fallback: if the network or GitHub fails, open deliverables/demo-backup.webm (67 s, mock mode) and narrate over it.",
+      "Fallback: if the network or GitHub fails, open deliverables/demo-backup.webm (about one minute, mock mode) and narrate over it.",
     ].join("\n"),
   },
   {
@@ -596,7 +596,7 @@ function buildScript(): string {
     if (i === 7) {
       parts.push("| Step | Time | Role | Action on screen | What to say |", "|---|---|---|---|---|");
       DEMO_STEPS.forEach((d, k) => parts.push(`| ${k + 1} | ${d.time} | ${d.role} | ${d.action} | “${d.say}” |`));
-      parts.push("", "**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (67 s, mock mode, same steps) and narrate over it.");
+      parts.push("", "**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (about one minute, mock mode, same steps) and narrate over it.");
     } else {
       parts.push(`> ${s.script}`);
     }
@@ -627,7 +627,9 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
 2. \`npm run setup\` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera), then \`npm run dev\`.
 3. Real GitHub mode: \`.env\` with \`GITHUB_MODE="real"\` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
-   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator.
+   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
+   (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
+   If the username is mistyped during the demo, use _Change GitHub username_ on the employee page: the task is retried.
 4. Open the backup video \`deliverables/demo-backup.webm\` in a second window, ready to play.
 5. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter).
 
@@ -638,6 +640,9 @@ ${body.join("\n\n")}
 ## Likely questions (prepared answers)
 
 - **Why only GitHub is automated?** It has a free, well-documented API and shows the full pattern (grant, revoke, errors, retry). Other systems are tracked as manual tasks; new connectors implement the same \`AccessConnector\` interface.
+- **What access does the teammate get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
+- **What if HR types the wrong GitHub username?** The task fails with a readable error; HR corrects the username on the employee page and OnBoard retries the task. Once access is granted the username is locked, so the revocation always targets the same account.
+- **Is the application itself secure?** Passwords are hashed with bcrypt, the session cookie is encrypted and httpOnly, every page and action checks the role on the server, and automated tests request every protected page as each role. Known limits of the MVP: no login rate limiting, no MFA or SSO.
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
 - **How do you know the AI code is correct?** ${testTotals.all.length} automated tests named after the requirements, ${covText} line coverage on the domain, CI, and human review of every milestone; the AI log lists the mistakes found.
 - **Is the audit log really immutable?** Yes: database triggers reject any update or delete of audit entries, and the application has no edit or delete function (NFR-07).
