@@ -1,0 +1,39 @@
+%% OnBoard — onboarding with GitHub automation (FR-04, FR-07, FR-09)
+sequenceDiagram
+  autonumber
+  actor HR as HR user
+  participant UI as Register page (UI)
+  participant SA as Server action
+  participant RB as RBAC / session
+  participant SVC as Lifecycle service (domain)
+  participant DB as SQLite (Prisma)
+  participant CON as AccessConnector
+  participant GH as GitHub REST API
+
+  HR->>UI: Fill form and submit
+  UI->>SA: createEmployeeAction(formData)
+  SA->>RB: authorize("employees:create")
+  RB-->>SA: current user (HR)
+  SA->>SA: Validate input (Zod)
+  SA->>SVC: onboardEmployee(input)
+  rect rgb(240, 253, 250)
+    note over SVC,DB: Transaction 1
+    SVC->>DB: insert Employee (ONBOARDING)
+    SVC->>DB: insert 5 GRANT tasks (from template)
+    SVC->>DB: insert AuditLog EMPLOYEE_CREATED
+  end
+  SVC->>CON: grant(githubUsername)
+  CON->>GH: PUT /repos/{owner}/{repo}/collaborators/{username} (permission=pull)
+  alt invitation created / already collaborator
+    GH-->>CON: 201 / 204
+    CON-->>SVC: ok
+    note over SVC,DB: Transaction 2
+    SVC->>DB: task DONE + AuditLog TASK_AUTOMATION_SUCCEEDED
+  else error (bad token, unknown user, rate limit)
+    GH-->>CON: 4xx / 5xx
+    CON-->>SVC: readable error
+    SVC->>DB: task FAILED + lastError + AuditLog TASK_AUTOMATION_FAILED
+  end
+  SVC-->>SA: employee + tasks
+  SA-->>UI: redirect to /employees/{id}
+  UI-->>HR: 5 grant tasks, GitHub task status

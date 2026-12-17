@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  DATABASE_URL: "file:./dev.db"
+  SESSION_SECRET: "ci-only-session-secret-0123456789-abcdef"
+  GITHUB_MODE: "mock"
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies (also runs prisma generate)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Migrate and seed a fresh SQLite database
+        run: npm run db:reset
+
+      - name: Unit and integration tests with coverage (NFR-04)
+        run: npm run test:coverage
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: E2E tests in mock mode (Playwright + axe)
+        run: npm run test:e2e
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            coverage/
+            playwright-report/
+            docs/test-results/
+          retention-days: 14

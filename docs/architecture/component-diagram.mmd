@@ -1,0 +1,47 @@
+%% OnBoard — logical component diagram (BCE layers). Each column is a layer; arrows show allowed dependencies.
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 25, "rankSpacing": 45, "padding": 10}}}%%
+flowchart LR
+  user(["HR · IT · Security admin — web browser"])
+
+  subgraph B["BOUNDARY — src/app · src/components"]
+    pages["Pages (App Router)<br/>dashboard · employees · tasks · admin"]
+    actions["Server actions<br/>+ CSV export route"]
+    guard["Session + RBAC guard<br/>(every page, action and route)"]
+  end
+
+  subgraph C["CONTROL + ENTITY — src/domain (pure TypeScript, no framework imports)"]
+    services["Domain services<br/>Lifecycle · Tasks · Catalog · Settings · Auth"]
+    rules["Business rules<br/>task generation · status transitions<br/>orphan detection · RBAC · audit events"]
+    ports{{"Ports (interfaces)<br/>Repositories · UnitOfWork · AccessConnector"}}
+  end
+
+  subgraph I["INFRASTRUCTURE — src/infra (implements the ports)"]
+    repos["Prisma repositories<br/>+ read queries"]
+    session["iron-session<br/>encrypted cookie"]
+    real["GitHubConnector<br/>(Octokit)"]
+    mock["MockGitHubConnector<br/>(mock mode)"]
+  end
+
+  subgraph X["EXTERNAL"]
+    db[("SQLite database<br/>insert-only AuditLog")]
+    gh["GitHub REST API<br/>collaborators · invitations"]
+  end
+
+  user -- "HTTPS" --> B
+  B -- "validated commands (Zod)" --> C
+  C -- "dependency injection" --> I
+  repos --> db
+  real -- "REST + fine-grained token" --> gh
+
+  classDef boundary fill:#e0f2fe,stroke:#0369a1,color:#0b1f3a
+  classDef control fill:#ccfbf1,stroke:#0f766e,color:#0b1f3a
+  classDef infra fill:#f1f5f9,stroke:#475569,color:#0b1f3a
+  classDef ext fill:#fff7ed,stroke:#c2410c,color:#0b1f3a
+  class pages,actions,guard boundary
+  class services,rules,ports control
+  class repos,session,real,mock infra
+  class db,gh,user ext
+  style B fill:#f0f9ff,stroke:#0369a1
+  style C fill:#f0fdfa,stroke:#0f766e
+  style I fill:#f8fafc,stroke:#475569
+  style X fill:#fffbf5,stroke:#c2410c

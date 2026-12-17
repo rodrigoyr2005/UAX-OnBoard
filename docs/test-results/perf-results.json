@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-17 17:27 UTC",
+  "employees": 200,
+  "tasks": 1423,
+  "samples": 50,
+  "pages": [
+    {
+      "path": "/dashboard",
+      "p50": 19,
+      "p95": 28,
+      "max": 39
+    },
+    {
+      "path": "/employees",
+      "p50": 51,
+      "p95": 69,
+      "max": 75
+    },
+    {
+      "path": "/tasks (open tasks, default)",
+      "p50": 70,
+      "p95": 90,
+      "max": 97
+    },
+    {
+      "path": "/tasks (all statuses)",
+      "p50": 107,
+      "p95": 129,
+      "max": 138
+    }
+  ]
+}

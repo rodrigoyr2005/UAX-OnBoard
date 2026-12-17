@@ -1,0 +1,18 @@
+%% OnBoard — onboarding business process (FR-04, FR-05, FR-07)
+flowchart TB
+  start([New hire accepted]) --> hr1["HR registers the employee<br/>(role template, start date, GitHub username)"]
+  hr1 --> sys["System: employee ONBOARDING<br/>+ one GRANT task per template system<br/>+ audit entry"]
+  sys --> auto{GitHub task?}
+  auto -- "yes (automated)" --> gh["Connector grants read access<br/>to the demo repository"]
+  gh -- success --> done["Task DONE"]
+  gh -- error --> failed["Task FAILED + error"] -- "IT retries" --> gh
+  auto -- "no (manual)" --> queue["IT task queue (PENDING)"]
+  queue -- "access granted" --> done
+  queue -- "problem: note required" --> failed2["Task FAILED + note"] --> queue
+  done --> check{All GRANT tasks DONE?}
+  check -- no --> queue
+  check -- yes --> active(["Employee ACTIVE"])
+  classDef ok fill:#dcfce7,stroke:#15803d,color:#14532d
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
+  class done,active ok
+  class failed,failed2 bad

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "tests",
+    "scripts",
+    "prisma",
+    "playwright*.config.ts",
+    "vitest.config.ts",
+    "coverage",
+    "playwright-report",
+    "test-results"
+  ]
+}

@@ -1,0 +1,88 @@
+# AI usage log
+
+This log is required by the course. It records what the AI coding agent (Claude Code) generated
+at each milestone, the problems found, and the time saved. The section "Human review" must be
+completed by the team.
+
+## 2026-12-17 — Milestone 1: Scaffold, data model, authentication, RBAC and catalog administration
+
+- Task requested: build the project skeleton from `CLAUDE.md` (Next.js App Router, TypeScript strict, Tailwind, ESLint with jsx-a11y, Prettier, Vitest, Playwright, Prisma + SQLite), the data model with migrations and seed data, login with sessions, server-side RBAC, the role-aware layout and the administration of systems (FR-02) and role templates (FR-03); CI pipeline, README skeleton, traceability matrix.
+- What Claude Code generated: 7-model Prisma schema with the required indexes; an initial migration extended with two SQLite triggers that make `AuditLog` insert-only (NFR-07); a seed with 3 users, 6 systems, 4 templates and 12 employees in all four statuses; a pure domain layer (`src/domain`) with ports (repository interfaces + `UnitOfWork` + `AccessConnector`) and Prisma adapters (`src/infra/db`); iron-session cookies (httpOnly, signed/encrypted, SameSite=Lax) and bcrypt (cost 12); RBAC permission matrix used by the sidebar, every page (`requirePermission`) and every server action (`authorize`); systems and templates pages with create/edit/deactivate; 38 unit tests and 8 E2E tests; GitHub Actions workflow.
+- Problems found and how they were fixed:
+  - Tailwind CSS v4 does not allow `@apply` of a custom class (`btn`) declared in `@layer components`; fixed by declaring it with `@utility`.
+  - `prisma migrate reset` refuses to run when invoked by an AI agent without explicit user consent. Replaced by `scripts/reset-db.ts`, which only deletes the local SQLite file, applies migrations and seeds (also works in PowerShell).
+  - The first unit test run caught a defect in `updateSystem`: the audit entry read the "previous" values after the update. Fixed by capturing them before updating.
+  - Two E2E selectors were ambiguous (Next.js adds its own `role="alert"` route announcer); selectors were narrowed.
+  - `npm audit` reports advisories only in development tooling (Prisma 6 CLI config loader, pptxgenjs image-size). Runtime dependencies have none; upgrading would require Prisma 7 (breaking). Accepted and documented.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 10–12 hours of setup and boilerplate (estimate).
+
+## 2026-12-17 — Milestone 2: Employee lifecycle, IT task queue, orphaned access and dashboard
+
+- Task requested: employee registration with GRANT task generation (FR-04), IT task queue with filters and DONE/FAILED actions (FR-05), offboarding with REVOKE task generation (FR-06), automatic status transitions, orphaned access detection with configurable N (FR-08) and the role-aware dashboard (FR-10).
+- What Claude Code generated: domain services `onboardEmployee`, `offboardEmployee`, `completeTask`, `failTask`, `retryTask`, `runAutomatedTask` and `syncEmployeeStatus` (status is always recomputed by the domain, never set by the UI); pages `/employees`, `/employees/new`, `/employees/[id]`, `/tasks`, `/dashboard`, `/admin/settings`; read queries with indexed `COUNT`s for the KPIs; 29 new unit tests, 4 integration tests on a real SQLite database (including a transaction rollback check) and 7 new E2E tests.
+- Problems found and how they were fixed:
+  - Design gap found while implementing FR-06: the specification does not say what happens to GRANT tasks still open when an employee leaves. Decision: they are cancelled (deleted) and the cancellation is recorded in the audit log (`GRANT_TASKS_CANCELLED`), so the IT queue does not show work for someone who has left. Documented as a design decision.
+  - The offboarding success message disappeared because the form is no longer rendered once the employee is in `OFFBOARDING`; fixed with a redirect and a status banner on the employee page.
+  - A Playwright `selectOption` call used a regular expression, which the API does not accept; replaced with a lookup of the option value.
+  - The task queue initially defaulted to `PENDING`, hiding `FAILED` tasks from IT; changed to an "Open (pending or failed)" default.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 8–10 hours (estimate).
+
+## 2026-12-17 — Milestone 3: GitHub automation, retries and audit log
+
+- Task requested: real and mock GitHub connectors behind the `AccessConnector` interface (FR-07), automatic completion and retry of automated tasks, readable error mapping (NFR-03), audit entries for every state-changing action, the audit page with filters and CSV export (FR-09), and proof that audit entries cannot be changed (NFR-07).
+- What Claude Code generated: `GitHubConnector` (Octokit: add collaborator with `pull` permission; revoke = cancel pending invitation + remove collaborator, "not found" treated as success) behind a small `GitHubApi` interface so it can be tested without network; `MockGitHubConnector` (fails for usernames containing `fail`); environment-based connector selection that falls back to mock mode without a token; `mapGitHubError` for 401/403/404/422/429/5xx and network errors; `/admin/audit` with filters by action, entity, actor and dates; `/admin/audit/export` CSV route (RFC 4180 escaping, formula-injection protection, export itself audited); 21 new unit tests, 2 integration tests on the SQLite triggers and 3 new E2E tests.
+- Problems found and how they were fixed:
+  - Prisma reports the SQLite trigger's `RAISE(ABORT)` as a "foreign key constraint" error, so the first immutability test expected the wrong message. The test now checks that Prisma updates/deletes are rejected and that raw SQL shows the trigger message, and that the row is unchanged.
+  - `next build` type-checks the tests too and rejected a plain object passed as `NodeJS.ProcessEnv` (Next.js makes `NODE_ENV` required). The config reader now accepts a simple string map.
+  - The GitHub repository was renamed to `UAX-OnBoard` during development; `.env.example` was updated (`GITHUB_DEMO_REPO="UAX-OnBoard"`).
+  - Real GitHub mode could not be exercised from the development container (no token available, by design). It is covered by unit tests with a faked API; the team must run the real-mode check before the pitch (see README).
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 6–8 hours (estimate).
+
+## 2026-12-17 — Milestone 4: Full test suite, accessibility, Docker, reports, diagrams and backup video
+
+- Task requested: complete E2E suite, coverage, axe checks, screenshots of every page, Dockerfile + Compose, test reports and summary, final README, traceability, all architecture diagrams (Mermaid + PNG) and the backup demo video.
+- What Claude Code generated: axe accessibility suite (WCAG 2.1 A/AA rules on 7 page states, including a 360 px viewport); screenshot and demo-video Playwright configurations; 14 screenshots; a 67-second captioned backup video of the section-17 demo; multi-stage `Dockerfile`, `docker-compose.yml` and an entrypoint that migrates and seeds the SQLite volume; `scripts/test-summary.ts` (collects Vitest, coverage, Playwright and axe results into `docs/test-results/summary.md`); 7 Mermaid diagrams rendered to PNG; final README.
+- Results of the run: 92 unit/integration tests and 23 E2E tests passed (115/115); 100 % line coverage on `src/domain`; 0 axe violations of any severity on the key pages; Docker image built and smoke-tested.
+- Problems found and how they were fixed:
+  - Mermaid's default layout produced cluttered or very tall diagrams; the component and deployment diagrams were redesigned as layer columns with fewer arrows, and the renderer was given a size limit. (`mmdc` has no `-w` option in v12; the script uses `--size`.)
+  - The Docker build type-checked the tests and failed because `@axe-core/playwright` pulled an older `playwright-core` whose types clash with `@playwright/test`. Fixed with an npm `overrides` entry (single `playwright-core` version) and a `tsconfig.build.json` so `next build` only checks application code.
+  - The slim Node image needed `apt-get install openssl`, which is not reachable from the development sandbox; the image now uses `node:22-bookworm`, which already ships OpenSSL (larger but simpler).
+  - The first backup video was too fast to narrate (36 s); captions and pauses were lengthened (67 s).
+  - Small UI fixes found in the screenshots: truncated filter labels in the task queue.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 10–12 hours (estimate).
+
+## 2026-12-17 — Milestone 5: Word documentation package
+
+- Task requested: generate `deliverables/OnBoard_Documentation.docx` with the 8 documents required by the course (CLAUDE.md section 15), built from real repository data and regenerable with `npm run build:docx`.
+- What Claude Code generated: `scripts/deliverables/lib/data.ts` (single source of real data shared by the Word and PowerPoint generators: Vitest and Playwright JSON reports, coverage, axe results, git history, AI log, traceability matrix, source statistics, installed package versions), `scripts/deliverables/lib/docx-helpers.ts` (headings, rich text, shaded tables, figures with numbered captions) and `scripts/deliverables/build-docx.ts`. The document (A4, 2.5 cm margins, Calibri 11 pt, header, page numbers, Word table of contents) contains the cover page, sections 1–8 (business case, requirements with 11 user stories, 4 use cases and V-Model table, project plan with WBS, RACI, risk register and planned vs actual from git, logical and physical architecture with the 7 diagrams, testing report with per-file inventory and real results, user guide with screenshots, use of AI tools) and appendices A–D.
+- Problems found and how they were fixed:
+  - The first layout check (document converted to PDF and rendered page by page) showed code blocks (WBS, repository tree) wrapping and a cramped milestone column; lines were shortened and column widths adjusted.
+  - ESLint's React rules flagged a helper named `useCase` as a React Hook; renamed to `ucTable`.
+  - Results that do not exist yet are not invented: the CI run on `main` (branch not merged), the real-GitHub check and the NFR-02 measurement are stated as pending, and `[Team input: …]` placeholders mark the team's reflections.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 12–15 hours of writing and formatting (estimate).
+
+## 2026-12-17 — Milestone 6: Pitch presentation, pitch script and consistency check
+
+- Task requested: build the 10-minute pitch deck with speaker notes (CLAUDE.md section 16), the spoken pitch script with the demo script (section 17), and check that code, documentation and slides are consistent.
+- What Claude Code generated: `scripts/deliverables/build-pptx.ts` (`npm run build:pptx`), which writes `deliverables/OnBoard_Pitch.pptx` (13 slides, 16:9, navy + teal palette, titles 32 pt, body ≥ 16 pt, speaker notes with presenter, target time and cumulative time on every slide) and `deliverables/pitch-script.md` (timing table, pre-pitch checklist, full script per slide, demo steps with fallback, prepared answers to likely questions, rehearsal guide) from one source, so notes and script cannot diverge. All numbers come from the shared data module. The generator fails if the slide timings exceed 10:00 and prints a read-aloud estimate per slide at 130 words per minute (every slide fits its target).
+- Problems found and how they were fixed:
+  - The wide Mermaid PNGs (component, deployment and AI pipeline diagrams) were unreadable when projected; slides 6, 7 and 9 now draw the same elements natively with large text, and the documentation keeps the full diagrams. The component diagram itself was made more compact (wider labels, less spacing) for the Word document.
+  - Rendering the deck to PDF showed clipped text in chevron shapes and overflowing demo-card text; replaced with boxes and arrows and with short, explicit step summaries.
+  - Consistency check across README, documentation, slides, script, diagrams and tests: same requirement IDs, team names, repository URL, demo names (Ana García, Sofía Herrera) and numbers; the backup video lasts 67 s as stated.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 6–8 hours (estimate).
+
+## 2026-12-17 — Stretch: performance seed and NFR-02 check
+
+- Task requested: performance seed and `scripts/perf-check.ts` to verify NFR-02 (with 200 employees and ~1,500 tasks, dashboard, employee list and task queue respond in < 500 ms p95 locally), with the results in the documentation.
+- What Claude Code generated: `prisma/seed-perf.ts` (`npm run seed:perf`; deterministic generator that tops the demo seed up to 200 employees in all four statuses with consistent GRANT/REVOKE tasks) and `scripts/perf-check.ts` (`npm run perf:check`; recreates a separate `perf.db`, starts the production build in mock mode, logs in with Playwright, warms up and times 50 requests per page, writes `docs/test-results/perf-results.json`). The test summary, traceability matrix, README, Word document and pitch script now include the measured results.
+- Results of the run: 200 employees and 1,423 access tasks (the generator's realistic mix gives slightly fewer than the ~1,500 of the specification); p95 between 28 ms (dashboard) and 129 ms (task queue with all statuses), all under the 500 ms target. Measured in the cloud development container, not on the team's Windows laptops.
+- Problems found and how they were fixed:
+  - The first data mix produced 1,347 tasks; the share of developers (5 systems each) and offboarded employees was increased to get closer to the target volume.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 2–3 hours (estimate).

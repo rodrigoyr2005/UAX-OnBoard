@@ -1,0 +1,18 @@
+%% OnBoard — physical deployment
+flowchart LR
+  browser["Web browser — HR · IT · Admin"]
+
+  subgraph host["Host machine (Windows or Linux) with Docker Engine"]
+    next["Container: onboard (node:22-bookworm)<br/>Next.js 16 standalone server · Node.js 22 · port 3000<br/>Prisma migrations + seed on first start"]
+    vol[("Docker volume onboard-data<br/>/data/onboard.db (SQLite)")]
+    env[/".env — SESSION_SECRET · GITHUB_MODE<br/>GITHUB_TOKEN · GITHUB_OWNER · GITHUB_DEMO_REPO"/]
+  end
+
+  subgraph cloud["GitHub (cloud)"]
+    api["GitHub REST API<br/>api.github.com"]
+    repo["Repository rodrigoyr2005/UAX-OnBoard<br/>(source code + demo target)"]
+    ci["GitHub Actions CI<br/>lint · type-check · tests · build · E2E"]
+  end
+
+  browser -- "HTTP :3000 · session cookie (httpOnly, SameSite=Lax)" --> host
+  host -- "HTTPS + fine-grained token" --> cloud
