@@ -12,9 +12,9 @@ short on purpose.
 
 | # | Slide | Presenter | Target | Cumulative | Words | Read-aloud estimate |
 |---|---|---|---|---|---|---|
-| 1 | Title | Rodrigo Yepes Rubio | 0:20 | 0:20 | 39 | 0:18 |
-| 2 | The problem | [Team member 3 — TBC] | 0:50 | 1:10 | 106 | 0:49 |
-| 3 | Our solution | [Team member 3 — TBC] | 0:50 | 2:00 | 93 | 0:43 |
+| 1 | Title | Rodrigo Yepes Rubio | 0:20 | 0:20 | 36 | 0:17 |
+| 2 | The problem | Javier Gómez | 0:50 | 1:10 | 106 | 0:49 |
+| 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 93 | 0:43 |
 | 4 | Users & MVP scope | Gabriel Hernanz | 0:40 | 2:40 | 75 | 0:35 |
 | 5 | Project planning | Rodrigo Yepes Rubio | 0:50 | 3:30 | 96 | 0:44 |
 | 6 | Logical architecture | Rodrigo Yepes Rubio | 0:50 | 4:20 | 94 | 0:43 |
@@ -23,16 +23,18 @@ short on purpose.
 | 9 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
 | 10 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
 | 11 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
-| 12 | Roadmap & business value | [Team member 3 — TBC] | 0:30 | 9:50 | 44 | 0:20 |
+| 12 | Roadmap & business value | Javier Gómez | 0:30 | 9:50 | 44 | 0:20 |
 | 13 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | spoken slides (without demo): 6:27 |
+| | **Total** | | **10:00** | | | spoken slides (without demo): 6:26 |
 
-The third member's slides (2, 3 and 12) can be reassigned if the member is not confirmed (risk R4).
+If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
 ## Before the pitch (checklist)
 
 1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
-2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera), then `npm run dev`.
+2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
+   before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
+   development server and shows no development overlay: `npm run build` and `npm start`. Open every page once.
 3. Real GitHub mode: `.env` with `GITHUB_MODE="real"` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
    Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
    (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
@@ -46,17 +48,17 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> Good morning. We are Rodrigo Yepes, Gabriel Hernanz and [Team member 3 — TBC], and this is OnBoard, an access lifecycle manager for small and medium-sized companies. It is our capstone project for Planning and Management of IT Projects.
+> Good morning. We are Rodrigo Yepes, Gabriel Hernanz and Javier Gómez, and this is OnBoard, an access lifecycle manager for small and medium-sized companies. It is our capstone project for Planning and Management of IT Projects.
 
 ### 2. The problem — 0:50
 
-**Presenter:** [Team member 3 — TBC]
+**Presenter:** Javier Gómez
 
 > Think about the first day of a new employee. They need email, VPN, chat, project tools and code repositories. In most small companies these accesses are requested by email or tracked in a spreadsheet, so it takes days. The last day is worse: when someone leaves, some accesses are simply forgotten. Those orphaned accounts stay active, and a former employee, or an attacker who steals their password, can still get in. Large companies solve this with identity governance platforms, but they are expensive and complex. A company with fifty or two hundred employees usually has no identity team and no affordable tool. That is our gap.
 
 ### 3. Our solution — 0:50
 
-**Presenter:** [Team member 3 — TBC]
+**Presenter:** Javier Gómez
 
 > OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day, with alerts when something is forgotten and an audit trail to prove it. Three ideas make it work. First, role templates: HR registers a developer once, and OnBoard creates one access task per system. Second, orphaned access alerts: if a revocation is still open a few days after someone leaves, the security admin sees a red alert. Third, real automation: for GitHub, access is granted and removed automatically through the GitHub API.
 
@@ -101,7 +103,7 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 37 problems found and fixed, and an estimated 60 to 77 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 41 problems found and fixed, and an estimated 61 to 79 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 
@@ -117,7 +119,7 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 ### 12. Roadmap & business value — 0:30
 
-**Presenter:** [Team member 3 — TBC]
+**Presenter:** Javier Gómez
 
 > Next steps: connectors for Google Workspace, Microsoft 365 and Slack, notifications, imports from HR systems, a multi-tenant SaaS, and periodic access reviews. The business model is a subscription per active employee per month: affordable for a small company, and it grows with the customer.
 

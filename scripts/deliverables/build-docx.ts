@@ -374,9 +374,9 @@ function projectPlan(): Block[] {
     ["R1", "Very short timeline (4 days)", 4, 5, "Strict MVP scope, milestones, stretch items cut first", "Rodrigo Yepes Rubio"],
     ["R2", "AI usage limits interrupt development", 3, 4, "Split work into sessions; teammates continue with their own tools", "Rodrigo Yepes Rubio"],
     ["R3", "GitHub API or token problems during the demo", 3, 4, "Mock mode, pre-tested token, backup video", "Rodrigo Yepes Rubio"],
-    ["R4", "Third team member not confirmed", 3, 2, "Roles reassigned between confirmed members", "Rodrigo Yepes Rubio"],
+    ["R4", "Third team member not confirmed", 3, 2, "Roles reassigned between confirmed members (closed: Javier Gómez joined the team)", "Rodrigo Yepes Rubio"],
     ["R5", "Defects in AI-generated code", 3, 4, "Automated tests, CI, human review of each milestone", "Gabriel Hernanz"],
-    ["R6", "Live demo failure", 2, 5, "Rehearsal, seeded data, backup video", "[Team member 3 — TBC]"],
+    ["R6", "Live demo failure", 2, 5, "Rehearsal, seeded data, backup video", "Javier Gómez"],
   ];
   return [
     h1("3. Project Plan"),
@@ -404,7 +404,7 @@ function projectPlan(): Block[] {
         ["3.4", "Development M4", "Docker, reports, diagrams, backup video", "Rodrigo Yepes Rubio (AI-assisted)"],
         ["4", "Testing", "Unit, integration, E2E, axe, CI workflow, test reports", "Gabriel Hernanz"],
         ["5", "Documentation", "README, traceability, AI log, this document", "Gabriel Hernanz"],
-        ["6", "Pitch", "Slide deck, pitch script, demo rehearsal", "[Team member 3 — TBC]"],
+        ["6", "Pitch", "Slide deck, pitch script, demo rehearsal", "Javier Gómez"],
       ],
       [0.5, 1.4, 3.4, 1.6],
     ),
@@ -418,10 +418,10 @@ function projectPlan(): Block[] {
     ...figure(diagram("schedule-gantt"), "Planned schedule as a Gantt chart (17–21 December 2026)", 16, 8),
     p("Key dates: work starts on **Thursday 17 December 2026**; the final 10-minute pitch is on **Monday 21 December 2026**. The milestones are sequential: each one starts when the checklist of the previous one is complete, so the critical path is M1 → M2 → M3 → M4 → M5 → M6 → pitch. The actual dates are compared with this plan in section 3.7."),
     h2("3.4 Responsibilities (RACI)"),
-    p("R = Responsible, A = Accountable, C = Consulted, I = Informed. The third member's assignments are provisional and editable."),
+    p("R = Responsible, A = Accountable, C = Consulted, I = Informed. The assignments can be adjusted by the team."),
     ...table(
       "RACI matrix",
-      ["Activity", "Rodrigo Yepes Rubio\n(Project lead, lead developer)", "Gabriel Hernanz\n(QA, testing, doc review)", "[Team member 3 — TBC]\n(UX review, pitch prep)"],
+      ["Activity", "Rodrigo Yepes Rubio\n(Project lead, lead developer)", "Gabriel Hernanz\n(QA, testing, doc review)", "Javier Gómez\n(UX review, pitch prep)"],
       [
         ["Specification (CLAUDE.md)", "A / R", "C", "C"],
         ["AI-assisted development (M1–M4)", "A / R", "C", "I"],
@@ -443,7 +443,7 @@ function projectPlan(): Block[] {
       [0.5, 2, 0.35, 0.35, 0.55, 2.6, 1.4],
     ),
     p(
-      "Risk status at the time of writing: R1 was mitigated (milestones M1–M4 were completed on the first day); R3 remains open until the real GitHub token is tested before the pitch; R4 remains open; R5 is mitigated by the test suite (see section 6); R6 is mitigated by the backup video and the seeded data.",
+      "Risk status at the time of writing: R1 was mitigated (milestones M1–M4 were completed on the first day); R3 remains open until the real GitHub token is tested before the pitch; R4 is closed (the third member, Javier Gómez, was confirmed); R5 is mitigated by the test suite (see section 6); R6 is mitigated by the backup video and the seeded data.",
     ),
     h2("3.6 Tools and communication"),
     ...table(
@@ -869,7 +869,8 @@ function userGuide(): Block[] {
     ),
     p("Edit `.env` and set `SESSION_SECRET` to a random string of at least 32 characters. It can be generated in PowerShell with:"),
     ...code("-join ((48..57) + (65..90) + (97..122) | Get-Random -Count 48 | ForEach-Object { [char]$_ })"),
-    p("`npm run setup` can be run again at any time to reset the demo data."),
+    p("`npm run setup` can be run again at any time to reset the demo data. The seeded orphaned access is dated five days before the reset."),
+    p("For a demonstration, run the production build instead of the development server (faster, no development overlay): `npm run build` and then `npm start`."),
     h3("Option B — Docker Compose"),
     ...code(["Copy-Item .env.example .env   # set SESSION_SECRET", "docker compose up --build", "# open http://localhost:3000; reset with: docker compose down -v"].join("\n")),
     h2("7.4 Demo accounts"),

@@ -15,7 +15,7 @@ OnBoard is the **Capstone Project (Checkpoint 3)** of the course **Planning and 
 | Degree             | Computer Engineering, 4th year                                                                               |
 | Academic year      | 2026/27                                                                                                      |
 | Assignment         | Capstone Project Challenge — Checkpoint 3: design, architect, develop and pitch a complete software solution |
-| Team               | Rodrigo Yepes Rubio · Gabriel Hernanz · [Team member 3 — TBC]                                                |
+| Team               | Rodrigo Yepes Rubio · Gabriel Hernanz · Javier Gómez                                                         |
 | Development window | Thursday 17 – Sunday 20 December 2026                                                                        |
 | Final pitch        | Monday 21 December 2026 (10 minutes, with live demo)                                                         |
 
@@ -127,6 +127,14 @@ npm install
 Copy-Item .env.example .env
 npm run setup        # creates prisma/dev.db, applies migrations and loads the demo data
 npm run dev          # http://localhost:3000
+```
+
+For a demo or a presentation, run the production build instead of the development server: it answers faster and
+shows no development overlay.
+
+```powershell
+npm run build
+npm start            # http://localhost:3000
 ```
 
 Edit `.env` and set `SESSION_SECRET` to a random string of at least 32 characters. To generate one in PowerShell:

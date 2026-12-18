@@ -20,7 +20,7 @@ export const PROJECT = {
   degree: "Degree in Computer Engineering (4th year)",
   university: "Universidad Alfonso X el Sabio (UAX)",
   year: "Academic year 2026/27",
-  team: ["Rodrigo Yepes Rubio", "Gabriel Hernanz", "[Team member 3 — TBC]"],
+  team: ["Rodrigo Yepes Rubio", "Gabriel Hernanz", "Javier Gómez"],
   repoUrl: "https://github.com/rodrigoyr2005/UAX-OnBoard",
   pitchDate: "Monday 21 December 2026",
 };

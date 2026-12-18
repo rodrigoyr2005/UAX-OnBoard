@@ -7,7 +7,7 @@ This file is the complete specification for this project. Read it fully before d
 ## 1. Context and rules
 
 - This is the **Capstone Project (Checkpoint 3)** for the course *Planning and Management of IT Projects*, 4th year Computer Engineering, Universidad Alfonso X el Sabio (UAX), academic year 2026/27.
-- **Team:** Rodrigo Yepes Rubio, Gabriel Hernanz, and a third member to be confirmed (use the placeholder `[Team member 3 — TBC]` everywhere a name is needed).
+- **Team:** Rodrigo Yepes Rubio, Gabriel Hernanz and Javier Gómez (the third member was confirmed on 18 December 2026; earlier versions used the placeholder `[Team member 3 — TBC]`).
 - **Schedule:** work starts **Thursday 17 December 2026**; the **final pitch (10 minutes) is Monday 21 December 2026**.
 - The goal is a **functional MVP**, not a finished product. This is a course exercise: keep scope tight, favour a reliable demo, and do not gold-plate. If something is running long, tell the developer what to cut.
 - The course explicitly requires using **AI coding agents** for design, development and testing, and **documenting that usage**. You (Claude Code) are the coding agent. Evaluation covers: innovation, planning, architecture, functionality, documentation and presentation.
@@ -263,7 +263,7 @@ Generate it with a script (`scripts/deliverables/build-docx.ts`, `npm run build:
 - **Table of contents** (Word field; note to update fields on open).
 - **1. Business Case** — problem, target users, alternatives analysis (table), value proposition, MVP scope (in/out), success criteria, business model, agentic tools and skills used.
 - **2. Requirements Specification** — stakeholders and roles; functional requirements table (ID, priority, description); non-functional requirements table (ID, metric, verification); **user stories** US-01… (at least one per FR, "As a … I want … so that …" + acceptance criteria in Given/When/Then); **use cases** UC-01 Onboard employee, UC-02 Complete access task, UC-03 Offboard employee, UC-04 Review orphaned access (actor, preconditions, main flow, alternative flows, postconditions); **V-Model traceability** table (requirement → verification level: unit / integration / system E2E / acceptance).
-- **3. Project Plan** — approach (time-boxed, AI-assisted, milestone-driven); **WBS** (table and short hierarchy: 1 Project management, 2 Analysis & design, 3 Development M1–M4, 4 Testing, 5 Documentation, 6 Pitch); **schedule and milestones** with real dates (17–21 Dec 2026); **responsibilities (RACI)**: Rodrigo Yepes Rubio — Project lead and lead developer (AI-assisted development); Gabriel Hernanz — QA, testing and documentation review; [Team member 3 — TBC] — UX review and pitch preparation (mark as editable); **risk register** (table below, with probability, impact, score, response, owner); tools and communication; **planned vs actual** table filled from the git history and AI log.
+- **3. Project Plan** — approach (time-boxed, AI-assisted, milestone-driven); **WBS** (table and short hierarchy: 1 Project management, 2 Analysis & design, 3 Development M1–M4, 4 Testing, 5 Documentation, 6 Pitch); **schedule and milestones** with real dates (17–21 Dec 2026); **responsibilities (RACI)**: Rodrigo Yepes Rubio — Project lead and lead developer (AI-assisted development); Gabriel Hernanz — QA, testing and documentation review; Javier Gómez — UX review and pitch preparation; **risk register** (table below, with probability, impact, score, response, owner); tools and communication; **planned vs actual** table filled from the git history and AI log.
 
   | ID | Risk | P (1–5) | I (1–5) | Response |
   |---|---|---|---|---|
@@ -303,7 +303,7 @@ Generate with `pptxgenjs` (`scripts/deliverables/build-pptx.ts`, `npm run build:
 | 12 | Roadmap & business value | 0:30 | Roadmap items, business model |
 | 13 | Thank you / Q&A | 0:10 | Repository URL |
 
-Also write `deliverables/pitch-script.md`: the full spoken script per slide and who presents each part (split between the team members; use the placeholder for the third member).
+Also write `deliverables/pitch-script.md`: the full spoken script per slide and who presents each part (split between the three team members).
 
 ---
 
@@ -347,7 +347,7 @@ Build everything end to end (M1 → M6). After each milestone, run the checklist
 4. Commit (and push, once allowed).
 5. Report in Spanish: what was done, test results, the plain explanation, any manual action needed. Then continue.
 
-**Final report (after M6), in Spanish:** list of deliverables with paths, what the team must review manually (placeholders `[Team input]`, `[Team member 3 — TBC]`, the Word table of contents update, the real-GitHub demo setup), and a short guide on how to rehearse the demo.
+**Final report (after M6), in Spanish:** list of deliverables with paths, what the team must review manually (placeholders `[Team input]`, the Word table of contents update, the real-GitHub demo setup), and a short guide on how to rehearse the demo.
 
 ---
 
