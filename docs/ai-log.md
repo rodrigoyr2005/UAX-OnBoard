@@ -147,5 +147,5 @@ completed by the team.
 - Task requested: the team asked the agent to draft the `[Team input]` reflections in their own words, approved the draft, and decided to run the live demo without a GitHub token (mock mode).
 - What Claude Code generated: the team texts in sections 3.6, 3.7, 8.4, 8.6 and 8.7 of the Word document (details still to confirm are highlighted in yellow: communication channel, check-in length, review hours); demo steps, pitch checklist, Q&A and rehearsal guide updated for mock mode; R3 response and README wording updated.
 - Problems found and how they were fixed: the pitch notes assumed a real invitation reaching a teammate, which is not true in mock mode; the spoken text now says the connector runs in mock mode and that real mode uses the same code path.
-- Human review / changes made by the team: draft approved by Rodrigo Yepes Rubio in the chat; highlighted details [to be confirmed by the team]
+- Human review / changes made by the team: draft approved by Rodrigo Yepes Rubio in the chat; at his request, the communication channel, meeting length and review hours were then filled in by the agent as team estimates for a project of about a week and a half (specification to pitch)
 - Estimated time saved vs. manual work: 1 hour.

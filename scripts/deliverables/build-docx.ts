@@ -474,7 +474,7 @@ function projectPlan(): Block[] {
         ["Version control and review", "GitHub (branch, commits following Conventional Commits with requirement IDs)"],
         ["Continuous integration", "GitHub Actions (`.github/workflows/ci.yml`)"],
         ["Progress tracking", "Milestone reports, `docs/ai-log.md`, `docs/traceability.md`"],
-        ["Team communication", "{{Confirm: WhatsApp}} group for day-to-day coordination, plus a short daily check-in ({{confirm: about 15 minutes}}) to review the milestone report produced by the agent and agree on the next steps. Decisions that changed the scope were discussed together before telling the agent."],
+        ["Team communication", "A WhatsApp group for day-to-day coordination, plus short video calls of about 20 minutes every two days during the week and a half of the project (from preparing the specification to the pitch) to review the milestone reports produced by the agent and agree on the next steps. Decisions that changed the scope were discussed together before telling the agent."],
       ],
       [1.5, 3.5],
     ),
@@ -1032,7 +1032,7 @@ function aiSection(): Block[] {
       "The time saved is an **estimate** recorded in the AI log at the end of each milestone (effort a student team would need to write the same code, tests and configuration manually); it was not measured with a control group.",
     ),
     p(
-      "**Review effort (team estimate).** As a team we spent roughly {{X}} hours reviewing and testing the AI output (reading the milestone reports, trying the application with each role, checking the Word document and the slides). Compared with the estimated time saved recorded in the AI log, the review effort is clearly smaller, but it was not optional: without it we would not be able to explain or defend the project.",
+      "**Review effort (team estimate).** Over the week and a half of the project, including the preparation of the specification before development started on 17 December, we spent roughly 30 hours as a team (about 10 hours per member) reviewing and testing the AI output (reading the milestone reports, trying the application with each role, checking the Word document and the slides). Compared with the estimated time saved recorded in the AI log, the review effort is clearly smaller, but it was not optional: without it we would not be able to explain or defend the project.",
     ),
     h2("8.5 Limitations and risks found"),
     ...bullets([
