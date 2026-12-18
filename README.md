@@ -30,7 +30,8 @@ The course evaluation covers innovation, planning, architecture, functionality, 
 ## Where to find each course requirement
 
 This section maps every item the assignment asks for to its location in this repository (or in the submitted zip,
-which is a copy of it). To run the application, install Node.js and double-click `start-demo.cmd` — see
+which is a copy of it). For a plain-language walkthrough of what every part does, read the
+[project guide](docs/project-guide.md). To run the application, install Node.js and double-click `start-demo.cmd` — see
 [Quick start](#quick-start-one-double-click).
 
 ### Deliverables

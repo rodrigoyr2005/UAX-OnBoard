@@ -165,3 +165,11 @@ completed by the team.
 - Problems found and how they were fixed: axe flagged the demo-account buttons (accessible name did not contain the visible text, WCAG 2.5.3) — fixed with visually hidden text instead of `aria-label`; initials of names with brackets ("Alex Admin (Security)" → "A("), the demo password shown in capitals by an uppercase label, an unknown Tailwind shadow class and an overflowing task-actions column were caught in the screenshots and fixed. A Prisma client regenerated against a temporary copy during the launcher test broke the E2E database until it was regenerated.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 6–8 hours.
+
+## 2026-12-18 — Project guide
+
+- Task requested: the team asked for a plain-language guide explaining how the product works and what each part does, first in Spanish for themselves and then in English in the repository.
+- What Claude Code generated: `docs/project-guide.md` (purpose, running the demo, roles, lifecycle, every page, GitHub integration, orphan alerts, audit log, security, architecture, folder map, database, tests, CI, deliverables, likely pitch questions and a glossary), linked from the README.
+- Problems found and how they were fixed: facts in the guide (audit action names, bcrypt cost, session lifetime, security headers, Docker volume) were checked against the code before publishing.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 2–3 hours.
