@@ -114,3 +114,14 @@ completed by the team.
   - The defects table of the testing report had an empty first column for entries that are not milestones.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 4–6 hours (estimate).
+
+## 2026-12-18 — Final verification: Docker, production mode and demo readiness
+
+- Task requested: confirm that the work is complete, list what is left and improve anything still worth improving, keeping the scope of the MVP.
+- What Claude Code generated: a check of every deliverable of the specification (files present, no secrets or databases tracked), a page-by-page render of the Word document and the slides, a review of the 14 screenshots and of frames of the backup video, a rebuild of the Docker image from the current code with a container smoke test (login, orphaned access alert, every admin page, security headers), and a smoke test of the production build started with `npm start`. Small resulting changes: the pitch checklist and the README recommend the production build for the demo and explain that the seeded orphaned access is dated five days before the reset; Prettier accepts Windows line endings (`endOfLine: auto`) so `npm run format:check` also passes on a Windows checkout.
+- Problems found and how they were fixed:
+  - Slide 11 said that tests and review caught "every" mistake of the AI, which cannot be proven; it now says that the AI made mistakes and that tests and human review caught them, without claiming all of them.
+  - Slide 10 listed the CI steps without the new format check.
+  - Inside the development sandbox the Docker build cannot reach the npm registry without the sandbox proxy certificate; the image was built with a temporary copy of the Dockerfile that adds that certificate (the repository Dockerfile is unchanged), so the result is valid for the rest of the build and for the runtime image.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: about 1–2 hours (estimate).

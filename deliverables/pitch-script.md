@@ -32,7 +32,9 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 ## Before the pitch (checklist)
 
 1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
-2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera), then `npm run dev`.
+2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
+   before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
+   development server and shows no development overlay: `npm run build` and `npm start`. Open every page once.
 3. Real GitHub mode: `.env` with `GITHUB_MODE="real"` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
    Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
    (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
@@ -101,7 +103,7 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 37 problems found and fixed, and an estimated 60 to 77 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 40 problems found and fixed, and an estimated 61 to 79 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 

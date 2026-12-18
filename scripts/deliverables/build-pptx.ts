@@ -527,7 +527,7 @@ function buildDeck(): PptxGenJS {
       s.addShape("roundRect", { x: 0.6 + i * 4.12, y: 4.7, w: 3.9, h: 0.8, rectRadius: 0.06, fill: { color: ACCENT_LIGHT }, line: { color: ACCENT_LIGHT } });
       s.addText(`${label}: ${n}`, { x: 0.6 + i * 4.12, y: 4.7, w: 3.9, h: 0.8, fontFace: FONT, fontSize: 18, bold: true, color: ACCENT, align: "center", valign: "middle", margin: 0 });
     });
-    s.addText("CI (GitHub Actions): lint → type-check → migrate + seed → tests + coverage → build → E2E", { x: 0.6, y: 5.9, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 18, color: INK, margin: 0 });
+    s.addText("CI (GitHub Actions): lint → format → type-check → migrate + seed → tests + coverage → build → E2E", { x: 0.6, y: 5.9, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 18, color: INK, margin: 0 });
     s.addText(ciGreen && ci ? `✓ Green on main (run of ${ci.date}, commit ${ci.commit})` : "Runs on every push and pull request to main", { x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontFace: FONT, fontSize: 16, bold: ciGreen, color: ciGreen ? GREEN : MUTED, margin: 0 });
     notes(s, 9);
   }
@@ -539,7 +539,7 @@ function buildDeck(): PptxGenJS {
     const lessons: [string, string, string][] = [
       ["Scope control", "A strict MVP with Must / Should / Stretch priorities made 4 days realistic.", ACCENT],
       ["Specification quality", "The better the specification (CLAUDE.md), the better the AI output.", NAVY_SOFT],
-      ["Human review of AI output", "Tests and review caught every mistake the AI made.", RED],
+      ["Human review of AI output", "The AI made mistakes; tests and human review caught them.", RED],
     ];
     lessons.forEach(([head, body, color], i) => {
       const y = 1.6 + i * 1.8;
@@ -625,7 +625,9 @@ The third member's slides (2, 3 and 12) can be reassigned if the member is not c
 ## Before the pitch (checklist)
 
 1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
-2. \`npm run setup\` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera), then \`npm run dev\`.
+2. \`npm run setup\` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
+   before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
+   development server and shows no development overlay: \`npm run build\` and \`npm start\`. Open every page once.
 3. Real GitHub mode: \`.env\` with \`GITHUB_MODE="real"\` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
    Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
    (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.

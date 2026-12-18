@@ -129,6 +129,14 @@ npm run setup        # creates prisma/dev.db, applies migrations and loads the d
 npm run dev          # http://localhost:3000
 ```
 
+For a demo or a presentation, run the production build instead of the development server: it answers faster and
+shows no development overlay.
+
+```powershell
+npm run build
+npm start            # http://localhost:3000
+```
+
 Edit `.env` and set `SESSION_SECRET` to a random string of at least 32 characters. To generate one in PowerShell:
 
 ```powershell
