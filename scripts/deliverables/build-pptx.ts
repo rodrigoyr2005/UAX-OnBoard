@@ -47,7 +47,7 @@ const W = 13.333;
 
 const RODRIGO = "Rodrigo Yepes Rubio";
 const GABRIEL = "Gabriel Hernanz";
-const MEMBER3 = "[Team member 3 — TBC]";
+const MEMBER3 = "Javier Gómez";
 
 const cov = coveragePct("lines");
 const covText = `${cov.toFixed(cov % 1 === 0 ? 0 : 2)} %`;
@@ -620,7 +620,7 @@ short on purpose.
 ${timing.join("\n")}
 | | **Total** | | **${mmss(TOTAL)}** | | | spoken slides (without demo): ${mmss(spokenTotal)} |
 
-The third member's slides (2, 3 and 12) can be reassigned if the member is not confirmed (risk R4).
+If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
 ## Before the pitch (checklist)
 

@@ -15,7 +15,7 @@ OnBoard is the **Capstone Project (Checkpoint 3)** of the course **Planning and 
 | Degree             | Computer Engineering, 4th year                                                                               |
 | Academic year      | 2026/27                                                                                                      |
 | Assignment         | Capstone Project Challenge — Checkpoint 3: design, architect, develop and pitch a complete software solution |
-| Team               | Rodrigo Yepes Rubio · Gabriel Hernanz · [Team member 3 — TBC]                                                |
+| Team               | Rodrigo Yepes Rubio · Gabriel Hernanz · Javier Gómez                                                         |
 | Development window | Thursday 17 – Sunday 20 December 2026                                                                        |
 | Final pitch        | Monday 21 December 2026 (10 minutes, with live demo)                                                         |
 

@@ -125,3 +125,11 @@ completed by the team.
   - Inside the development sandbox the Docker build cannot reach the npm registry without the sandbox proxy certificate; the image was built with a temporary copy of the Dockerfile that adds that certificate (the repository Dockerfile is unchanged), so the result is valid for the rest of the build and for the runtime image.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: about 1–2 hours (estimate).
+
+## 2026-12-18 — Team update: third member confirmed
+
+- Task requested: the team confirmed its third member, Javier Gómez; replace the placeholder everywhere.
+- What Claude Code generated: the placeholder `[Team member 3 — TBC]` was replaced by the name in the specification, the README, the Word document (cover, WBS, RACI, risk register), the slides and the pitch script (presenter of slides 2, 3 and 12); risk R4 is recorded as closed.
+- Problems found and how they were fixed: none.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: under 1 hour (estimate).
