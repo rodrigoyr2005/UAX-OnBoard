@@ -25,21 +25,63 @@ repository was built with **Claude Code** (an AI coding agent) guided by a writt
 ([`CLAUDE.md`](CLAUDE.md)), with automated tests and a CI pipeline as quality gates and human review by the team.
 Every AI-assisted step is recorded in [`docs/ai-log.md`](docs/ai-log.md).
 
-The course evaluation covers innovation, planning, architecture, functionality, documentation and presentation. The
-deliverables are listed below and live in [`deliverables/`](deliverables/) and [`docs/`](docs/).
+The course evaluation covers innovation, planning, architecture, functionality, documentation and presentation.
 
-| Deliverable                                                                                                                                 | Location                                  |
-| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Working MVP (source code, tests, CI)                                                                                                        | this repository                           |
-| Documentation package (Business Case, Requirements, Project Plan, Logical and Physical Architecture, Testing Report, User Guide, Use of AI) | `deliverables/OnBoard_Documentation.docx` |
-| Pitch presentation (10 minutes)                                                                                                             | `deliverables/OnBoard_Pitch.pptx`         |
-| Pitch and demo script                                                                                                                       | `deliverables/pitch-script.md`            |
-| Backup demo video                                                                                                                           | `deliverables/demo-backup.webm`           |
-| Architecture diagrams (Mermaid + PNG)                                                                                                       | `docs/architecture/`                      |
-| Screenshots                                                                                                                                 | `docs/screenshots/`                       |
-| Test reports and coverage                                                                                                                   | `docs/test-results/`                      |
-| Requirement traceability                                                                                                                    | `docs/traceability.md`                    |
-| AI usage log                                                                                                                                | `docs/ai-log.md`                          |
+## Where to find each course requirement
+
+This section maps every item the assignment asks for to its location in this repository (or in the submitted zip,
+which is a copy of it). To run the application, see [Setup](#setup-windows-powershell) — about five minutes with
+Node.js installed.
+
+### Deliverables
+
+| Required deliverable (assignment) | Where                                                                                                                                                                                           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation package             | [`deliverables/OnBoard_Documentation.docx`](deliverables/OnBoard_Documentation.docx) — the eight required documents in one Word file                                                            |
+| Source code                       | [`src/`](src/) (application), [`prisma/`](prisma/) (data model, migrations, seed), [`tests/`](tests/), [`scripts/`](scripts/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml)           |
+| Architecture diagrams             | [`docs/architecture/`](docs/architecture/) — PNG images and their Mermaid sources (`.mmd`); also embedded in the Word file, sections 3–5                                                        |
+| Slides                            | [`deliverables/OnBoard_Pitch.pptx`](deliverables/OnBoard_Pitch.pptx) — 13 slides with speaker notes; spoken script in [`deliverables/pitch-script.md`](deliverables/pitch-script.md)            |
+| MVP                               | this repository: run it with [Setup](#setup-windows-powershell) or [Docker](#docker-one-command); a recorded walkthrough is in [`deliverables/demo-backup.webm`](deliverables/demo-backup.webm) |
+
+### Required documentation (inside the Word file)
+
+| Required document                          | Word section                       | Supporting files in the repository                                                                                                                                    |
+| ------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Business Case                              | 1. Business Case                   | —                                                                                                                                                                     |
+| Requirements Specification                 | 2. Requirements Specification      | [`docs/traceability.md`](docs/traceability.md) (requirement → code → tests → result)                                                                                  |
+| Project Plan                               | 3. Project Plan                    | `docs/architecture/wbs.png`, `docs/architecture/schedule-gantt.png`, git history                                                                                      |
+| Logical Architecture Document              | 4. Logical Architecture Document   | `component-diagram`, `onboarding-process`, `offboarding-process`, `sequence-onboarding`, `er-diagram` (in `docs/architecture/`)                                       |
+| Physical Architecture Document             | 5. Physical Architecture Document  | `docs/architecture/deployment-diagram.png`, [`Dockerfile`](Dockerfile), [`docker-compose.yml`](docker-compose.yml)                                                    |
+| Testing Report                             | 6. Testing Report                  | [`docs/test-results/summary.md`](docs/test-results/summary.md), Playwright HTML report, coverage and axe results in [`docs/test-results/`](docs/test-results/)        |
+| User Guide                                 | 7. User Guide                      | [`docs/screenshots/`](docs/screenshots/), this README                                                                                                                 |
+| Use of AI tools and benefits / added value | 8. Use of AI Tools and Added Value | [`docs/ai-log.md`](docs/ai-log.md) (one entry per milestone), [`CLAUDE.md`](CLAUDE.md) (the specification given to the AI agent), `docs/architecture/ai-pipeline.png` |
+
+Appendices A–D of the Word file contain the repository structure, the full traceability matrix, the environment
+variables and the complete AI log.
+
+### Required pitch content (inside the slides)
+
+| Required pitch item               | Slide(s)                                             |
+| --------------------------------- | ---------------------------------------------------- |
+| Problem and solution              | 2 The problem · 3 Our solution · 4 Users & MVP scope |
+| Project planning approach         | 5 Project planning                                   |
+| Logical architecture              | 6 Logical architecture                               |
+| Physical architecture             | 7 Physical architecture                              |
+| Product demonstration             | 8 Live demo (steps in the speaker notes)             |
+| AI pipeline used                  | 9 AI pipeline · 10 Testing & quality                 |
+| Lessons learned                   | 11 Lessons learned                                   |
+| Future roadmap and business value | 12 Roadmap & business value                          |
+
+### Evaluation criteria → evidence
+
+| Criterion     | Evidence                                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Innovation    | Orphaned-access alerts and real GitHub access automation for SMEs (Word 1.5, slide 3)                                    |
+| Planning      | WBS, schedule, RACI, risk register and planned vs actual (Word 3, slide 5)                                               |
+| Architecture  | Layered BCE design, diagrams and logical → physical mapping (Word 4–5, slides 6–7, `docs/architecture/`)                 |
+| Functionality | 10 functional requirements implemented and tested; see [`docs/traceability.md`](docs/traceability.md) and the demo video |
+| Documentation | The Word file, this README, [`docs/`](docs/)                                                                             |
+| Presentation  | The slides with speaker notes and [`deliverables/pitch-script.md`](deliverables/pitch-script.md) (timed to 10 minutes)   |
 
 ## The problem
 
@@ -122,27 +164,29 @@ get write access. The task note records the level GitHub actually reports.
 Requirements: Node.js 22 LTS and npm (Git for cloning). Every command below works in PowerShell.
 
 ```powershell
-git clone https://github.com/rodrigoyr2005/UAX-OnBoard.git
-cd UAX-OnBoard
+git clone https://github.com/rodrigoyr2005/UAX-OnBoard.git   # or unzip the submitted zip
+cd UAX-OnBoard                                                # (the folder is called OnBoard in the zip)
 npm install
 Copy-Item .env.example .env
+```
+
+Set `SESSION_SECRET` in `.env` to a random string of at least 32 characters. This PowerShell line generates one and
+writes it into `.env`:
+
+```powershell
+$s = -join ((48..57) + (65..90) + (97..122) | Get-Random -Count 48 | ForEach-Object { [char]$_ }); (Get-Content .env) -replace '^SESSION_SECRET=.*', "SESSION_SECRET=`"$s`"" | Set-Content .env
+```
+
+Then create the database with the demo data and start the application:
+
+```powershell
 npm run setup        # creates prisma/dev.db, applies migrations and loads the demo data
-npm run dev          # http://localhost:3000
-```
-
-For a demo or a presentation, run the production build instead of the development server: it answers faster and
-shows no development overlay.
-
-```powershell
 npm run build
-npm start            # http://localhost:3000
+npm start            # http://localhost:3000  (stop with Ctrl+C)
 ```
 
-Edit `.env` and set `SESSION_SECRET` to a random string of at least 32 characters. To generate one in PowerShell:
-
-```powershell
--join ((48..57) + (65..90) + (97..122) | Get-Random -Count 48 | ForEach-Object { [char]$_ })
-```
+`npm run dev` starts the development server instead (slower, with hot reload). If port 3000 is busy:
+`$env:PORT=3001; npm start`. GitHub runs in **mock mode** by default, so no token is needed.
 
 `npm run setup` can be run again at any time to reset the demo data (it deletes the local SQLite file only).
 
