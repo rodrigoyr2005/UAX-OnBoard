@@ -30,8 +30,8 @@ The course evaluation covers innovation, planning, architecture, functionality, 
 ## Where to find each course requirement
 
 This section maps every item the assignment asks for to its location in this repository (or in the submitted zip,
-which is a copy of it). To run the application, see [Setup](#setup-windows-powershell) — about five minutes with
-Node.js installed.
+which is a copy of it). To run the application, install Node.js and double-click `start-demo.cmd` — see
+[Quick start](#quick-start-one-double-click).
 
 ### Deliverables
 
@@ -160,6 +160,19 @@ on **organisation-owned** repositories; collaborators of a repository owned by a
 get write access. The task note records the level GitHub actually reports.
 
 ## Setup (Windows PowerShell)
+
+### Quick start: one double-click
+
+1. Install **Node.js 20 or newer** (the LTS version from [nodejs.org](https://nodejs.org), default options).
+2. Download and unzip the project (or clone it).
+3. Double-click **`start-demo.cmd`** in the project folder.
+
+The launcher ([`start-demo.ps1`](start-demo.ps1)) installs the dependencies and builds the application on the first
+run (a few minutes), creates `.env` with a random session secret (GitHub in mock mode), resets the demo data, starts
+the application and opens http://localhost:3000. Log in with a [demo account](#demo-accounts). Close the window to
+stop it; double-click it again to restart with fresh demo data (the orphaned access case is re-dated to today).
+
+### Step by step
 
 Requirements: Node.js 22 LTS and npm (Git for cloning). Every command below works in PowerShell.
 

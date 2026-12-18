@@ -877,6 +877,10 @@ function userGuide(): Block[] {
       "Optional (real GitHub mode): a GitHub account with admin rights on the demo repository and a teammate's GitHub username.",
     ]),
     h2("7.3 Installation"),
+    h3("Quick start — one-click launcher (Windows)"),
+    p(
+      "With Node.js 20 or newer installed (LTS from nodejs.org), double-click `start-demo.cmd` in the project folder. It installs the dependencies and builds the application on the first run, creates `.env` with a random session secret (GitHub in mock mode), resets the demo data, starts the application and opens http://localhost:3000. Close the window to stop it; double-click it again to restart with fresh demo data.",
+    ),
     h3("Option A — npm"),
     ...code(
       [
