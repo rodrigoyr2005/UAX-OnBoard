@@ -107,8 +107,9 @@ Regenerate them with `npm run diagrams`.
 
 ### Design decision: one repository only
 
-There is a single GitHub repository — this one. `GITHUB_DEMO_REPO` points to it, so during the demo the onboarded
-teammate receives **access to this repository** and loses it when offboarded. Trade-off: in a real company the
+There is a single GitHub repository — this one. `GITHUB_DEMO_REPO` points to it, so in real mode the onboarded
+teammate receives **access to this repository** and loses it when offboarded. The pitch demo runs in mock mode (team
+decision: no dependency on a token or the network). Trade-off: in a real company the
 target would be the company's own repositories (and other systems such as Google Workspace or Slack); the connector
 interface allows adding those without touching the domain.
 
@@ -171,7 +172,7 @@ VPN revoke**, so the orphaned access alert is visible immediately on the admin d
 Without a complete GitHub configuration the app always runs in mock mode; a banner in the UI says so. In mock mode,
 GitHub usernames containing `fail` simulate an API error to demonstrate failure handling and retry (NFR-03).
 
-### Enabling real GitHub mode (for the live demo)
+### Enabling real GitHub mode (optional)
 
 1. On GitHub: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
 2. Resource owner: `rodrigoyr2005`; Repository access: **Only select repositories → UAX-OnBoard**.

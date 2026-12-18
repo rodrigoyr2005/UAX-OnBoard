@@ -73,8 +73,8 @@ const DEMO_STEPS = [
     title: "Register Ana García",
     summary: "5 GRANT tasks; GitHub done automatically",
     action:
-      "Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Click Register and generate tasks.",
-    say: "HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: our teammate has just received the invitation to the repository.",
+      "Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username ana-garcia-dev. Click Register and generate tasks.",
+    say: "HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: the connector granted it automatically. Today it runs in mock mode; with a token, the same code calls the real GitHub API.",
   },
   {
     role: "IT",
@@ -90,7 +90,7 @@ const DEMO_STEPS = [
     title: "Offboard Ana",
     summary: "REVOKE tasks; GitHub access removed",
     action: "Log out. Log in as HR. Employees → Ana García → Offboard with end date today.",
-    say: "One action generates a revoke task for every access that was granted, and the GitHub access is removed automatically.",
+    say: "One action generates a revoke task for every access that was granted, and the GitHub access is revoked automatically by the connector.",
   },
   {
     role: "Admin",
@@ -122,7 +122,7 @@ const SLIDES: SlideSpec[] = [
     seconds: 50,
     presenter: MEMBER3,
     script:
-      "OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day, with alerts when something is forgotten and an audit trail to prove it. Three ideas make it work. First, role templates: HR registers a developer once, and OnBoard creates one access task per system. Second, orphaned access alerts: if a revocation is still open a few days after someone leaves, the security admin sees a red alert. Third, real automation: for GitHub, access is granted and removed automatically through the GitHub API.",
+      "OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day, with alerts when something is forgotten and an audit trail to prove it. Three ideas make it work. First, role templates: HR registers a developer once, and OnBoard creates one access task per system. Second, orphaned access alerts: if a revocation is still open a few days after someone leaves, the security admin sees a red alert. Third, automation: for GitHub, access is granted and removed automatically through a connector for the GitHub API.",
   },
   {
     title: "Users & MVP scope",
@@ -343,7 +343,7 @@ function buildDeck(): PptxGenJS {
     const features: [string, string, string, string][] = [
       ["Role templates", "One registration → one task per system", "11-admin-templates", ACCENT],
       ["Orphaned-access alerts", "Red alert when a revocation is overdue", "02-dashboard-admin", RED],
-      ["Real GitHub automation", "Access granted and removed via the API", "07-employee-created", NAVY_SOFT],
+      ["GitHub automation", "Access granted and removed by a connector", "07-employee-created", NAVY_SOFT],
     ];
     features.forEach(([head, body, img, color], i) => {
       const x = 0.6 + i * 4.12;
@@ -628,10 +628,10 @@ If a presenter is absent on the day, another member takes their slides (the note
 2. \`npm run setup\` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
    before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
    development server and shows no development overlay: \`npm run build\` and \`npm start\`. Open every page once.
-3. Real GitHub mode: \`.env\` with \`GITHUB_MODE="real"\` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
-   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
-   (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
-   If the username is mistyped during the demo, use _Change GitHub username_ on the employee page: the task is retried.
+3. The demo runs in **mock mode** (team decision): no token is needed and nothing depends on the network. Leave
+   \`GITHUB_MODE="mock"\` in \`.env\`; _Settings_ shows "Mock" and a banner says so. Use the username \`ana-garcia-dev\`.
+   (A username containing "fail" makes the GitHub task fail, if you want to show the retry: correct it with
+   _Change GitHub username_ on the employee page.)
 4. Open the backup video \`deliverables/demo-backup.webm\` in a second window, ready to play.
 5. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter).
 
@@ -642,7 +642,8 @@ ${body.join("\n\n")}
 ## Likely questions (prepared answers)
 
 - **Why only GitHub is automated?** It has a free, well-documented API and shows the full pattern (grant, revoke, errors, retry). Other systems are tracked as manual tasks; new connectors implement the same \`AccessConnector\` interface.
-- **What access does the teammate get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
+- **Why is the demo in mock mode?** So that a ten-minute pitch does not depend on a token or on the network. Real mode is the same code path, selected with \`GITHUB_MODE=real\` and a fine-grained token; it is covered by unit tests against a faked GitHub API (grant, revoke, cancelled invitation, error messages).
+- **What access would an employee get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
 - **What if HR types the wrong GitHub username?** The task fails with a readable error; HR corrects the username on the employee page and OnBoard retries the task. Once access is granted the username is locked, so the revocation always targets the same account.
 - **Is the application itself secure?** Passwords are hashed with bcrypt, the session cookie is encrypted and httpOnly, every page and action checks the role on the server, and automated tests request every protected page as each role. Known limits of the MVP: no login rate limiting, no MFA or SSO.
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
@@ -654,8 +655,8 @@ ${perf ? `- **Is it fast enough?** With ${perf.employees} employees and ${perf.t
 ## Rehearsal guide
 
 1. Rehearse the full pitch with a timer at least twice; each presenter keeps to the target time of their slides.
-2. Rehearse the demo alone three times in real GitHub mode, then once with the backup video, to practise the switch.
-3. After each rehearsal, reset the data with \`npm run setup\` and check the teammate was removed from the repository.
+2. Rehearse the demo alone three times, then once with the backup video, to practise the switch.
+3. After each rehearsal, reset the data with \`npm run setup\`.
 `;
 }
 
