@@ -5,7 +5,9 @@
  *
  * Usage: npm run build:docx
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import {
   AlignmentType,
@@ -26,12 +28,14 @@ import {
   bullets,
   code,
   figure,
+  headings,
   h1,
   h2,
   h3,
   numbered,
   p,
   placeholder,
+  resetNumbering,
   rich,
   table,
 } from "./lib/docx-helpers";
@@ -102,18 +106,33 @@ function cover(): Block[] {
   ];
 }
 
-function contents(): (Block | TableOfContents)[] {
+/**
+ * Table of contents: a real Word TOC field, written with its entries and, when the layout could be measured, their page
+ * numbers already filled in, so it is complete when the document is opened (F9 in Word still updates it).
+ */
+function contents(pages: ReadonlyMap<string, number> | null): (Block | TableOfContents)[] {
+  const note = pages
+    ? "The page numbers were filled in when the document was generated. After editing the document, right-click the table and choose **Update Field** (or press F9) to refresh them."
+    : "Note: the table of contents is a Word field. If the page numbers are missing, right-click it and choose **Update Field** (or press F9). Word may ask to update fields when the document is opened; answer Yes.";
   return [
     new Paragraph({
       pageBreakBefore: true,
       spacing: { after: 240 },
       children: [new TextRun({ text: "Table of Contents", bold: true, size: 32, color: NAVY })],
     }),
-    p(
-      "Note: the table of contents is a Word field. If it appears empty or out of date, right-click it and choose **Update Field** (or press F9). Word may ask to update fields when the document is opened; answer Yes.",
-      { italic: true },
-    ),
-    new TableOfContents("Table of Contents", { hyperlink: true, headingStyleRange: "1-3" }),
+    p(note, { italic: true }),
+    new TableOfContents("Table of Contents", {
+      hyperlink: true,
+      headingStyleRange: "1-3",
+      beginDirty: pages === null,
+      cachedEntries: headings.map((h) => ({
+        title: h.title,
+        level: h.level,
+        href: h.bookmark,
+        // Placeholder "0" while measuring, so an entry line never looks exactly like its heading.
+        page: pages ? pages.get(h.bookmark) : 0,
+      })),
+    }),
   ];
 }
 
@@ -1098,7 +1117,22 @@ function appendices(): Block[] {
 
 // ============================================================ document
 
-async function main(): Promise<void> {
+/** Builds the whole document. `pages` maps heading bookmarks to page numbers (null: not measured). */
+async function buildDocument(pages: ReadonlyMap<string, number> | null): Promise<Buffer> {
+  resetNumbering();
+  // The body is built first, so the table of contents knows every heading.
+  const body = [
+    ...businessCase(),
+    ...requirements(),
+    ...projectPlan(),
+    ...logicalArchitecture(),
+    ...physicalArchitecture(),
+    ...testingReport(),
+    ...userGuide(),
+    ...aiSection(),
+    ...appendices(),
+  ];
+
   const header = new Header({
     children: [
       new Paragraph({
@@ -1123,7 +1157,7 @@ async function main(): Promise<void> {
     creator: PROJECT.team.slice(0, 2).join(", "),
     title: "OnBoard — Documentation package",
     description: "Capstone Project — Checkpoint 3",
-    features: { updateFields: true },
+    features: { updateFields: pages === null },
     styles: {
       default: {
         document: { run: { font: "Calibri", size: 22 } },
@@ -1132,6 +1166,9 @@ async function main(): Promise<void> {
         heading3: { run: { font: "Calibri", size: 24, bold: true, color: ACCENT }, paragraph: { spacing: { before: 200, after: 100 }, keepNext: true } },
       },
       paragraphStyles: [
+        { id: "TOC1", name: "toc 1", basedOn: "Normal", next: "Normal", run: { bold: true, color: NAVY }, paragraph: { spacing: { before: 160, after: 40 } } },
+        { id: "TOC2", name: "toc 2", basedOn: "Normal", next: "Normal", paragraph: { indent: { left: 240 }, spacing: { after: 20 } } },
+        { id: "TOC3", name: "toc 3", basedOn: "Normal", next: "Normal", run: { size: 20 }, paragraph: { indent: { left: 480 }, spacing: { after: 20 } } },
         { id: "Caption", name: "Caption", basedOn: "Normal", run: { size: 18, italics: true, color: "334155" }, paragraph: { spacing: { before: 60, after: 200 } } },
       ],
     },
@@ -1151,26 +1188,83 @@ async function main(): Promise<void> {
         },
         headers: { default: header, first: empty() },
         footers: { default: footer, first: new Footer({ children: [new Paragraph({ children: [] })] }) },
-        children: [
-          ...cover(),
-          ...contents(),
-          ...businessCase(),
-          ...requirements(),
-          ...projectPlan(),
-          ...logicalArchitecture(),
-          ...physicalArchitecture(),
-          ...testingReport(),
-          ...userGuide(),
-          ...aiSection(),
-          ...appendices(),
-        ],
+        children: [...cover(), ...contents(pages), ...body],
       },
     ],
   });
 
+  return Packer.toBuffer(doc);
+}
+
+/** Letters and digits only, so the comparison ignores spacing, dashes, arrows and ligatures. */
+function normalise(text: string): string {
+  return text.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * Lays the document out with LibreOffice (Carlito is metric-compatible with Calibri) and returns the page on which each
+ * heading starts. Returns null when LibreOffice or pdftotext is not installed (then Word fills the numbers in).
+ */
+function measurePages(docx: Buffer): Map<string, number> | null {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "onboard-toc-"));
+  try {
+    const input = path.join(dir, "layout.docx");
+    writeFileSync(input, docx);
+    execFileSync("soffice", ["--headless", "--convert-to", "pdf", "--outdir", dir, input], { stdio: "ignore" });
+    const text = execFileSync("pdftotext", ["-layout", path.join(dir, "layout.pdf"), "-"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    const pageLines = text.split("\f").map((page) => page.split("\n").map(normalise));
+    const pages = new Map<string, number>();
+    let cursor = 1; // index 0 is the cover
+    for (const h of headings) {
+      const wanted = normalise(h.title);
+      let found = -1;
+      for (let i = cursor; i < pageLines.length && found < 0; i++) {
+        if (pageLines[i]!.includes(wanted)) found = i;
+      }
+      if (found < 0) {
+        console.warn(`Table of contents: heading not found in the layout: "${h.title}"`);
+        return null;
+      }
+      pages.set(h.bookmark, found + 1);
+      cursor = found;
+    }
+    return pages;
+  } catch {
+    return null;
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+const samePages = (a: ReadonlyMap<string, number>, b: ReadonlyMap<string, number>) =>
+  a.size === b.size && [...a].every(([key, page]) => b.get(key) === page);
+
+async function main(): Promise<void> {
+  let pages: Map<string, number> | null = null;
+  let docx = await buildDocument(null);
+  // Measure, write the numbers in, and measure again until the layout no longer changes.
+  for (let pass = 0; pass < 3; pass++) {
+    const measured = measurePages(await buildDocumentForMeasure(pages));
+    if (!measured) break;
+    const stable = pages !== null && samePages(pages, measured);
+    pages = measured;
+    docx = await buildDocument(pages);
+    if (stable) break;
+  }
   mkdirSync(path.dirname(OUTPUT), { recursive: true });
-  writeFileSync(OUTPUT, await Packer.toBuffer(doc));
-  console.log(`Written ${path.relative(ROOT, OUTPUT)}`);
+  writeFileSync(OUTPUT, docx);
+  console.log(
+    `Written ${path.relative(ROOT, OUTPUT)} (${pages ? `table of contents with page numbers for ${pages.size} headings` : "table of contents filled in by Word on opening"})`,
+  );
+}
+
+/** The document as laid out for measuring: with the current numbers, or with "0" placeholders on the first pass. */
+function buildDocumentForMeasure(pages: ReadonlyMap<string, number> | null): Promise<Buffer> {
+  return buildDocument(pages ?? new Map(headings.map((h) => [h.bookmark, 0])));
 }
 
 main().catch((error: unknown) => {
