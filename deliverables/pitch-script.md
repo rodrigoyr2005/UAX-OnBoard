@@ -103,7 +103,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 43 problems found and fixed, and an estimated 61 to 79 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 45 problems found and fixed, and an estimated 67 to 87 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 

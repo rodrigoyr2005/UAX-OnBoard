@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { FormMessage, initialActionState } from "@/components/FormMessage";
+import { Icon } from "@/components/Icon";
 import { SubmitButton } from "@/components/SubmitButton";
 import { completeTaskAction, failTaskAction, retryTaskAction } from "./actions";
 
@@ -21,7 +22,7 @@ export function TaskActions({
   const noteId = `note-${taskId}`;
 
   return (
-    <div className="min-w-56 space-y-2">
+    <div className="w-52 space-y-2">
       <div>
         <label htmlFor={noteId} className="sr-only">
           Note for {label}
@@ -31,27 +32,21 @@ export function TaskActions({
           name="note"
           form={`fail-${taskId}`}
           placeholder="Note (required to fail)"
-          className="input py-1 text-xs"
+          className="input rounded-md py-1.5 text-xs"
         />
       </div>
       <div className="flex flex-wrap gap-1.5">
         <form action={doneAction}>
           <input type="hidden" name="taskId" value={taskId} />
-          <SubmitButton
-            className="btn btn-sm bg-green-700 text-white hover:bg-green-800"
-            pendingText="…"
-            aria-label={`Mark done: ${label}`}
-          >
+          <SubmitButton className="btn-success btn-sm" pendingText="…" aria-label={`Mark done: ${label}`}>
+            <Icon name="check" className="h-3.5 w-3.5" />
             Done
           </SubmitButton>
         </form>
         <form action={failAction} id={`fail-${taskId}`}>
           <input type="hidden" name="taskId" value={taskId} />
-          <SubmitButton
-            className="btn btn-sm bg-red-700 text-white hover:bg-red-800"
-            pendingText="…"
-            aria-label={`Mark failed: ${label}`}
-          >
+          <SubmitButton className="btn-danger btn-sm" pendingText="…" aria-label={`Mark failed: ${label}`}>
+            <Icon name="failed" className="h-3.5 w-3.5" />
             Failed
           </SubmitButton>
         </form>
@@ -63,6 +58,7 @@ export function TaskActions({
               pendingText="Retrying…"
               aria-label={`Retry automation: ${label}`}
             >
+              <Icon name="refresh" className="h-3.5 w-3.5" />
               Retry
             </SubmitButton>
           </form>

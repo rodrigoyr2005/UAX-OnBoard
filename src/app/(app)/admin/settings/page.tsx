@@ -17,7 +17,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" description="Configuration of alerts and integrations." />
+      <PageHeader title="Settings" icon="settings" description="Configuration of alerts and integrations." />
       <section className="card mb-6 max-w-2xl" aria-labelledby="orphan-settings">
         <h2 id="orphan-settings" className="mb-1 text-lg font-semibold text-navy-900">
           Orphaned access alerts

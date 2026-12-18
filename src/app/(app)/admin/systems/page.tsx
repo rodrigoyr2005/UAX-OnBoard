@@ -60,6 +60,7 @@ export default async function SystemsPage() {
     <>
       <PageHeader
         title="Systems"
+        icon="systems"
         description="Applications and services employees need access to. Manual systems become tasks for IT; GitHub systems are automated."
       />
 

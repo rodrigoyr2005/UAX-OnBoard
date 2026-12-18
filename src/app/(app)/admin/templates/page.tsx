@@ -75,6 +75,7 @@ export default async function TemplatesPage() {
     <>
       <PageHeader
         title="Role templates"
+        icon="templates"
         description="A template lists the systems a job role needs. Onboarding an employee generates one grant task per system."
       />
 

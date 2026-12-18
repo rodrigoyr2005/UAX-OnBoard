@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EmptyState } from "@/components/EmptyState";
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { AUDIT_ACTIONS, ENTITY_TYPES } from "@/domain/audit/events";
 import { listAudit, listUsers } from "@/infra/db/queries";
@@ -46,9 +47,11 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
     <>
       <PageHeader
         title="Audit log"
+        icon="audit"
         description="Every state-changing action, with who did it and when. Entries cannot be edited or deleted."
         actions={
           <a href={exportHref} className="btn-primary" download>
+            <Icon name="download" className="h-4 w-4" />
             Export CSV
           </a>
         }
