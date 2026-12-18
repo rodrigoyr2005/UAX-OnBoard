@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import {
   AlignmentType,
   BorderStyle,
+  Bookmark,
   HeadingLevel,
   ImageRun,
   Paragraph,
@@ -49,10 +50,37 @@ export function rich(text: string, base: { size?: number; bold?: boolean; color?
     });
 }
 
-export const h1 = (text: string) =>
-  new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, children: [new TextRun(text)] });
-export const h2 = (text: string) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun(text)] });
-export const h3 = (text: string) => new Paragraph({ heading: HeadingLevel.HEADING_3, children: [new TextRun(text)] });
+/** Every heading written so far, with the bookmark the table of contents links to. */
+export interface HeadingEntry {
+  level: 1 | 2 | 3;
+  title: string;
+  bookmark: string;
+}
+export const headings: HeadingEntry[] = [];
+
+const HEADING_LEVELS = { 1: HeadingLevel.HEADING_1, 2: HeadingLevel.HEADING_2, 3: HeadingLevel.HEADING_3 } as const;
+
+function heading(level: 1 | 2 | 3, text: string): Paragraph {
+  const bookmark = `_Toc_onboard_${headings.length + 1}`;
+  headings.push({ level, title: text, bookmark });
+  return new Paragraph({
+    heading: HEADING_LEVELS[level],
+    pageBreakBefore: level === 1,
+    children: [new Bookmark({ id: bookmark, children: [new TextRun(text)] })],
+  });
+}
+
+export const h1 = (text: string) => heading(1, text);
+export const h2 = (text: string) => heading(2, text);
+export const h3 = (text: string) => heading(3, text);
+
+/** Restarts figure, table, list and heading numbering (the document is laid out more than once). */
+export function resetNumbering(): void {
+  counters.figure = 0;
+  counters.table = 0;
+  counters.list = 0;
+  headings.length = 0;
+}
 
 export function p(text: string, opts: { italic?: boolean; align?: "center" | "left" | "both" } = {}): Paragraph {
   const runs = opts.italic ? [new TextRun({ text: text.replace(/\*\*/g, ""), italics: true })] : rich(text);
