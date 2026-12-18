@@ -15,6 +15,7 @@ export default async function NewEmployeePage() {
     <>
       <PageHeader
         title="Register employee"
+        icon="userPlus"
         description="One grant task is generated for every system in the chosen role template, due on the start date."
         actions={
           <Link href="/employees" className="btn-secondary">

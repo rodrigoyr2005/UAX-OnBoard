@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { Avatar } from "@/components/Avatar";
 import { EmptyState } from "@/components/EmptyState";
+import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
 import { isOrphaned } from "@/domain/alerts/orphans";
@@ -48,11 +50,12 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
     <>
       <PageHeader
         title="Task queue"
+        icon="tasks"
         description="Access tasks to execute. GitHub tasks run automatically; failed ones can be retried."
       />
 
       <form
-        className="card mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
+        className="card mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(4,minmax(0,1fr))_auto]"
         role="search"
         aria-label="Filter tasks"
       >
@@ -112,6 +115,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
         </div>
         <div className="flex items-end gap-2">
           <button type="submit" className="btn-primary whitespace-nowrap">
+            <Icon name="filter" className="h-4 w-4" />
             Apply filters
           </button>
           <Link href="/tasks?status=" className="btn-secondary whitespace-nowrap">
@@ -120,7 +124,7 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
         </div>
       </form>
 
-      <p className="mb-2 text-sm text-slate-700" aria-live="polite">
+      <p className="mb-3 text-sm font-medium text-slate-700" aria-live="polite">
         {total} task{total === 1 ? "" : "s"} found
         {total > tasks.length
           ? ` — showing the first ${tasks.length}; use the filters to narrow the list`
@@ -150,18 +154,24 @@ export default async function TasksPage({ searchParams }: { searchParams: Search
                 return (
                   <tr key={task.id} data-testid="task-row">
                     <td>
-                      {canSeeEmployees ? (
-                        <Link href={`/employees/${task.employee.id}`} className="link">
-                          {task.employee.fullName}
-                        </Link>
-                      ) : (
-                        task.employee.fullName
-                      )}
+                      <span className="flex items-center gap-2.5 whitespace-nowrap">
+                        <Avatar name={task.employee.fullName} size="sm" />
+                        {canSeeEmployees ? (
+                          <Link href={`/employees/${task.employee.id}`} className="link">
+                            {task.employee.fullName}
+                          </Link>
+                        ) : (
+                          task.employee.fullName
+                        )}
+                      </span>
                     </td>
                     <td className="font-medium">
                       {task.system.name}
                       {task.automated ? (
-                        <span className="block text-xs font-normal text-sky-800">automated</span>
+                        <span className="mt-0.5 flex items-center gap-1 text-xs font-normal text-sky-800">
+                          <Icon name="bolt" className="h-3 w-3" />
+                          automated
+                        </span>
                       ) : null}
                     </td>
                     <td>

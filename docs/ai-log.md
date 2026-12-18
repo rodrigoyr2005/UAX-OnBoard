@@ -157,3 +157,11 @@ completed by the team.
 - Problems found and how they were fixed: tested from a clean copy with PowerShell 7 on Linux (Windows-only parts simulated); opening the browser used a Windows-only option, so it was made non-critical. Not yet tried on a Windows machine.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 1 hour.
+
+## 2026-12-18 — Visual redesign of the user interface
+
+- Task requested: the team found the interface too plain and asked for a more attractive, polished design.
+- What Claude Code generated: a new visual layer with no new dependencies: inline SVG icon set (`src/components/Icon.tsx`), initials avatars, logo mark, gradient sidebar with icons and user card, top bar with date and GitHub mode, split login page with the value proposition and one-click demo-account buttons, dashboard hero, KPI cards with icons, workforce bar and shortcut cards, avatars and progress bars in the employee list, employee detail with progress per task type, compact task actions and refreshed cards, tables, buttons and inputs. Screenshots, demo video, Word and slides regenerated.
+- Problems found and how they were fixed: axe flagged the demo-account buttons (accessible name did not contain the visible text, WCAG 2.5.3) — fixed with visually hidden text instead of `aria-label`; initials of names with brackets ("Alex Admin (Security)" → "A("), the demo password shown in capitals by an uppercase label, an unknown Tailwind shadow class and an overflowing task-actions column were caught in the screenshots and fixed. A Prisma client regenerated against a temporary copy during the launcher test broke the E2E database until it was regenerated.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 6–8 hours.
