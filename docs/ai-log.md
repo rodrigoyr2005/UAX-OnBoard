@@ -135,6 +135,7 @@ completed by the team.
 - Estimated time saved vs. manual work: under 1 hour (estimate).
 
 ## 2026-12-18 — Word table of contents filled in automatically
+
 - Task requested: the team asked for the Word table of contents to be complete without having to update fields by hand.
 - What Claude Code generated: bookmarked headings in `scripts/deliverables/lib/docx-helpers.ts`; `build-docx.ts` now renders the document with LibreOffice (when available), reads the page of every heading and writes a real Word TOC field pre-filled with titles, page numbers and links (TOC1–TOC3 styles). Without LibreOffice (e.g. on Windows) it falls back to a TOC that Word refreshes on open.
 - Problems found and how they were fixed: page numbers depend on the TOC length itself, so the script repeats the measurement until the page map is stable (at most three passes).
