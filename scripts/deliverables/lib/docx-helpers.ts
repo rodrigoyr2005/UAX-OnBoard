@@ -31,9 +31,13 @@ const counters = { figure: 0, table: 0, list: 0 };
 /** Parses **bold** and `code` inline markup into text runs. */
 export function rich(text: string, base: { size?: number; bold?: boolean; color?: string } = {}): TextRun[] {
   return text
-    .split(/(\*\*[^*]+\*\*|`[^`]+`)/)
+    .split(/(\*\*[^*]+\*\*|`[^`]+`|\{\{[^}]+\}\})/)
     .filter((part) => part.length > 0)
     .map((part) => {
+      // {{text}} marks a detail the team still has to confirm: highlighted so it is easy to find.
+      if (part.startsWith("{{") && part.endsWith("}}")) {
+        return new TextRun({ text: `[${part.slice(2, -2)}]`, size: base.size, bold: base.bold, color: "9A3412", highlight: "yellow" });
+      }
       if (part.startsWith("**") && part.endsWith("**")) {
         return new TextRun({ text: part.slice(2, -2), bold: true, size: base.size, color: base.color });
       }

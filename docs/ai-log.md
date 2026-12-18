@@ -141,3 +141,11 @@ completed by the team.
 - Problems found and how they were fixed: page numbers depend on the TOC length itself, so the script repeats the measurement until the page map is stable (at most three passes).
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 30–45 minutes.
+
+## 2026-12-18 — Team reflections and mock-mode demo decision
+
+- Task requested: the team asked the agent to draft the `[Team input]` reflections in their own words, approved the draft, and decided to run the live demo without a GitHub token (mock mode).
+- What Claude Code generated: the team texts in sections 3.6, 3.7, 8.4, 8.6 and 8.7 of the Word document (details still to confirm are highlighted in yellow: communication channel, check-in length, review hours); demo steps, pitch checklist, Q&A and rehearsal guide updated for mock mode; R3 response and README wording updated.
+- Problems found and how they were fixed: the pitch notes assumed a real invitation reaching a teammate, which is not true in mock mode; the spoken text now says the connector runs in mock mode and that real mode uses the same code path.
+- Human review / changes made by the team: draft approved by Rodrigo Yepes Rubio in the chat; highlighted details [to be confirmed by the team]
+- Estimated time saved vs. manual work: 1 hour.

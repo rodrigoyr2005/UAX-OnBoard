@@ -14,18 +14,18 @@ short on purpose.
 |---|---|---|---|---|---|---|
 | 1 | Title | Rodrigo Yepes Rubio | 0:20 | 0:20 | 36 | 0:17 |
 | 2 | The problem | Javier Gómez | 0:50 | 1:10 | 106 | 0:49 |
-| 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 93 | 0:43 |
+| 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 95 | 0:44 |
 | 4 | Users & MVP scope | Gabriel Hernanz | 0:40 | 2:40 | 75 | 0:35 |
 | 5 | Project planning | Rodrigo Yepes Rubio | 0:50 | 3:30 | 96 | 0:44 |
 | 6 | Logical architecture | Rodrigo Yepes Rubio | 0:50 | 4:20 | 94 | 0:43 |
 | 7 | Physical architecture | Gabriel Hernanz | 0:40 | 5:00 | 71 | 0:33 |
-| 8 | Live demo | Rodrigo Yepes Rubio (drives the demo) and Gabriel Hernanz (narrates) | 2:30 | 7:30 | 107 | 0:49 |
+| 8 | Live demo | Rodrigo Yepes Rubio (drives the demo) and Gabriel Hernanz (narrates) | 2:30 | 7:30 | 122 | 0:56 |
 | 9 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
 | 10 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
 | 11 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
 | 12 | Roadmap & business value | Javier Gómez | 0:30 | 9:50 | 44 | 0:20 |
 | 13 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | spoken slides (without demo): 6:26 |
+| | **Total** | | **10:00** | | | spoken slides (without demo): 6:27 |
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
@@ -35,10 +35,10 @@ If a presenter is absent on the day, another member takes their slides (the note
 2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
    before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
    development server and shows no development overlay: `npm run build` and `npm start`. Open every page once.
-3. Real GitHub mode: `.env` with `GITHUB_MODE="real"` and a valid token (see README); _Settings_ shows "Real (GitHub REST API)".
-   Agree on the teammate's GitHub username to use for Ana García and make sure they are **not** already a collaborator
-   (and not the repository owner). Rehearse it once with that account: the invitation must arrive and disappear again.
-   If the username is mistyped during the demo, use _Change GitHub username_ on the employee page: the task is retried.
+3. The demo runs in **mock mode** (team decision): no token is needed and nothing depends on the network. Leave
+   `GITHUB_MODE="mock"` in `.env`; _Settings_ shows "Mock" and a banner says so. Use the username `ana-garcia-dev`.
+   (A username containing "fail" makes the GitHub task fail, if you want to show the retry: correct it with
+   _Change GitHub username_ on the employee page.)
 4. Open the backup video `deliverables/demo-backup.webm` in a second window, ready to play.
 5. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter).
 
@@ -60,7 +60,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 **Presenter:** Javier Gómez
 
-> OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day, with alerts when something is forgotten and an audit trail to prove it. Three ideas make it work. First, role templates: HR registers a developer once, and OnBoard creates one access task per system. Second, orphaned access alerts: if a revocation is still open a few days after someone leaves, the security admin sees a red alert. Third, real automation: for GitHub, access is granted and removed automatically through the GitHub API.
+> OnBoard makes sure every employee gets the right access on day one and loses all of it on their last day, with alerts when something is forgotten and an audit trail to prove it. Three ideas make it work. First, role templates: HR registers a developer once, and OnBoard creates one access task per system. Second, orphaned access alerts: if a revocation is still open a few days after someone leaves, the security admin sees a red alert. Third, automation: for GitHub, access is granted and removed automatically through a connector for the GitHub API.
 
 ### 4. Users & MVP scope — 0:40
 
@@ -92,9 +92,9 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 | Step | Time | Role | Action on screen | What to say |
 |---|---|---|---|---|
-| 1 | 0:00–0:45 | HR | Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username of a teammate. Click Register and generate tasks. | “HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: our teammate has just received the invitation to the repository.” |
+| 1 | 0:00–0:45 | HR | Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username ana-garcia-dev. Click Register and generate tasks. | “HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: the connector granted it automatically. Today it runs in mock mode; with a token, the same code calls the real GitHub API.” |
 | 2 | 0:45–1:20 | IT | Log out. Log in as it@onboard.local. Task queue → filter by employee Ana García → click Done on Email, VPN, Slack and Jira. | “IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.” |
-| 3 | 1:20–1:55 | HR | Log out. Log in as HR. Employees → Ana García → Offboard with end date today. | “One action generates a revoke task for every access that was granted, and the GitHub access is removed automatically.” |
+| 3 | 1:20–1:55 | HR | Log out. Log in as HR. Employees → Ana García → Offboard with end date today. | “One action generates a revoke task for every access that was granted, and the GitHub access is revoked automatically by the connector.” |
 | 4 | 1:55–2:30 | Admin | Log out. Log in as admin@onboard.local. Point at the red orphaned access alert (Sofía Herrera, VPN). Open Audit log → filter → Export CSV. | “This is the forgotten case: Sofía's VPN access is still open five days after she left, and the admin sees it immediately. Every action is in an insert-only audit log that we can export as evidence.” |
 
 **Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (about one minute, mock mode, same steps) and narrate over it.
@@ -103,7 +103,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 41 problems found and fixed, and an estimated 61 to 79 hours saved. The AI made mistakes; the tests caught them.
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 70 source files, 129 automated tests, 43 problems found and fixed, and an estimated 61 to 79 hours saved. The AI made mistakes; the tests caught them.
 
 ### 10. Testing & quality — 0:30
 
@@ -132,7 +132,8 @@ If a presenter is absent on the day, another member takes their slides (the note
 ## Likely questions (prepared answers)
 
 - **Why only GitHub is automated?** It has a free, well-documented API and shows the full pattern (grant, revoke, errors, retry). Other systems are tracked as manual tasks; new connectors implement the same `AccessConnector` interface.
-- **What access does the teammate get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
+- **Why is the demo in mock mode?** So that a ten-minute pitch does not depend on a token or on the network. Real mode is the same code path, selected with `GITHUB_MODE=real` and a fine-grained token; it is covered by unit tests against a faked GitHub API (grant, revoke, cancelled invitation, error messages).
+- **What access would an employee get on GitHub?** The connector asks for the lowest level (read). GitHub only applies that on organisation repositories; our demo repository is personal, so collaborators get write access. The task note records the level GitHub reports, and offboarding removes it.
 - **What if HR types the wrong GitHub username?** The task fails with a readable error; HR corrects the username on the employee page and OnBoard retries the task. Once access is granted the username is locked, so the revocation always targets the same account.
 - **Is the application itself secure?** Passwords are hashed with bcrypt, the session cookie is encrypted and httpOnly, every page and action checks the role on the server, and automated tests request every protected page as each role. Known limits of the MVP: no login rate limiting, no MFA or SSO.
 - **What happens if GitHub is down?** The task becomes FAILED with a readable error, the workflow is not blocked, and IT can retry (NFR-03). Overdue revocations are flagged as orphaned access.
@@ -145,5 +146,5 @@ If a presenter is absent on the day, another member takes their slides (the note
 ## Rehearsal guide
 
 1. Rehearse the full pitch with a timer at least twice; each presenter keeps to the target time of their slides.
-2. Rehearse the demo alone three times in real GitHub mode, then once with the backup video, to practise the switch.
-3. After each rehearsal, reset the data with `npm run setup` and check the teammate was removed from the repository.
+2. Rehearse the demo alone three times, then once with the backup video, to practise the switch.
+3. After each rehearsal, reset the data with `npm run setup`.

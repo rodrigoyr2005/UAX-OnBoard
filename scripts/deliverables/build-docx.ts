@@ -392,7 +392,7 @@ function projectPlan(): Block[] {
   const risks: [string, string, number, number, string, string][] = [
     ["R1", "Very short timeline (4 days)", 4, 5, "Strict MVP scope, milestones, stretch items cut first", "Rodrigo Yepes Rubio"],
     ["R2", "AI usage limits interrupt development", 3, 4, "Split work into sessions; teammates continue with their own tools", "Rodrigo Yepes Rubio"],
-    ["R3", "GitHub API or token problems during the demo", 3, 4, "Mock mode, pre-tested token, backup video", "Rodrigo Yepes Rubio"],
+    ["R3", "GitHub API or token problems during the demo", 3, 4, "Demo runs in mock mode (team decision, 18 Dec); backup video", "Rodrigo Yepes Rubio"],
     ["R4", "Third team member not confirmed", 3, 2, "Roles reassigned between confirmed members (closed: Javier Gómez joined the team)", "Rodrigo Yepes Rubio"],
     ["R5", "Defects in AI-generated code", 3, 4, "Automated tests, CI, human review of each milestone", "Gabriel Hernanz"],
     ["R6", "Live demo failure", 2, 5, "Rehearsal, seeded data, backup video", "Javier Gómez"],
@@ -474,7 +474,7 @@ function projectPlan(): Block[] {
         ["Version control and review", "GitHub (branch, commits following Conventional Commits with requirement IDs)"],
         ["Continuous integration", "GitHub Actions (`.github/workflows/ci.yml`)"],
         ["Progress tracking", "Milestone reports, `docs/ai-log.md`, `docs/traceability.md`"],
-        ["Team communication", "[Team input: messaging channel and meeting cadence used by the team]"],
+        ["Team communication", "{{Confirm: WhatsApp}} group for day-to-day coordination, plus a short daily check-in ({{confirm: about 15 minutes}}) to review the milestone report produced by the agent and agree on the next steps. Decisions that changed the scope were discussed together before telling the agent."],
       ],
       [1.5, 3.5],
     ),
@@ -482,9 +482,11 @@ function projectPlan(): Block[] {
     p("The actual dates come from the git history of the repository (commit timestamps, UTC)."),
     ...table("Planned vs actual", ["Milestone", "Scope", "Planned", "Actual (git)", "Deviation"], plannedVsActual(), [0.95, 2.3, 1.3, 2, 1.2]),
     p(
-      `The repository contains ${commits.length} commits at generation time. The development milestones finished earlier than planned because the AI agent produced the code, tests and reports within hours; the time gained is used for human review, real-GitHub testing and pitch rehearsal.`,
+      `The repository contains ${commits.length} commits at generation time. The development milestones finished earlier than planned because the AI agent produced the code, tests and reports within hours; the time gained is used for human review, testing and pitch rehearsal.`,
     ),
-    placeholder("comment on the planned vs actual deviation and how the team used the time gained"),
+    p(
+      "**Team comment.** We planned four days, but the agent finished the development milestones on the first two days (17–18 December). We did not use the extra time to add features: we kept the MVP scope fixed and spent it on what the AI cannot do for us — reviewing the code and the documents, testing the application ourselves and rehearsing the pitch. On 18 December we decided to run the live demo in mock mode, so that it does not depend on a GitHub token or on the network. In our view the main deviation is a positive one, but it also showed us that with AI the bottleneck moves from writing code to reviewing it.",
+    ),
   ];
 }
 
@@ -1029,13 +1031,15 @@ function aiSection(): Block[] {
     p(
       "The time saved is an **estimate** recorded in the AI log at the end of each milestone (effort a student team would need to write the same code, tests and configuration manually); it was not measured with a control group.",
     ),
-    placeholder("the team's own estimate of the hours spent reviewing and testing the AI output, to compare with the time saved"),
+    p(
+      "**Review effort (team estimate).** As a team we spent roughly {{X}} hours reviewing and testing the AI output (reading the milestone reports, trying the application with each role, checking the Word document and the slides). Compared with the estimated time saved recorded in the AI log, the review effort is clearly smaller, but it was not optional: without it we would not be able to explain or defend the project.",
+    ),
     h2("8.5 Limitations and risks found"),
     ...bullets([
       "**The AI makes mistakes.** Examples from the log: an audit entry that recorded the values after an update instead of before; E2E selectors that were ambiguous; a CSS rule incompatible with the installed Tailwind version. They were caught by tests or by running the application, which is why the test suite is essential.",
       "**Specification gaps are filled by the agent.** When `CLAUDE.md` did not say what happens to open GRANT tasks at offboarding, the agent made a decision (cancel them and audit it) and documented it; the team must validate such decisions.",
       "**Tooling guards.** Some tools refuse destructive commands when run by an AI agent without human consent (e.g. resetting the database with Prisma); the agent used a safer alternative instead of bypassing the guard.",
-      "**Environment limits.** The cloud environment could not reach the real GitHub API with a token, so real mode is covered by tests with a faked API and must be checked by the team before the demo.",
+      "**Environment limits.** The cloud environment could not reach the real GitHub API with a token, so real mode is covered by tests with a faked API. The team decided to run the demo in mock mode; real mode has not been tried against github.com.",
       "**Usage limits.** AI usage quotas can interrupt long sessions (risk R2); the milestone structure keeps the work resumable.",
     ]),
     h2("8.6 Human-in-the-loop controls"),
@@ -1046,14 +1050,24 @@ function aiSection(): Block[] {
       "The AI log records what was generated and what went wrong, and leaves a field for the team's review.",
       "The application itself does not call any AI model; AI is used only to build it.",
     ]),
-    placeholder("describe the review performed by each team member on each milestone and any changes made"),
+    p("**Review by each team member:**"),
+    ...bullets([
+      "**Rodrigo Yepes Rubio** wrote and maintained the specification (`CLAUDE.md`), followed every milestone report and asked for changes, such as the quality audit, the README context and the filled-in table of contents.",
+      "**Gabriel Hernanz** reviewed the test results, the coverage and the traceability between requirements and tests, and ran the application with the three demo accounts.",
+      "**Javier Gómez** joined on 18 December. He reviewed the user interface and the screenshots, and prepared the pitch and the demo rehearsal.",
+    ]),
     h2("8.7 Lessons learned"),
     ...numbered([
       "**Scope control:** a strict MVP scope with Must/Should/Stretch priorities made a four-day plan realistic.",
       "**Specification quality:** the quality of the AI output depended directly on the quality of `CLAUDE.md`; fixed IDs and explicit checklists kept code, tests, docs and slides consistent.",
       "**Human review of AI output:** the AI produced working code quickly, but tests and human review were necessary to catch its mistakes and to validate its design decisions.",
     ]),
-    placeholder("add personal reflections of each team member on working with an AI coding agent"),
+    p("**Personal reflections:**"),
+    ...bullets([
+      "**Rodrigo:** The most important thing I learned is that the quality of what the agent produces depends on the quality of the specification. Writing a clear `CLAUDE.md` with fixed requirement IDs took time, but it saved much more later. I also learned not to trust the output blindly: the agent made mistakes, such as reading the previous value for the audit log after it had already been overwritten. The tests caught that one, not us.",
+      "**Gabriel:** I was surprised by how many tests the agent generated, and that it linked each one to a requirement. My lesson is that tests are what make AI-generated code trustworthy. Without them, we would only have the agent's word that everything worked.",
+      "**Javier:** Joining the project late, the documentation and the AI log let me understand it quickly. I learned that the agent is very fast at producing a first version, but deciding what to show in a 10-minute pitch, and how to explain it, is still our job.",
+    ]),
     h2("8.8 Conclusion"),
     p(
       `The AI tools changed the role of the team from writing every line to specifying, reviewing and verifying. With a detailed specification and automatic quality gates, the agent delivered a working MVP with ${testTotals.all.length} passing automated tests, ${pct(coveragePct("lines"))} domain line coverage and the full documentation set, an estimated ${timeSaved.low}–${timeSaved.high} hours faster than manual development. The main added value was speed and consistency; the main risk was trusting output without verification, which the project mitigated with tests, CI and human review.`,
