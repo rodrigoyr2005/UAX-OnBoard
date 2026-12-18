@@ -149,3 +149,11 @@ completed by the team.
 - Problems found and how they were fixed: the pitch notes assumed a real invitation reaching a teammate, which is not true in mock mode; the spoken text now says the connector runs in mock mode and that real mode uses the same code path.
 - Human review / changes made by the team: draft approved by Rodrigo Yepes Rubio in the chat; at his request, the communication channel, meeting length and review hours were then filled in by the agent as team estimates for a project of about a week and a half (specification to pitch)
 - Estimated time saved vs. manual work: 1 hour.
+
+## 2026-12-18 — One-click demo launcher for Windows
+
+- Task requested: the team asked for an easy way to run and try the demo after downloading the repository.
+- What Claude Code generated: `start-demo.cmd` (double-click) and `start-demo.ps1`: checks Node.js, installs dependencies and builds on the first run, creates `.env` with a random session secret (mock mode), resets the demo data, starts the app and opens the browser. README quick start and Word section 7.3 updated.
+- Problems found and how they were fixed: tested from a clean copy with PowerShell 7 on Linux (Windows-only parts simulated); opening the browser used a Windows-only option, so it was made non-critical. Not yet tried on a Windows machine.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 1 hour.
