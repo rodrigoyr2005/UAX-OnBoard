@@ -52,7 +52,8 @@ It is an MVP: it really works, but only GitHub is automated. The other systems a
 
 Requirement: **Node.js 20 or newer** (the LTS version from nodejs.org).
 
-**Easiest (Windows):** double-click `start-demo.cmd` in the project folder. It installs the dependencies, creates
+**Easiest (Windows):** extract the whole zip first, then double-click `start-demo.cmd` in the extracted folder (if
+SmartScreen warns, choose _More info_ → _Run anyway_). It installs the dependencies, creates
 `.env`, loads the demo data, builds, starts the app and opens http://localhost:3000. The first run takes a few
 minutes. Close the window to stop it; every start resets the demo data.
 
@@ -241,34 +242,34 @@ The domain receives the database and the connector "from outside" (**dependency 
 
 ## 11. Folder and file map
 
-| Path                                | What it is                                                                         |
-| ----------------------------------- | ---------------------------------------------------------------------------------- |
-| `CLAUDE.md`                         | The full specification given to the AI agent                                       |
-| `README.md`                         | Project overview, setup and where to find every course requirement                 |
-| `start-demo.cmd` / `start-demo.ps1` | One-click launcher for Windows                                                     |
-| `.env.example`                      | Configuration template (copy to `.env`)                                            |
-| `package.json`                      | Dependencies and commands (`npm run …`)                                            |
-| `src/app/`                          | Pages (one folder per URL) and server actions                                      |
-| `src/components/`                   | Reusable UI pieces (sidebar, status badges, icons, avatars…)                       |
-| `src/domain/`                       | Business logic (see section 10)                                                    |
-| `src/infra/`                        | Database, GitHub, session                                                          |
-| `src/lib/`                          | Validation schemas (Zod), dates, errors                                            |
-| `prisma/schema.prisma`              | Table definitions                                                                  |
-| `prisma/migrations/`                | Table creation, indexes and the triggers that make the audit log immutable         |
-| `prisma/seed.ts`                    | Demo data (users, systems, templates, 12 employees, Sofía's orphan case)           |
-| `prisma/seed-perf.ts`               | Large data set for the performance check                                           |
-| `tests/unit/`                       | Logic tests (fast, no database)                                                    |
-| `tests/integration/`                | Tests with a real SQLite database                                                  |
-| `tests/e2e/`                        | Browser tests that use the app like a person, including accessibility              |
-| `scripts/`                          | Database reset, test report, performance check                                     |
-| `scripts/deliverables/`             | Generators of the Word document (`build-docx.ts`) and the slides (`build-pptx.ts`) |
-| `docs/architecture/`                | Diagrams (PNG + Mermaid `.mmd` sources)                                            |
-| `docs/screenshots/`                 | Screenshots of every page                                                          |
-| `docs/test-results/`                | Test reports (`summary.md` is the overview)                                        |
-| `docs/traceability.md`              | Requirement → code → tests → result                                                |
-| `docs/ai-log.md`                    | AI usage log (required by the course)                                              |
-| `deliverables/`                     | Word document, slides, pitch script and demo video                                 |
-| `.github/workflows/ci.yml`          | The CI pipeline                                                                    |
+| Path                                        | What it is                                                                         |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `CLAUDE.md`                                 | The full specification given to the AI agent                                       |
+| `README.md`                                 | Project overview, setup and where to find every course requirement                 |
+| `start-demo.cmd` / `scripts/start-demo.mjs` | One-click launcher (the `.cmd` checks Node.js and runs the Node script)            |
+| `.env.example`                              | Configuration template (copy to `.env`)                                            |
+| `package.json`                              | Dependencies and commands (`npm run …`)                                            |
+| `src/app/`                                  | Pages (one folder per URL) and server actions                                      |
+| `src/components/`                           | Reusable UI pieces (sidebar, status badges, icons, avatars…)                       |
+| `src/domain/`                               | Business logic (see section 10)                                                    |
+| `src/infra/`                                | Database, GitHub, session                                                          |
+| `src/lib/`                                  | Validation schemas (Zod), dates, errors                                            |
+| `prisma/schema.prisma`                      | Table definitions                                                                  |
+| `prisma/migrations/`                        | Table creation, indexes and the triggers that make the audit log immutable         |
+| `prisma/seed.ts`                            | Demo data (users, systems, templates, 12 employees, Sofía's orphan case)           |
+| `prisma/seed-perf.ts`                       | Large data set for the performance check                                           |
+| `tests/unit/`                               | Logic tests (fast, no database)                                                    |
+| `tests/integration/`                        | Tests with a real SQLite database                                                  |
+| `tests/e2e/`                                | Browser tests that use the app like a person, including accessibility              |
+| `scripts/`                                  | Database reset, test report, performance check                                     |
+| `scripts/deliverables/`                     | Generators of the Word document (`build-docx.ts`) and the slides (`build-pptx.ts`) |
+| `docs/architecture/`                        | Diagrams (PNG + Mermaid `.mmd` sources)                                            |
+| `docs/screenshots/`                         | Screenshots of every page                                                          |
+| `docs/test-results/`                        | Test reports (`summary.md` is the overview)                                        |
+| `docs/traceability.md`                      | Requirement → code → tests → result                                                |
+| `docs/ai-log.md`                            | AI usage log (required by the course)                                              |
+| `deliverables/`                             | Word document, slides, pitch script and demo video                                 |
+| `.github/workflows/ci.yml`                  | The CI pipeline                                                                    |
 
 ## 12. Database
 

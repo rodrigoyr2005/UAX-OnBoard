@@ -173,3 +173,11 @@ completed by the team.
 - Problems found and how they were fixed: facts in the guide (audit action names, bcrypt cost, session lifetime, security headers, Docker volume) were checked against the code before publishing.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 2–3 hours.
+
+## 2026-12-20 — Launcher made independent of PowerShell
+
+- Task requested: the team reported that `start-demo.cmd` did not run on another person's computer after downloading the project.
+- What Claude Code generated: the launcher logic moved from `start-demo.ps1` to `scripts/start-demo.mjs` (plain Node.js, no dependencies); `start-demo.cmd` now only checks that the project was extracted and that Node.js is installed, with clear messages, and runs the Node script. README, project guide and Word user guide updated (extract the zip first, SmartScreen "Run anyway", macOS/Linux command).
+- Problems found and how they were fixed: the exact error on the other computer was not reported; the likely causes were running the file from inside the zip and PowerShell being blocked by execution policy, Smart App Control or antivirus on managed computers. Both are now avoided or explained. Tested from a clean copy: install, `.env`, demo data, build, start and admin login with the orphan alert all worked. Not yet tried on a Windows machine.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 1 hour.

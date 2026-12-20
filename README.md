@@ -165,13 +165,17 @@ get write access. The task note records the level GitHub actually reports.
 ### Quick start: one double-click
 
 1. Install **Node.js 20 or newer** (the LTS version from [nodejs.org](https://nodejs.org), default options).
-2. Download and unzip the project (or clone it).
-3. Double-click **`start-demo.cmd`** in the project folder.
+2. Download the project and **extract the whole zip** (right-click → _Extract All_); do not run it from inside the zip.
+3. Double-click **`start-demo.cmd`** in the extracted folder. If Windows shows "Windows protected your PC", choose
+   _More info_ → _Run anyway_ (the file comes from the internet and is not signed).
 
-The launcher ([`start-demo.ps1`](start-demo.ps1)) installs the dependencies and builds the application on the first
+The launcher only needs Node.js: `start-demo.cmd` runs [`scripts/start-demo.mjs`](scripts/start-demo.mjs) (no
+PowerShell, so execution policies do not block it). It installs the dependencies and builds the application on the first
 run (a few minutes), creates `.env` with a random session secret (GitHub in mock mode), resets the demo data, starts
 the application and opens http://localhost:3000. Log in with a [demo account](#demo-accounts). Close the window to
-stop it; double-click it again to restart with fresh demo data (the orphaned access case is re-dated to today).
+stop it; double-click it again to restart with fresh demo data (the orphaned access case is re-dated to today). On
+macOS or Linux, run `node scripts/start-demo.mjs` instead. If a managed computer blocks `.cmd` files altogether, use
+the step-by-step commands below.
 
 ### Step by step
 
