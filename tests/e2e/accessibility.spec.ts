@@ -14,6 +14,9 @@ interface AxeSummary {
 const results: AxeSummary[] = [];
 
 async function audit(page: Page, name: string): Promise<void> {
+  // Wait until the page has finished loading (its <title> is set) so axe never analyses a page mid-navigation.
+  await page.waitForLoadState("load");
+  await expect(page).toHaveTitle(/OnBoard/);
   const report = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
@@ -55,6 +58,8 @@ test.describe("NFR-05 accessibility (axe, WCAG 2.1 AA)", () => {
     await page.goto("/employees");
     await audit(page, "/employees");
     await page.getByRole("link", { name: "Sofía Herrera" }).click();
+    await page.waitForURL(/\/employees\/[^/]+$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Sofía Herrera" })).toBeVisible();
     await audit(page, "/employees/[id]");
     await page.goto("/employees/new");
     await audit(page, "/employees/new");

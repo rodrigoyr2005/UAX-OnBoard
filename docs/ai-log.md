@@ -181,3 +181,11 @@ completed by the team.
 - Problems found and how they were fixed: the exact error on the other computer was not reported; the likely causes were running the file from inside the zip and PowerShell being blocked by execution policy, Smart App Control or antivirus on managed computers. Both are now avoided or explained. Tested from a clean copy: install, `.env`, demo data, build, start and admin login with the orphan alert all worked. Not yet tried on a Windows machine.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 1 hour.
+
+## 2026-12-20 — Intermittent accessibility test fixed
+
+- Task requested: CI failed once on the accessibility test of the employee pages.
+- What Claude Code generated: the axe helper now waits for the page to finish loading and for its title before analysing, and the test waits for the employee detail page after clicking a name.
+- Problems found and how they were fixed: axe reported "document has no title" because it sometimes ran while the browser was still navigating to the employee page (the title arrives with the new page). It was a race in the test, not a missing title: every page has one, and the stricter wait also asserts it. Passed three times in a row without retries, then the full suite.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 30 minutes.
