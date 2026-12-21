@@ -213,3 +213,11 @@ team reviewed, decided or asked to change.
 - Problems found and how they were fixed: the first layout wrapped the caption under the logical diagram onto two lines; the coverage figure was moved to its own line on the right.
 - Human review / changes made by the team: requested by Rodrigo Yepes.
 - Estimated time saved vs. manual work: 45 minutes.
+
+## 2026-12-21 — Planning slide shows the plan followed
+
+- Task requested: the planning slide showed every milestone on a day-by-day timeline, which made it look as if all the work had been done on the same day; show the plan the team followed, without dates.
+- What Claude Code generated: slide 5 now shows the five steps of the plan (specify, build in four milestones, verify, document, present), the checklist that closed every milestone, the top risks with their responses and the role of each member. The spoken script describes the same plan without dates and still fits 0:50. The Word document keeps the dated schedule and the planned-versus-actual table of section 3, which the specification requires.
+- Problems found and how they were fixed: none.
+- Human review / changes made by the team: requested by Rodrigo Yepes.
+- Estimated time saved vs. manual work: 30 minutes.
