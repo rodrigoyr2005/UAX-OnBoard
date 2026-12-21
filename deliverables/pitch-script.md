@@ -17,7 +17,7 @@ depend on a laptop, the network or a live database.
 | 2 | The problem | Javier Gómez | 0:50 | 1:10 | 106 | 0:49 |
 | 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 95 | 0:44 |
 | 4 | Users & MVP scope | Javier Gómez | 0:40 | 2:40 | 75 | 0:35 |
-| 5 | Project planning | Javier Gómez | 0:50 | 3:30 | 106 | 0:49 |
+| 5 | Project planning | Javier Gómez | 0:50 | 3:30 | 108 | 0:50 |
 | 6 | How OnBoard is built | Rodrigo Yepes | 1:30 | 5:00 | 169 | 1:18 |
 | 7 | Demo 1/4 — Register Ana García | Rodrigo Yepes | 0:45 | 5:45 | 97 | 0:45 |
 | 8 | Demo 2/4 — IT completes the tasks | Rodrigo Yepes | 0:35 | 6:20 | 63 | 0:29 |
@@ -28,7 +28,7 @@ depend on a laptop, the network or a live database.
 | 13 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
 | 14 | Roadmap & business value | Gabriel Hernanz | 0:30 | 9:50 | 44 | 0:20 |
 | 15 | Thank you / Q&A | Gabriel Hernanz | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | read-aloud total: 8:51 |
+| | **Total** | | **10:00** | | | read-aloud total: 8:52 |
 
 **Part 1 — Javier Gómez:** slides 1–5 (0:00–3:30, 3:30)  
 **Part 2 — Rodrigo Yepes:** slides 6–10 (3:30–7:30, 4:00)  
@@ -76,7 +76,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 **Presenter:** Javier Gómez
 
-> We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows 4 of the 4 development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.
+> How did we plan the project? We followed a milestone-driven plan, assisted by AI, in five steps. First, we specified the business case, the requirements and the architecture in one file. Second, we built the product in four milestones: foundation, employee lifecycle, GitHub and audit, and quality. Third, every milestone ended with the same checks: tests, traceability, AI log and a team review. Finally, we documented and prepared this pitch. Against our main risks, a short timeline, a demo failure and AI defects, we kept a strict scope, a mock mode with a backup video, and automated tests. Rodrigo will now show you the architecture and the product.
 
 ### 6. How OnBoard is built — 1:30
 

@@ -9,7 +9,6 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import PptxGenJS from "pptxgenjs";
 import {
-  MILESTONES,
   PROJECT,
   ROOT,
   asset,
@@ -20,7 +19,6 @@ import {
   codeStats,
   coveragePct,
   defects,
-  milestoneCommit,
   perf,
   pngSize,
   testTotals,
@@ -51,8 +49,6 @@ const MEMBER3 = "Javier Gómez";
 
 const cov = coveragePct("lines");
 const covText = `${cov.toFixed(cov % 1 === 0 ? 0 : 2)} %`;
-const devMilestones = MILESTONES.filter((m) => /^M[1-4]$/.test(m.id));
-const devDone = devMilestones.filter((m) => milestoneCommit(m)).length;
 
 // ------------------------------------------------------------------ slide content (single source)
 
@@ -163,7 +159,7 @@ const SLIDES: SlideSpec[] = [
     title: "Project planning",
     seconds: 50,
     presenter: MEMBER3,
-    script: `We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows ${devDone} of the ${devMilestones.length} development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.`,
+    script: "How did we plan the project? We followed a milestone-driven plan, assisted by AI, in five steps. First, we specified the business case, the requirements and the architecture in one file. Second, we built the product in four milestones: foundation, employee lifecycle, GitHub and audit, and quality. Third, every milestone ended with the same checks: tests, traceability, AI log and a team review. Finally, we documented and prepared this pitch. Against our main risks, a short timeline, a demo failure and AI defects, we kept a strict scope, a mock mode with a backup video, and automated tests. Rodrigo will now show you the architecture and the product.",
   },
   {
     title: "How OnBoard is built",
@@ -392,51 +388,28 @@ function buildDeck(): PptxGenJS {
     notes(s, 3);
   }
 
-  // 5 — Planning
+  // 5 — Planning: the plan we followed (steps, milestone checklist, risks, roles)
   {
     const s = pptx.addSlide({ masterName: "CONTENT" });
-    title(s, "Project planning", "Time-boxed, milestone-driven, AI-assisted");
-    const wbs = ["1 Project mgmt", "2 Analysis & design", "3 Development", "4 Testing", "5 Documentation", "6 Pitch"];
-    wbs.forEach((label, i) => {
-      s.addShape("roundRect", { x: 0.6 + i * 2.04, y: 1.9, w: 1.9, h: 0.65, rectRadius: 0.06, fill: { color: NAVY }, line: { color: NAVY } });
-      s.addText(label, { x: 0.6 + i * 2.04, y: 1.9, w: 1.9, h: 0.65, fontFace: FONT, fontSize: 16, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 2 });
-    });
-    const days = ["Thu 17", "Fri 18", "Sat 19", "Sun 20", "Mon 21"];
-    const dayX = (i: number) => 2.2 + i * 2.15;
-    s.addShape("line", { x: 2.0, y: 3.15, w: 10.6, h: 0, line: { color: "94A3B8", width: 2 } });
-    days.forEach((d, i) => {
-      s.addShape("ellipse", { x: dayX(i) + 0.75, y: 3.05, w: 0.2, h: 0.2, fill: { color: i === 4 ? RED : NAVY }, line: { color: "FFFFFF" } });
-      s.addText(i === 4 ? `${d} · Pitch` : d, { x: dayX(i) - 0.2, y: 2.65, w: 2.1, h: 0.38, fontFace: FONT, fontSize: 16, bold: true, color: i === 4 ? RED : INK, align: "center", margin: 0 });
-    });
-    s.addText("Planned", { x: 0.6, y: 3.45, w: 1.4, h: 0.42, fontFace: FONT, fontSize: 16, bold: true, color: MUTED, margin: 0, valign: "middle" });
-    s.addText("Actual (git)", { x: 0.6, y: 4.45, w: 1.4, h: 0.42, fontFace: FONT, fontSize: 16, bold: true, color: MUTED, margin: 0, valign: "middle" });
-    const plannedDay: Record<string, number> = { M1: 0, M2: 1, M3: 2, M4: 3, M5: 3, M6: 3 };
-    const perDay = new Map<number, number>();
-    for (const m of MILESTONES.filter((x) => x.id !== "Stretch")) {
-      const d = plannedDay[m.id]!;
-      const k = perDay.get(d) ?? 0;
-      perDay.set(d, k + 1);
-      chip(s, dayX(d) + (k % 3) * 0.66, 3.45 + Math.floor(k / 3) * 0.48, 0.6, m.id, NAVY_SOFT);
-    }
-    const actualPerDay = new Map<number, number>();
-    for (const m of MILESTONES.filter((x) => x.id !== "Stretch")) {
-      const c = milestoneCommit(m);
-      if (!c) continue;
-      const d = Math.max(0, Math.min(4, Number(c.date.slice(8, 10)) - 17));
-      const k = actualPerDay.get(d) ?? 0;
-      actualPerDay.set(d, k + 1);
-      chip(s, dayX(d) + (k % 3) * 0.66, 4.45 + Math.floor(k / 3) * 0.48, 0.6, m.id, GREEN);
-    }
-    s.addText("Top risks (P × I)", { x: 0.6, y: 5.55, w: 4, h: 0.4, fontFace: FONT, fontSize: 18, bold: true, color: NAVY, margin: 0 });
-    const risks: [string, string, string][] = [
-      ["R1 · 20", "4-day timeline → strict MVP scope", RED],
-      ["R3 · 12", "GitHub fails in demo → mock + video", AMBER],
-      ["R5 · 12", "AI defects → tests at every milestone", AMBER],
+    title(s, "Project planning", "Milestone-driven and AI-assisted: specify → build → verify → document → present");
+    const steps: [string, string][] = [
+      ["Specify", "Business case, requirements and architecture in one file (CLAUDE.md)"],
+      ["Build", "Four milestones: foundation, lifecycle, GitHub & audit, quality"],
+      ["Verify", "Tests, CI and team review at every milestone"],
+      ["Document", "Word, diagrams, user guide and AI log"],
+      ["Present", "Slides, pitch script and demo rehearsal"],
     ];
-    risks.forEach(([id, text, color], i) => {
-      chip(s, 0.6 + i * 4.12, 6.05, 1.15, id, color);
-      s.addText(text, { x: 1.85 + i * 4.12, y: 5.95, w: 2.85, h: 0.65, fontFace: FONT, fontSize: 16, color: INK, margin: 0, valign: "middle" });
+    steps.forEach(([heading, body], i) => {
+      const x = 0.6 + i * 2.47;
+      s.addShape("roundRect", { x, y: 1.9, w: 2.25, h: 1.85, rectRadius: 0.08, fill: { color: i === 1 ? ACCENT : NAVY }, line: { color: i === 1 ? ACCENT : NAVY } });
+      s.addText(`${i + 1}  ${heading}`, { x: x + 0.15, y: 1.98, w: 1.95, h: 0.5, fontFace: FONT, fontSize: 20, bold: true, color: "FFFFFF", margin: 0, valign: "middle" });
+      s.addText(body, { x: x + 0.15, y: 2.5, w: 1.95, h: 1.15, fontFace: FONT, fontSize: 16, color: "E2E8F0", margin: 0, valign: "top" });
+      if (i < steps.length - 1) arrow(s, x + 2.27, 2.82, 0.18, 0);
     });
+    card(s, 0.6, 4.0, 5.95, 2.0, "Every milestone ends with", ["Lint, type-check and all tests", "Traceability matrix and AI log updated", "Review by the team before continuing"], ACCENT, { bodySize: 17 });
+    card(s, 6.78, 4.0, 5.95, 2.0, "Top risks → responses", ["Short timeline → strict MVP scope", "Demo failure → mock mode + backup video", "AI defects → automated tests + review"], RED, { bodySize: 17 });
+    const roles = ["Rodrigo · lead developer", "Gabriel · QA & documentation", "Javier · UX & pitch"];
+    roles.forEach((r, i) => chip(s, 0.6 + i * 4.09, 6.3, 3.95, r, NAVY_SOFT));
     notes(s, 4);
   }
 
