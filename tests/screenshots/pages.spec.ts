@@ -85,7 +85,7 @@ test("capture every main page", async ({ page }) => {
 });
 
 // Runs after the test above (serial mode, same database): continues the demo flow of CLAUDE.md section 17 with
-// Ana García, so the pitch can show every demo step as a screenshot (slides 8–11).
+// Ana García, so the pitch can show every demo step as a screenshot (slides 7–10).
 test("capture the demo flow", async ({ page }) => {
   const name = "Ana García";
 

@@ -209,7 +209,7 @@ function businessCase(): Block[] {
       "Measurable success criteria and current status",
       ["#", "Criterion", "Status at the time of writing"],
       [
-        ["1", "All 10 functional requirements demonstrated working in the final demo", `All 10 FRs covered by passing automated tests (${testTotals.passed}/${testTotals.all.length}); the demo is presented in the pitch on 21 Dec 2026 with screenshots of the running application (slides 8–11)`],
+        ["1", "All 10 functional requirements demonstrated working in the final demo", `All 10 FRs covered by passing automated tests (${testTotals.passed}/${testTotals.all.length}); the demo is presented in the pitch on 21 Dec 2026 with screenshots of the running application (slides 7–10)`],
         ["2", "CI pipeline green on `main`", ciGreen && ci ? `Green: run of ${ci.date} on commit \`${ci.commit}\` (all steps passed)` : "Pipeline defined in `.github/workflows/ci.yml`; no run on `main` recorded yet"],
         ["3", "≥ 80 % line coverage on the domain layer", `${pct(coveragePct("lines"))} lines on \`src/domain\``],
         ["4", "0 serious/critical accessibility violations on key pages (axe)", `${axeSeriousCritical} serious/critical (${axeTotal} in total) on ${axe.length} page states`],
@@ -367,7 +367,7 @@ function requirements(): Block[] {
     ]),
     h2("2.6 V-Model traceability"),
     p(
-      "Each requirement is verified at one or more levels of the V-Model. The numbers in brackets are the automated tests whose suite name contains the requirement ID (counted from the latest real run). Acceptance is the demo of section 17 of the specification (backup video and pitch slides 8–11).",
+      "Each requirement is verified at one or more levels of the V-Model. The numbers in brackets are the automated tests whose suite name contains the requirement ID (counted from the latest real run). Acceptance is the demo of section 17 of the specification (backup video and pitch slides 7–10).",
     ),
     ...table("V-Model verification levels per requirement", ["Requirement", "Unit", "Integration", "System (E2E)", "Acceptance"], vModelRows(), [0.9, 1.2, 1, 1.6, 1.8], 17),
   ];
@@ -462,7 +462,7 @@ function projectPlan(): Block[] {
       [0.5, 2, 0.35, 0.35, 0.55, 2.6, 1.4],
     ),
     p(
-      "Risk status at the time of writing: R1 was mitigated (milestones M1–M4 were completed on the first day); R3 is mitigated (the demo runs in mock mode, so it needs no token or network); R4 is closed (the third member, Javier Gómez, was confirmed); R5 is mitigated by the test suite (see section 6); R6 is mitigated: the demo is presented with screenshots of the running application (slides 8–11), and the backup video shows the same steps.",
+      "Risk status at the time of writing: R1 was mitigated (milestones M1–M4 were completed on the first day); R3 is mitigated (the demo runs in mock mode, so it needs no token or network); R4 is closed (the third member, Javier Gómez, was confirmed); R5 is mitigated by the test suite (see section 6); R6 is mitigated: the demo is presented with screenshots of the running application (slides 7–10), and the backup video shows the same steps.",
     ),
     h2("3.6 Tools and communication"),
     ...table(
@@ -785,7 +785,7 @@ function testingReport(): Block[] {
         ["Integration", "Onboarding/offboarding services on a real SQLite test database with the mock connector; transaction rollback; database-level immutability of the audit log", "Vitest + Prisma"],
         ["System (E2E)", "Full user journeys in a real browser against a production build in mock mode: login per role, onboarding, IT queue, offboarding, orphan alert, audit log and CSV export, RBAC denials", "Playwright"],
         ["Accessibility", "WCAG 2.1 A/AA rules on the key pages, including a 360 px viewport", "axe-core in Playwright"],
-        ["Acceptance", "The demo script (section 17 of the specification), recorded in the backup video and presented in the pitch with screenshots of the running application", "Playwright video + screenshots (slides 8–11)"],
+        ["Acceptance", "The demo script (section 17 of the specification), recorded in the backup video and presented in the pitch with screenshots of the running application", "Playwright video + screenshots (slides 7–10)"],
       ],
       [1.1, 4, 1.3],
     ),

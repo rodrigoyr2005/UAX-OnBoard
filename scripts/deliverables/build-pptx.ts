@@ -166,19 +166,11 @@ const SLIDES: SlideSpec[] = [
     script: `We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows ${devDone} of the ${devMilestones.length} development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.`,
   },
   {
-    title: "Logical architecture",
-    seconds: 50,
+    title: "How OnBoard is built",
+    seconds: 90,
     presenter: RODRIGO,
-    cues: "The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.",
-    script: `Thank you, Javier. The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has ${covText} line coverage.`,
-  },
-  {
-    title: "Physical architecture",
-    seconds: 40,
-    presenter: RODRIGO,
-    cues: "The slide is a simplified drawing of docs/architecture/deployment-diagram (in the documentation, section 5.2).",
-    script:
-      "Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.",
+    cues: "Left half: logical architecture (point left to right: boundary, domain, infrastructure). Right half: physical architecture (container, volume, .env secrets, GitHub). Bottom: technology stack. The full diagrams are in the documentation, sections 4 and 5, and in docs/architecture.",
+    script: `Thank you, Javier. This is how OnBoard is built. Logically, it is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces, so we can swap the real GitHub connector for a mock, and the domain has ${covText} line coverage. Physically, it is one Next.js application with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository, and GitHub Actions runs lint, type checks, all tests and the build on every push to main.`,
   },
   ...DEMO_STEPS.map(
     (step, i): SlideSpec => ({
@@ -448,56 +440,45 @@ function buildDeck(): PptxGenJS {
     notes(s, 4);
   }
 
-  // 6 — Logical architecture (same components as docs/architecture/component-diagram, drawn large for the projector)
+  // 6 — How OnBoard is built: logical (left, as docs/architecture/component-diagram) and physical (right, as
+  // docs/architecture/deployment-diagram), drawn large for the projector
   {
     const s = pptx.addSlide({ masterName: "CONTENT" });
-    title(s, "Logical architecture", "Layered Boundary–Control–Entity: business rules isolated from UI, database and GitHub");
-    const top = 1.95;
-    const height = 4.0;
-    box(s, 0.6, 3.35, 1.3, 1.2, "HR · IT · Admin\nbrowser", "FFF7ED", "C2410C");
-    layer(s, 2.3, top, 2.5, height, "BOUNDARY\nsrc/app", "F0F9FF", "0369A1");
-    ["Pages\n(App Router)", "Server actions\n+ CSV route", "Session +\nRBAC guard"].forEach((t, i) => box(s, 2.45, top + 0.8 + i * 1.05, 2.2, 0.88, t, "E0F2FE", "0369A1"));
-    layer(s, 5.2, top, 2.9, height, "CONTROL + ENTITY\nsrc/domain", "F0FDFA", ACCENT);
-    ["Domain services\nlifecycle · tasks · catalog", "Business rules\ntasks · status · orphans", "Ports (interfaces)\nrepos · AccessConnector"].forEach((t, i) => box(s, 5.35, top + 0.8 + i * 1.05, 2.6, 0.88, t, "CCFBF1", ACCENT));
-    layer(s, 8.5, top, 2.3, height, "INFRASTRUCTURE\nsrc/infra", "F8FAFC", MUTED);
-    ["Prisma\nrepositories", "GitHub\nconnector", "Mock\nconnector", "iron-session"].forEach((t, i) => box(s, 8.65, top + 0.78 + i * 0.8, 2.0, 0.68, t, "F1F5F9", MUTED));
-    layer(s, 11.15, top, 1.6, height, "EXTERNAL", "FFFBF5", "C2410C");
-    box(s, 11.25, top + 0.95, 1.4, 0.9, "SQLite\ndatabase", "FFF7ED", "C2410C");
-    box(s, 11.25, top + 2.25, 1.4, 0.9, "GitHub\nREST API", "FFF7ED", "C2410C");
-    arrow(s, 1.9, 3.95, 0.4, 0);
-    arrow(s, 4.8, 3.95, 0.4, 0);
-    arrow(s, 8.1, 3.95, 0.4, 0);
-    arrow(s, 10.65, top + 1.12, 0.6, 0.28);
-    arrow(s, 10.65, top + 1.92, 0.6, 0.78);
-    s.addText("HTTPS  →  validated commands (Zod)  →  dependency injection  →  database and GitHub API", { x: 0.6, y: 6.15, w: 9.2, h: 0.5, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0, valign: "middle" });
-    s.addText(`${covText} domain coverage`, { x: 9.95, y: 6.15, w: 2.8, h: 0.5, fontFace: FONT, fontSize: 18, bold: true, color: GREEN, align: "right", margin: 0, valign: "middle" });
+    title(s, "How OnBoard is built", "Logical: layered Boundary–Control–Entity · Physical: one Docker container, SQLite and the GitHub API");
+    const top = 2.3;
+    const height = 3.1;
+    s.addText("Logical architecture", { x: 0.6, y: 1.85, w: 7.5, h: 0.4, fontFace: FONT, fontSize: 18, bold: true, color: NAVY, margin: 0 });
+    const layers: [string, string, string, number, number, [string, string]][] = [
+      ["BOUNDARY\nsrc/app", "F0F9FF", "0369A1", 0.6, 2.35, ["Pages +\nserver actions", "Session +\nRBAC guard"]],
+      ["CONTROL + ENTITY\nsrc/domain", "F0FDFA", ACCENT, 3.2, 2.55, ["Business rules\ntasks · status · orphans", "Ports (interfaces)\nAccessConnector"]],
+      ["INFRASTRUCTURE\nsrc/infra", "F8FAFC", MUTED, 6.0, 2.1, ["Prisma\nrepositories", "GitHub +\nmock connector"]],
+    ];
+    const fills: Record<string, string> = { "0369A1": "E0F2FE", [ACCENT]: "CCFBF1", [MUTED]: "F1F5F9" };
+    layers.forEach(([heading, fill, line, x, w, items]) => {
+      layer(s, x, top, w, height, heading, fill, line);
+      items.forEach((t, i) => box(s, x + 0.12, top + 0.8 + i * 1.1, w - 0.24, 0.95, t, fills[line] ?? "FFFFFF", line));
+    });
+    arrow(s, 2.95, 3.85, 0.25, 0);
+    arrow(s, 5.75, 3.85, 0.25, 0);
+    s.addText("HTTPS → Zod validation → domain → database / GitHub", { x: 0.6, y: 5.45, w: 7.5, h: 0.45, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0, valign: "middle" });
+    s.addText(`${covText} domain coverage`, { x: 8.5, y: 5.45, w: 4.23, h: 0.45, fontFace: FONT, fontSize: 18, bold: true, color: GREEN, align: "right", margin: 0, valign: "middle" });
+
+    s.addText("Physical architecture", { x: 8.5, y: 1.85, w: 4.23, h: 0.4, fontFace: FONT, fontSize: 18, bold: true, color: NAVY, margin: 0 });
+    layer(s, 8.5, top, 4.23, 1.85, "Docker container · docker compose up", "F8FAFC", NAVY);
+    box(s, 8.65, top + 0.65, 3.93, 0.5, "Next.js app · port 3000", "E0F2FE", "0369A1");
+    box(s, 8.65, top + 1.25, 1.9, 0.5, "SQLite volume", "CCFBF1", ACCENT);
+    box(s, 10.68, top + 1.25, 1.9, 0.5, ".env secrets", "FEF3C7", AMBER);
+    arrow(s, 9.6, top + 1.85, 0, 0.45);
+    s.addText("HTTPS + token", { x: 9.75, y: top + 1.87, w: 2.5, h: 0.4, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0, valign: "middle" });
+    box(s, 8.5, 4.6, 2.05, 0.8, "GitHub\nREST API", "FFF7ED", "C2410C");
+    box(s, 10.68, 4.6, 2.05, 0.8, "GitHub\nActions CI", "F1F5F9", MUTED);
+
+    const stack = ["Next.js + TypeScript", "Tailwind CSS", "SQLite via Prisma", "iron-session + bcrypt", "Octokit (GitHub REST)", "Docker Compose", "GitHub Actions CI", "Vitest · Playwright · axe"];
+    stack.forEach((t, i) => chip(s, 0.6 + (i % 4) * 3.06, 6.05 + Math.floor(i / 4) * 0.52, 2.95, t, i % 2 === 0 ? NAVY : ACCENT));
     notes(s, 5);
   }
 
-  // 7 — Physical architecture (same elements as docs/architecture/deployment-diagram)
-  {
-    const s = pptx.addSlide({ masterName: "CONTENT" });
-    title(s, "Physical architecture", "One container, one command: docker compose up");
-    box(s, 0.6, 1.9, 2.6, 0.85, "Web browser\nHR · IT · Admin", "FFF7ED", "C2410C");
-    arrow(s, 1.9, 2.75, 0, 0.75);
-    s.addText("HTTP :3000 + session cookie", { x: 2.05, y: 2.9, w: 3.2, h: 0.45, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0 });
-    layer(s, 0.6, 3.5, 4.7, 3.4, "Docker host (Windows / Linux)", "F8FAFC", NAVY);
-    box(s, 0.8, 4.15, 4.3, 0.95, "Container: Next.js · Node 22 · port 3000\nmigrations + seed on start", "E0F2FE", "0369A1");
-    box(s, 0.8, 5.35, 2.05, 1.25, "Volume\nSQLite database", "CCFBF1", ACCENT);
-    box(s, 3.05, 5.35, 2.05, 1.25, ".env secrets\n(never committed)", "FEF3C7", AMBER);
-    layer(s, 6.15, 1.9, 2.45, 5.0, "GitHub (cloud)", "F8FAFC", NAVY);
-    box(s, 6.3, 2.6, 2.15, 1.05, "Repository\nUAX-OnBoard", "F1F5F9", MUTED);
-    box(s, 6.3, 4.1, 2.15, 1.05, "REST API\napi.github.com", "FFF7ED", "C2410C");
-    box(s, 6.3, 5.6, 2.15, 1.05, "Actions CI\ntests · build · E2E", "F1F5F9", MUTED);
-    arrow(s, 5.1, 4.62, 1.2, 0);
-    s.addText("HTTPS\n+ token", { x: 5.3, y: 3.75, w: 0.85, h: 0.8, fontFace: FONT, fontSize: 16, color: MUTED, margin: 0, align: "center" });
-    const stack = ["Next.js + TypeScript", "Tailwind CSS", "SQLite via Prisma", "iron-session + bcrypt", "Octokit (GitHub REST)", "Docker Compose", "GitHub Actions CI", "Vitest · Playwright · axe"];
-    s.addText("Stack", { x: 8.95, y: 1.9, w: 3.8, h: 0.45, fontFace: FONT, fontSize: 20, bold: true, color: NAVY, margin: 0 });
-    stack.forEach((t, i) => chip(s, 8.95, 2.45 + i * 0.55, 3.8, t, i % 2 === 0 ? NAVY : ACCENT));
-    notes(s, 6);
-  }
-
-  // 8–11 — Demo, one slide per step, with screenshots of the running application
+  // 7–10 — Demo, one slide per step, with screenshots of the running application
   DEMO_STEPS.forEach((step, i) => {
     const s = pptx.addSlide({ masterName: "CONTENT" });
     title(s, `Demo ${i + 1}/${DEMO_STEPS.length} · ${step.title}`);
@@ -532,7 +513,7 @@ function buildDeck(): PptxGenJS {
     });
     s.addShape("roundRect", { x: 0.6, y: 6.15, w: 12.13, h: 0.85, rectRadius: 0.08, fill: { color: NAVY }, line: { color: NAVY } });
     s.addText(step.takeaway, { x: 0.9, y: 6.15, w: 11.6, h: 0.85, fontFace: FONT, fontSize: 19, color: "FFFFFF", valign: "middle", margin: 0 });
-    notes(s, 7 + i);
+    notes(s, 6 + i);
   });
 
   // 9 — AI pipeline
@@ -559,7 +540,7 @@ function buildDeck(): PptxGenJS {
     stat(s, 3.7, 4.5, 2.85, 2.2, String(testTotals.all.length), "automated tests");
     stat(s, 6.8, 4.5, 2.85, 2.2, String(defects.length), "problems found and fixed", AMBER);
     stat(s, 9.9, 4.5, 2.85, 2.2, `${timeSaved.low}–${timeSaved.high} h`, "time saved (estimate)", GREEN);
-    notes(s, 11);
+    notes(s, 10);
   }
 
   // 10 — Testing & quality
@@ -580,7 +561,7 @@ function buildDeck(): PptxGenJS {
     });
     s.addText("CI (GitHub Actions): lint → format → type-check → migrate + seed → tests + coverage → build → E2E", { x: 0.6, y: 5.9, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 18, color: INK, margin: 0 });
     s.addText(ciGreen && ci ? `✓ Green on main (run of ${ci.date}, commit ${ci.commit})` : "Runs on every push and pull request to main", { x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontFace: FONT, fontSize: 16, bold: ciGreen, color: ciGreen ? GREEN : MUTED, margin: 0 });
-    notes(s, 12);
+    notes(s, 11);
   }
 
   // 11 — Lessons learned
@@ -599,7 +580,7 @@ function buildDeck(): PptxGenJS {
       s.addText(head, { x: 2.2, y: y + 0.05, w: 10.4, h: 0.6, fontFace: FONT, fontSize: 26, bold: true, color, margin: 0 });
       s.addText(body, { x: 2.2, y: y + 0.65, w: 10.4, h: 0.6, fontFace: FONT, fontSize: 20, color: INK, margin: 0 });
     });
-    notes(s, 13);
+    notes(s, 12);
   }
 
   // 12 — Roadmap & business value
@@ -616,7 +597,7 @@ function buildDeck(): PptxGenJS {
     });
     card(s, 0.6, 3.75, 6.0, 2.9, "Business model", ["SaaS subscription", "Priced per active employee per month", "Low entry cost for SMEs, grows with the customer"], ACCENT);
     card(s, 6.74, 3.75, 6.0, 2.9, "Value for the customer", ["Productive from day one", "No forgotten access after the last day", "Audit evidence (ISO/IEC 27001, GDPR)"], GREEN);
-    notes(s, 14);
+    notes(s, 13);
   }
 
   // 13 — Thank you
@@ -628,7 +609,7 @@ function buildDeck(): PptxGenJS {
     s.addText("Questions?", { x: 0.9, y: 2.9, w: 11.5, h: 0.8, fontFace: FONT, fontSize: 34, color: "5EEAD4", margin: 0 });
     s.addText(PROJECT.repoUrl, { x: 0.9, y: 4.2, w: 11.5, h: 0.6, fontFace: FONT, fontSize: 24, color: "FFFFFF", margin: 0, hyperlink: { url: PROJECT.repoUrl } });
     s.addText(PROJECT.team.join("   ·   "), { x: 0.9, y: 5.3, w: 11.5, h: 0.5, fontFace: FONT, fontSize: 20, color: "CBD5E1", margin: 0 });
-    notes(s, 15);
+    notes(s, 14);
   }
 
   return pptx;
@@ -677,7 +658,7 @@ script and the slides always match. Numbers come from the latest real test repor
 
 ## Timing
 
-Reading speed assumed: ~130 words per minute. The demo (slides 8–11, ${mmss(DEMO_STEPS.reduce((n, d) => n + d.seconds, 0))}) is
+Reading speed assumed: ~130 words per minute. The demo (slides 7–10, ${mmss(DEMO_STEPS.reduce((n, d) => n + d.seconds, 0))}) is
 presented with screenshots of the running application, one slide per step of the demo script, so the pitch does not
 depend on a laptop, the network or a live database.
 
@@ -693,7 +674,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 ## Before the pitch (checklist)
 
 1. Laptop on power, notifications off, slides tested on the projector (screenshots readable from the back of the room).
-2. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter). The demo slides (8–11) are
+2. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter). The demo slides (7–10) are
    screenshots of the real application, taken by \`npm run screenshots\` in **mock mode** (team decision): nothing has
    to run during the pitch.
 3. Optional, only if the jury asks to see the application live after the Q&A: double-click \`start-demo.cmd\` before
