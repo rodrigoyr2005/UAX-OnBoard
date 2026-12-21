@@ -135,7 +135,7 @@ const SLIDES: SlideSpec[] = [
   {
     title: "Title",
     seconds: 20,
-    presenter: RODRIGO,
+    presenter: MEMBER3,
     script: `Good morning. We are Rodrigo Yepes, Gabriel Hernanz and ${MEMBER3}, and this is OnBoard, an access lifecycle manager for small and medium-sized companies. It is our capstone project for Planning and Management of IT Projects.`,
   },
   {
@@ -155,27 +155,27 @@ const SLIDES: SlideSpec[] = [
   {
     title: "Users & MVP scope",
     seconds: 40,
-    presenter: GABRIEL,
+    presenter: MEMBER3,
     script:
       "There are three roles. HR registers joiners and leavers. IT works through a queue of grant and revoke tasks. The security admin manages systems and templates, and reviews alerts and the audit log. Every permission is checked on the server, not only hidden in the menu. The MVP covers the whole lifecycle, the alerts, the audit log with CSV export and GitHub automation. Connectors for other systems, notifications and HR imports are on the roadmap.",
   },
   {
     title: "Project planning",
     seconds: 50,
-    presenter: RODRIGO,
-    script: `We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows ${devDone} of the ${devMilestones.length} development milestones finished on the first day, which left time for review and rehearsal.`,
+    presenter: MEMBER3,
+    script: `We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows ${devDone} of the ${devMilestones.length} development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.`,
   },
   {
     title: "Logical architecture",
     seconds: 50,
     presenter: RODRIGO,
     cues: "The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.",
-    script: `The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has ${covText} line coverage.`,
+    script: `Thank you, Javier. The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has ${covText} line coverage.`,
   },
   {
     title: "Physical architecture",
     seconds: 40,
-    presenter: GABRIEL,
+    presenter: RODRIGO,
     cues: "The slide is a simplified drawing of docs/architecture/deployment-diagram (in the documentation, section 5.2).",
     script:
       "Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.",
@@ -197,8 +197,8 @@ const SLIDES: SlideSpec[] = [
   {
     title: "AI pipeline",
     seconds: 50,
-    presenter: RODRIGO,
-    script: `How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: ${codeStats.srcFiles} source files, ${testTotals.all.length} automated tests, ${defects.length} problems found and fixed, and an estimated ${timeSaved.low} to ${timeSaved.high} hours saved. The AI made mistakes; the tests caught them.`,
+    presenter: GABRIEL,
+    script: `Thank you, Rodrigo. How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: ${codeStats.srcFiles} source files, ${testTotals.all.length} automated tests, ${defects.length} problems found and fixed, and an estimated ${timeSaved.low} to ${timeSaved.high} hours saved. The AI made mistakes; the tests caught them.`,
   },
   {
     title: "Testing & quality",
@@ -216,14 +216,14 @@ const SLIDES: SlideSpec[] = [
   {
     title: "Roadmap & business value",
     seconds: 30,
-    presenter: MEMBER3,
+    presenter: GABRIEL,
     script:
       "Next steps: connectors for Google Workspace, Microsoft 365 and Slack, notifications, imports from HR systems, a multi-tenant SaaS, and periodic access reviews. The business model is a subscription per active employee per month: affordable for a small company, and it grows with the customer.",
   },
   {
     title: "Thank you / Q&A",
     seconds: 10,
-    presenter: RODRIGO,
+    presenter: GABRIEL,
     script: "Thank you. Everything is in our GitHub repository. We are happy to answer your questions.",
   },
 ];
@@ -636,6 +636,25 @@ function buildDeck(): PptxGenJS {
 
 // ------------------------------------------------------------------ pitch script (markdown)
 
+/** Consecutive slides of the same presenter, e.g. "Part 1 — Javier Gómez: slides 1–5 (0:00–3:30)". */
+function parts(): string {
+  const runs: { presenter: string; first: number; last: number; start: number; end: number }[] = [];
+  let clock = 0;
+  SLIDES.forEach((s, i) => {
+    const run = runs[runs.length - 1];
+    if (run && run.presenter === s.presenter) {
+      run.last = i + 1;
+      run.end = clock + s.seconds;
+    } else {
+      runs.push({ presenter: s.presenter, first: i + 1, last: i + 1, start: clock, end: clock + s.seconds });
+    }
+    clock += s.seconds;
+  });
+  return runs
+    .map((r, k) => `**Part ${k + 1} — ${r.presenter}:** slides ${r.first}–${r.last} (${mmss(r.start)}–${mmss(r.end)}, ${mmss(r.end - r.start)})`)
+    .join("  \n");
+}
+
 function buildScript(): string {
   let cumulative = 0;
   const timing = SLIDES.map((s, i) => {
@@ -666,6 +685,8 @@ depend on a laptop, the network or a live database.
 |---|---|---|---|---|---|---|
 ${timing.join("\n")}
 | | **Total** | | **${mmss(TOTAL)}** | | | read-aloud total: ${mmss(spokenTotal)} |
+
+${parts()}
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 

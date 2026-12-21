@@ -197,3 +197,11 @@ team reviewed, decided or asked to change.
 - Problems found and how they were fixed: full-page screenshots were unreadable at slide size, so the script crops each screenshot to the relevant part of the page and the slide gives each image the width it needs. The status badge text could not be located by exact text, so the script waits for the "Grant tasks (5/5 done)" heading instead.
 - Human review / changes made by the team: Decided by Rodrigo Yepes Rubio on the day of the pitch: the demo part of the deck, presented by Rodrigo, uses screenshots instead of running the application live.
 - Estimated time saved vs. manual work: 2 hours.
+
+## 2026-12-21 — Pitch split into three parts
+
+- Task requested: give each team member one continuous part of the pitch, with the demo presented by Rodrigo Yepes Rubio.
+- What Claude Code generated: new presenters in the deck and the pitch script. Part 1, Javier Gómez: slides 1–5 (introduction, problem, solution, scope and planning). Part 2, Rodrigo Yepes Rubio: slides 6–11 (architecture and demo). Part 3, Gabriel Hernanz: slides 12–16 (AI pipeline, testing, lessons learned, roadmap and Q&A). Short hand-off sentences were added between parts, and the pitch script now lists the three parts with their times. The total is still 10:00.
+- Problems found and how they were fixed: none; every slide still fits its target time when read aloud at 130 words per minute.
+- Human review / changes made by the team: requested by Rodrigo Yepes Rubio, who chose to present the demo.
+- Estimated time saved vs. manual work: 30 minutes.

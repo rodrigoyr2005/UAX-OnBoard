@@ -13,23 +13,27 @@ depend on a laptop, the network or a live database.
 
 | # | Slide | Presenter | Target | Cumulative | Words | Read-aloud estimate |
 |---|---|---|---|---|---|---|
-| 1 | Title | Rodrigo Yepes Rubio | 0:20 | 0:20 | 36 | 0:17 |
+| 1 | Title | Javier Gómez | 0:20 | 0:20 | 36 | 0:17 |
 | 2 | The problem | Javier Gómez | 0:50 | 1:10 | 106 | 0:49 |
 | 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 95 | 0:44 |
-| 4 | Users & MVP scope | Gabriel Hernanz | 0:40 | 2:40 | 75 | 0:35 |
-| 5 | Project planning | Rodrigo Yepes Rubio | 0:50 | 3:30 | 96 | 0:44 |
-| 6 | Logical architecture | Rodrigo Yepes Rubio | 0:50 | 4:20 | 94 | 0:43 |
-| 7 | Physical architecture | Gabriel Hernanz | 0:40 | 5:00 | 71 | 0:33 |
+| 4 | Users & MVP scope | Javier Gómez | 0:40 | 2:40 | 75 | 0:35 |
+| 5 | Project planning | Javier Gómez | 0:50 | 3:30 | 106 | 0:49 |
+| 6 | Logical architecture | Rodrigo Yepes Rubio | 0:50 | 4:20 | 97 | 0:45 |
+| 7 | Physical architecture | Rodrigo Yepes Rubio | 0:40 | 5:00 | 71 | 0:33 |
 | 8 | Demo 1/4 — Register Ana García | Rodrigo Yepes Rubio | 0:45 | 5:45 | 97 | 0:45 |
 | 9 | Demo 2/4 — IT completes the tasks | Rodrigo Yepes Rubio | 0:35 | 6:20 | 63 | 0:29 |
 | 10 | Demo 3/4 — Offboard Ana | Rodrigo Yepes Rubio | 0:35 | 6:55 | 61 | 0:28 |
 | 11 | Demo 4/4 — Orphan alert and audit log | Rodrigo Yepes Rubio | 0:35 | 7:30 | 73 | 0:34 |
-| 12 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
+| 12 | AI pipeline | Gabriel Hernanz | 0:50 | 8:20 | 104 | 0:48 |
 | 13 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
 | 14 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
-| 15 | Roadmap & business value | Javier Gómez | 0:30 | 9:50 | 44 | 0:20 |
-| 16 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | read-aloud total: 8:43 |
+| 15 | Roadmap & business value | Gabriel Hernanz | 0:30 | 9:50 | 44 | 0:20 |
+| 16 | Thank you / Q&A | Gabriel Hernanz | 0:10 | 10:00 | 15 | 0:07 |
+| | **Total** | | **10:00** | | | read-aloud total: 8:51 |
+
+**Part 1 — Javier Gómez:** slides 1–5 (0:00–3:30, 3:30)  
+**Part 2 — Rodrigo Yepes Rubio:** slides 6–11 (3:30–7:30, 4:00)  
+**Part 3 — Gabriel Hernanz:** slides 12–16 (7:30–10:00, 2:30)
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
@@ -47,7 +51,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 ### 1. Title — 0:20
 
-**Presenter:** Rodrigo Yepes Rubio
+**Presenter:** Javier Gómez
 
 > Good morning. We are Rodrigo Yepes, Gabriel Hernanz and Javier Gómez, and this is OnBoard, an access lifecycle manager for small and medium-sized companies. It is our capstone project for Planning and Management of IT Projects.
 
@@ -65,27 +69,27 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 ### 4. Users & MVP scope — 0:40
 
-**Presenter:** Gabriel Hernanz
+**Presenter:** Javier Gómez
 
 > There are three roles. HR registers joiners and leavers. IT works through a queue of grant and revoke tasks. The security admin manages systems and templates, and reviews alerts and the audit log. Every permission is checked on the server, not only hidden in the menu. The MVP covers the whole lifecycle, the alerts, the audit log with CSV export and GitHub automation. Connectors for other systems, notifications and HR imports are on the roadmap.
 
 ### 5. Project planning — 0:50
 
-**Presenter:** Rodrigo Yepes Rubio
+**Presenter:** Javier Gómez
 
-> We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows 4 of the 4 development milestones finished on the first day, which left time for review and rehearsal.
+> We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows 4 of the 4 development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.
 
 ### 6. Logical architecture — 0:50
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has 100 % line coverage.
+> Thank you, Javier. The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has 100 % line coverage.
 
 _Cues:_ The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.
 
 ### 7. Physical architecture — 0:40
 
-**Presenter:** Gabriel Hernanz
+**Presenter:** Rodrigo Yepes Rubio
 
 > Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.
 
@@ -125,9 +129,9 @@ _Cues:_ Left: point at “Sofía Herrera still has VPN access · left 5 days ago
 
 ### 12. AI pipeline — 0:50
 
-**Presenter:** Rodrigo Yepes Rubio
+**Presenter:** Gabriel Hernanz
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 49 problems found and fixed, and an estimated 69 to 90 hours saved. The AI made mistakes; the tests caught them.
+> Thank you, Rodrigo. How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 49 problems found and fixed, and an estimated 69 to 90 hours saved. The AI made mistakes; the tests caught them.
 
 ### 13. Testing & quality — 0:30
 
@@ -143,13 +147,13 @@ _Cues:_ Left: point at “Sofía Herrera still has VPN access · left 5 days ago
 
 ### 15. Roadmap & business value — 0:30
 
-**Presenter:** Javier Gómez
+**Presenter:** Gabriel Hernanz
 
 > Next steps: connectors for Google Workspace, Microsoft 365 and Slack, notifications, imports from HR systems, a multi-tenant SaaS, and periodic access reviews. The business model is a subscription per active employee per month: affordable for a small company, and it grows with the customer.
 
 ### 16. Thank you / Q&A — 0:10
 
-**Presenter:** Rodrigo Yepes Rubio
+**Presenter:** Gabriel Hernanz
 
 > Thank you. Everything is in our GitHub repository. We are happy to answer your questions.
 
