@@ -189,3 +189,11 @@ completed by the team.
 - Problems found and how they were fixed: axe reported "document has no title" because it sometimes ran while the browser was still navigating to the employee page (the title arrives with the new page). It was a race in the test, not a missing title: every page has one, and the stricter wait also asserts it. Passed three times in a row without retries, then the full suite.
 - Human review / changes made by the team: [to be completed by the team]
 - Estimated time saved vs. manual work: 30 minutes.
+
+## 2026-12-21 — Demo presented with screenshots
+
+- Task requested: on the day of the pitch the team decided to present the demo with screenshots instead of running the application live, so that the presenter (Rodrigo Yepes Rubio) only has to talk over the slides.
+- What Claude Code generated: the screenshot script now continues the demo flow with Ana García (IT completes the tasks, HR offboards her, the admin opens the audit log) and saves eight cropped screenshots to `docs/screenshots/demo/`. The single "Live demo" slide became four slides (Demo 1/4 to 4/4), each with two screenshots, captions, key points, a one-sentence takeaway and speaker notes; the deck now has 16 slides and still totals 10:00. Pitch script, README, project guide and Word document updated (slide numbers, R3/R6 status, acceptance level).
+- Problems found and how they were fixed: full-page screenshots were unreadable at slide size, so the script crops each screenshot to the relevant part of the page and the slide gives each image the width it needs. The status badge text could not be located by exact text, so the script waits for the "Grant tasks (5/5 done)" heading instead.
+- Human review / changes made by the team: [to be completed by the team]
+- Estimated time saved vs. manual work: 2 hours.

@@ -66,40 +66,68 @@ interface SlideSpec {
   cues?: string;
 }
 
-const DEMO_STEPS = [
+/**
+ * The demo (CLAUDE.md section 17) is presented with screenshots of the running application, one slide per step,
+ * so the pitch does not depend on a laptop, a network or a live database. The screenshots are taken by
+ * `npm run screenshots` (tests/screenshots/pages.spec.ts) from the real app in mock mode.
+ */
+interface DemoStep {
+  role: string;
+  seconds: number;
+  title: string;
+  images: [string, string];
+  captions: [string, string];
+  takeaway: string;
+  /** Short points shown under a screenshot that leaves room for them. */
+  notice: string[];
+  say: string;
+  cues: string;
+}
+
+const DEMO_STEPS: DemoStep[] = [
   {
     role: "HR",
-    time: "0:00–0:45",
+    seconds: 45,
     title: "Register Ana García",
-    summary: "5 GRANT tasks; GitHub done automatically",
-    action:
-      "Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username ana-garcia-dev. Click Register and generate tasks.",
-    say: "HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: the connector granted it automatically. Today it runs in mock mode; with a token, the same code calls the real GitHub API.",
+    images: ["1a-register-form", "1b-grant-tasks"],
+    captions: ["HR fills in one form (Developer template)", "5 GRANT tasks · GitHub done automatically"],
+    takeaway: "One form → five grant tasks. GitHub access is granted by the connector, with no human action.",
+    notice: ["The role template decides the systems", "The GitHub username enables the automation", "Every task is due on the start date"],
+    say: "Let me show you the whole lifecycle with screenshots of the running application. Hannah, from HR, registers our new developer, Ana García: name, work email, department, the Developer role template, her start date and her GitHub username. That is all HR types. When she clicks Register, OnBoard generates five grant tasks, one per system in the template, all due on her first day. Look at GitHub: it is already done, marked as automated. The connector granted the access by itself. Today it runs in mock mode; with a token, the same code calls the real GitHub API.",
+    cues: "Left: point at the role template and the GitHub username. Right: point at the green Done badge and the “automated” label of GitHub, and the note “Invitation sent to @ana-garcia-dev”.",
   },
   {
     role: "IT",
-    time: "0:45–1:20",
-    title: "Complete the tasks",
-    summary: "All tasks done → Ana is ACTIVE",
-    action: "Log out. Log in as it@onboard.local. Task queue → filter by employee Ana García → click Done on Email, VPN, Slack and Jira.",
-    say: "IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.",
+    seconds: 35,
+    title: "IT completes the tasks",
+    images: ["2a-it-queue", "2b-employee-active"],
+    captions: ["IT task queue, filtered by employee", "5/5 grants done → status Active"],
+    takeaway: "When the last task is done, Ana becomes Active: computed by the domain rules, never set by hand.",
+    notice: [],
+    say: "Now Ivan, from IT. He works from one queue that he can filter by status, type, system or employee. Here are the four manual tasks for Ana: Email, Jira, Slack and VPN. He clicks Done on each one, or Failed with a note if something goes wrong. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.",
+    cues: "Left: point at the Employee filter and the Done / Failed buttons. Right: point at the green Active badge and the 100 % progress bar.",
   },
   {
     role: "HR",
-    time: "1:20–1:55",
+    seconds: 35,
     title: "Offboard Ana",
-    summary: "REVOKE tasks; GitHub access removed",
-    action: "Log out. Log in as HR. Employees → Ana García → Offboard with end date today.",
-    say: "One action generates a revoke task for every access that was granted, and the GitHub access is revoked automatically by the connector.",
+    images: ["3a-offboarding-started", "3b-revoke-tasks"],
+    captions: ["HR starts offboarding with the end date", "5 REVOKE tasks · GitHub removed automatically"],
+    takeaway: "One click → a revoke task for every access that was granted. Nothing can be forgotten silently.",
+    notice: ["End date = last working day", "Only what was granted is revoked", "Offboarded when every revoke is done"],
+    say: "Some time later, Ana leaves the company. HR opens her page, enters her last working day and clicks Start offboarding. OnBoard generates one revoke task for every access that was granted: five revoke tasks. Again, GitHub is already revoked by the connector. The other four go to the IT queue, and Ana only becomes Offboarded when all of them are done.",
+    cues: "Left: point at the message “5 revoke tasks generated” and the Offboarding status. Right: point at GitHub Done (automated) and the four pending revokes.",
   },
   {
     role: "Admin",
-    time: "1:55–2:30",
-    title: "Orphan alert and audit",
-    summary: "Red orphan alert; audit log + CSV",
-    action:
-      "Log out. Log in as admin@onboard.local. Point at the red orphaned access alert (Sofía Herrera, VPN). Open Audit log → filter → Export CSV.",
-    say: "This is the forgotten case: Sofía's VPN access is still open five days after she left, and the admin sees it immediately. Every action is in an insert-only audit log that we can export as evidence.",
+    seconds: 35,
+    title: "Orphan alert and audit log",
+    images: ["4a-orphan-alert", "4b-audit-log"],
+    captions: ["Admin dashboard: orphaned access alert", "Insert-only audit log, exportable as CSV"],
+    takeaway: "A forgotten revocation raises a red alert, and every action can be proven with the audit log.",
+    notice: ["Sofía left 5 days ago: VPN still open", "Alert threshold: 3 days (configurable)", "Audit: who, what, when, insert-only"],
+    say: "But what if IT forgets one? That is the case of Sofía Herrera. She left five days ago and her VPN access is still open, so the security admin sees this red orphaned access alert as soon as they log in. And every action we just saw is in the audit log, including the automated GitHub actions. It cannot be edited or deleted, and it can be exported as CSV as audit evidence.",
+    cues: "Left: point at “Sofía Herrera still has VPN access · left 5 days ago”. Right: point at the System row (automated GitHub revoke), the IT rows and the Export CSV button.",
   },
 ];
 
@@ -152,16 +180,20 @@ const SLIDES: SlideSpec[] = [
     script:
       "Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.",
   },
-  {
-    title: "Live demo",
-    seconds: 150,
-    presenter: `${RODRIGO} (drives the demo) and ${GABRIEL} (narrates)`,
-    script: DEMO_STEPS.map((s) => s.say).join(" "),
-    cues: [
-      ...DEMO_STEPS.map((s, i) => `Step ${i + 1} (${s.time}) — ${s.role}: ${s.action}`),
-      "Fallback: if the network or GitHub fails, open deliverables/demo-backup.webm (about one minute, mock mode) and narrate over it.",
-    ].join("\n"),
-  },
+  ...DEMO_STEPS.map(
+    (step, i): SlideSpec => ({
+      title: `Demo ${i + 1}/${DEMO_STEPS.length} — ${step.title}`,
+      seconds: step.seconds,
+      presenter: RODRIGO,
+      script: step.say,
+      cues: [
+        step.cues,
+        ...(i === 0
+          ? ["The demo is shown with screenshots of the real application, so nothing has to run during the pitch. If the jury asks to see it live, run start-demo.cmd after the Q&A or play deliverables/demo-backup.webm."]
+          : []),
+      ].join("\n"),
+    }),
+  ),
   {
     title: "AI pipeline",
     seconds: 50,
@@ -465,24 +497,43 @@ function buildDeck(): PptxGenJS {
     notes(s, 6);
   }
 
-  // 8 — Live demo
-  {
-    const s = pptx.addSlide();
-    s.background = { color: NAVY };
-    s.addText("Live demo", { x: 0.6, y: 0.5, w: 12, h: 1.0, fontFace: FONT, fontSize: 48, bold: true, color: "FFFFFF", margin: 0 });
-    s.addText("From joiner to leaver in 2½ minutes", { x: 0.6, y: 1.45, w: 12, h: 0.5, fontFace: FONT, fontSize: 22, color: "5EEAD4", margin: 0 });
-    DEMO_STEPS.forEach((step, i) => {
-      const x = 0.6 + i * 3.08;
-      s.addShape("roundRect", { x, y: 2.4, w: 2.9, h: 3.6, rectRadius: 0.08, fill: { color: NAVY_SOFT }, line: { color: "334155" } });
-      s.addText(String(i + 1), { x: x + 0.2, y: 2.55, w: 0.8, h: 0.8, fontFace: FONT, fontSize: 40, bold: true, color: "5EEAD4", margin: 0 });
-      chip(s, x + 1.4, 2.72, 1.3, step.role, ACCENT);
-      s.addText(step.title, { x: x + 0.2, y: 3.5, w: 2.5, h: 1.0, fontFace: FONT, fontSize: 21, bold: true, color: "FFFFFF", margin: 0, valign: "top" });
-      s.addText(step.summary, { x: x + 0.2, y: 4.3, w: 2.55, h: 0.95, fontFace: FONT, fontSize: 17, color: "CBD5E1", margin: 0, valign: "top" });
-      s.addText(step.time, { x: x + 0.2, y: 5.3, w: 2.5, h: 0.45, fontFace: FONT, fontSize: 16, color: "CBD5E1", margin: 0 });
+  // 8–11 — Demo, one slide per step, with screenshots of the running application
+  DEMO_STEPS.forEach((step, i) => {
+    const s = pptx.addSlide({ masterName: "CONTENT" });
+    title(s, `Demo ${i + 1}/${DEMO_STEPS.length} · ${step.title}`);
+    chip(s, 8.2, 0.5, 3.0, "Real app · mock mode", NAVY_SOFT, "FFFFFF", 16);
+    chip(s, 11.33, 0.5, 1.4, step.role, ACCENT, "FFFFFF", 18);
+    // Each screenshot gets the width it needs to fill the height; a narrow one leaves more room to the other.
+    const top = 1.85;
+    const maxH = 4.1;
+    const gap = 0.25;
+    const total = 12.13 - gap;
+    const files = step.images.map((name) => asset("docs", "screenshots", "demo", `${name}.png`));
+    const natural = files.map((file) => {
+      const { width, height } = pngSize(file);
+      return (maxH * width) / height;
     });
-    s.addText("Backup: deliverables/demo-backup.webm", { x: 0.6, y: 6.5, w: 12, h: 0.45, fontFace: FONT, fontSize: 16, color: "94A3B8", margin: 0 });
-    notes(s, 7);
-  }
+    const [n0, n1] = [natural[0] ?? total, natural[1] ?? total];
+    const widths = n0 < total / 2 ? [n0, total - n0] : n1 < total / 2 ? [total - n1, n1] : [total / 2, total / 2];
+    let x = 0.6;
+    files.forEach((file, k) => {
+      const w = widths[k] ?? total / 2;
+      s.addText(step.captions[k] ?? "", { x, y: 1.35, w, h: 0.4, fontFace: FONT, fontSize: 17, bold: true, color: NAVY, margin: 0 });
+      const size = fit(file, w, maxH);
+      image(s, file, x, top, w, size.h, true);
+      const free = maxH - size.h;
+      if (k === 0 && step.notice.length > 0 && free > 1.4) {
+        s.addText(
+          step.notice.map((t) => ({ text: t, options: { bullet: { indent: 16 }, breakLine: true } })),
+          { x: x + 0.1, y: top + size.h + 0.3, w: w - 0.2, h: free - 0.3, fontFace: FONT, fontSize: 18, color: INK, valign: "top", margin: 0, paraSpaceAfter: 6 },
+        );
+      }
+      x += w + gap;
+    });
+    s.addShape("roundRect", { x: 0.6, y: 6.15, w: 12.13, h: 0.85, rectRadius: 0.08, fill: { color: NAVY }, line: { color: NAVY } });
+    s.addText(step.takeaway, { x: 0.9, y: 6.15, w: 11.6, h: 0.85, fontFace: FONT, fontSize: 19, color: "FFFFFF", valign: "middle", margin: 0 });
+    notes(s, 7 + i);
+  });
 
   // 9 — AI pipeline
   {
@@ -508,7 +559,7 @@ function buildDeck(): PptxGenJS {
     stat(s, 3.7, 4.5, 2.85, 2.2, String(testTotals.all.length), "automated tests");
     stat(s, 6.8, 4.5, 2.85, 2.2, String(defects.length), "problems found and fixed", AMBER);
     stat(s, 9.9, 4.5, 2.85, 2.2, `${timeSaved.low}–${timeSaved.high} h`, "time saved (estimate)", GREEN);
-    notes(s, 8);
+    notes(s, 11);
   }
 
   // 10 — Testing & quality
@@ -529,7 +580,7 @@ function buildDeck(): PptxGenJS {
     });
     s.addText("CI (GitHub Actions): lint → format → type-check → migrate + seed → tests + coverage → build → E2E", { x: 0.6, y: 5.9, w: 12.1, h: 0.5, fontFace: FONT, fontSize: 18, color: INK, margin: 0 });
     s.addText(ciGreen && ci ? `✓ Green on main (run of ${ci.date}, commit ${ci.commit})` : "Runs on every push and pull request to main", { x: 0.6, y: 6.4, w: 12.1, h: 0.45, fontFace: FONT, fontSize: 16, bold: ciGreen, color: ciGreen ? GREEN : MUTED, margin: 0 });
-    notes(s, 9);
+    notes(s, 12);
   }
 
   // 11 — Lessons learned
@@ -548,7 +599,7 @@ function buildDeck(): PptxGenJS {
       s.addText(head, { x: 2.2, y: y + 0.05, w: 10.4, h: 0.6, fontFace: FONT, fontSize: 26, bold: true, color, margin: 0 });
       s.addText(body, { x: 2.2, y: y + 0.65, w: 10.4, h: 0.6, fontFace: FONT, fontSize: 20, color: INK, margin: 0 });
     });
-    notes(s, 10);
+    notes(s, 13);
   }
 
   // 12 — Roadmap & business value
@@ -565,7 +616,7 @@ function buildDeck(): PptxGenJS {
     });
     card(s, 0.6, 3.75, 6.0, 2.9, "Business model", ["SaaS subscription", "Priced per active employee per month", "Low entry cost for SMEs, grows with the customer"], ACCENT);
     card(s, 6.74, 3.75, 6.0, 2.9, "Value for the customer", ["Productive from day one", "No forgotten access after the last day", "Audit evidence (ISO/IEC 27001, GDPR)"], GREEN);
-    notes(s, 11);
+    notes(s, 14);
   }
 
   // 13 — Thank you
@@ -577,7 +628,7 @@ function buildDeck(): PptxGenJS {
     s.addText("Questions?", { x: 0.9, y: 2.9, w: 11.5, h: 0.8, fontFace: FONT, fontSize: 34, color: "5EEAD4", margin: 0 });
     s.addText(PROJECT.repoUrl, { x: 0.9, y: 4.2, w: 11.5, h: 0.6, fontFace: FONT, fontSize: 24, color: "FFFFFF", margin: 0, hyperlink: { url: PROJECT.repoUrl } });
     s.addText(PROJECT.team.join("   ·   "), { x: 0.9, y: 5.3, w: 11.5, h: 0.5, fontFace: FONT, fontSize: 20, color: "CBD5E1", margin: 0 });
-    notes(s, 12);
+    notes(s, 15);
   }
 
   return pptx;
@@ -593,16 +644,11 @@ function buildScript(): string {
   });
   const body = SLIDES.map((s, i) => {
     const parts = [`### ${i + 1}. ${s.title} — ${mmss(s.seconds)}`, "", `**Presenter:** ${s.presenter}`, ""];
-    if (i === 7) {
-      parts.push("| Step | Time | Role | Action on screen | What to say |", "|---|---|---|---|---|");
-      DEMO_STEPS.forEach((d, k) => parts.push(`| ${k + 1} | ${d.time} | ${d.role} | ${d.action} | “${d.say}” |`));
-      parts.push("", "**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (about one minute, mock mode, same steps) and narrate over it.");
-    } else {
-      parts.push(`> ${s.script}`);
-    }
+    parts.push(`> ${s.script}`);
+    if (s.cues) parts.push("", `_Cues:_ ${s.cues.replace(/\n/g, " ")}`);
     return parts.join("\n");
   });
-  const spokenTotal = SLIDES.filter((_, i) => i !== 7).reduce((n, s) => n + spokenSeconds(s.script), 0);
+  const spokenTotal = SLIDES.reduce((n, s) => n + spokenSeconds(s.script), 0);
   return `# OnBoard — Pitch script (10 minutes)
 
 ${PROJECT.subtitle} · ${PROJECT.course} · ${PROJECT.university} · Pitch: ${PROJECT.pitchDate}
@@ -612,28 +658,26 @@ script and the slides always match. Numbers come from the latest real test repor
 
 ## Timing
 
-Reading speed assumed: ~130 words per minute. The demo (slide 8) is driven by actions on screen; its spoken text is
-short on purpose.
+Reading speed assumed: ~130 words per minute. The demo (slides 8–11, ${mmss(DEMO_STEPS.reduce((n, d) => n + d.seconds, 0))}) is
+presented with screenshots of the running application, one slide per step of the demo script, so the pitch does not
+depend on a laptop, the network or a live database.
 
 | # | Slide | Presenter | Target | Cumulative | Words | Read-aloud estimate |
 |---|---|---|---|---|---|---|
 ${timing.join("\n")}
-| | **Total** | | **${mmss(TOTAL)}** | | | spoken slides (without demo): ${mmss(spokenTotal)} |
+| | **Total** | | **${mmss(TOTAL)}** | | | read-aloud total: ${mmss(spokenTotal)} |
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
 ## Before the pitch (checklist)
 
-1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
-2. \`npm run setup\` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
-   before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
-   development server and shows no development overlay: \`npm run build\` and \`npm start\`. Open every page once.
-3. The demo runs in **mock mode** (team decision): no token is needed and nothing depends on the network. Leave
-   \`GITHUB_MODE="mock"\` in \`.env\`; _Settings_ shows "Mock" and a banner says so. Use the username \`ana-garcia-dev\`.
-   (A username containing "fail" makes the GitHub task fail, if you want to show the retry: correct it with
-   _Change GitHub username_ on the employee page.)
-4. Open the backup video \`deliverables/demo-backup.webm\` in a second window, ready to play.
-5. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter).
+1. Laptop on power, notifications off, slides tested on the projector (screenshots readable from the back of the room).
+2. Open \`OnBoard_Pitch.pptx\` in presenter view (notes visible to the presenter). The demo slides (8–11) are
+   screenshots of the real application, taken by \`npm run screenshots\` in **mock mode** (team decision): nothing has
+   to run during the pitch.
+3. Optional, only if the jury asks to see the application live after the Q&A: double-click \`start-demo.cmd\` before
+   the pitch (it resets the demo data and opens the browser on the login page), or keep the backup video
+   \`deliverables/demo-backup.webm\` (the same four steps, recorded from the real application) ready to play.
 
 ## Script
 
@@ -655,8 +699,10 @@ ${perf ? `- **Is it fast enough?** With ${perf.employees} employees and ${perf.t
 ## Rehearsal guide
 
 1. Rehearse the full pitch with a timer at least twice; each presenter keeps to the target time of their slides.
-2. Rehearse the demo alone three times, then once with the backup video, to practise the switch.
-3. After each rehearsal, reset the data with \`npm run setup\`.
+2. Rehearse the four demo slides alone at least three times: for each slide, say the text and point at the two
+   elements named in the cues (left screenshot, then right screenshot). Keep each step to its target time.
+3. Try the application once yourself (\`start-demo.cmd\`) following the same four steps, so you can answer questions
+   about what happens between the screenshots.
 `;
 }
 
