@@ -1,6 +1,6 @@
 # Test results summary
 
-Generated: 2026-12-20 13:10 UTC — from the latest local runs (mock GitHub mode).
+Generated: 2026-12-21 12:35 UTC — from the latest local runs (mock GitHub mode).
 
 ## Totals
 
