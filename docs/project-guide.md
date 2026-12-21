@@ -73,7 +73,7 @@ npm start            # http://localhost:3000
 `admin@onboard.local` (security admin). The login page has HR, IT and Admin buttons that fill in the account with one
 click.
 
-**Demo script (the same steps as the pitch, where they are shown with screenshots on slides 8–11):**
+**Demo script (the same steps as the pitch, where they are shown with screenshots on slides 7–10):**
 
 1. **HR:** Employees → Register employee → "Ana García", template Developer, start date today, GitHub username
    `ana-garcia-dev` → _Register and generate tasks_. Five tasks appear; the GitHub one is already _Done_ (automated).
@@ -321,7 +321,7 @@ into `main`. File: `.github/workflows/ci.yml`.
 | Deliverable                               | Location                                  |
 | ----------------------------------------- | ----------------------------------------- |
 | Documentation (Word, the eight documents) | `deliverables/OnBoard_Documentation.docx` |
-| Slides (16, with speaker notes)           | `deliverables/OnBoard_Pitch.pptx`         |
+| Slides (15, with speaker notes)           | `deliverables/OnBoard_Pitch.pptx`         |
 | Pitch and demo script                     | `deliverables/pitch-script.md`            |
 | Backup demo video                         | `deliverables/demo-backup.webm`           |
 | Diagrams                                  | `docs/architecture/`                      |

@@ -205,3 +205,11 @@ team reviewed, decided or asked to change.
 - Problems found and how they were fixed: none; every slide still fits its target time when read aloud at 130 words per minute.
 - Human review / changes made by the team: requested by Rodrigo Yepes, who chose to present the demo and asked to show one surname per member ("Rodrigo Yepes") everywhere.
 - Estimated time saved vs. manual work: 30 minutes.
+
+## 2026-12-21 — Logical and physical architecture on one slide
+
+- Task requested: merge the two architecture slides into one that explains how the product is built.
+- What Claude Code generated: slide 6 "How OnBoard is built", with the logical architecture (Boundary–Control–Entity layers) on the left, the physical architecture (Docker container, SQLite volume, secrets, GitHub API and CI) on the right and the technology stack below. The deck now has 15 slides; the merged slide has 1:30 (the sum of the two previous slides) and a single spoken script, so the total is still 10:00. Slide references in the README, the project guide and the Word document were renumbered.
+- Problems found and how they were fixed: the first layout wrapped the caption under the logical diagram onto two lines; the coverage figure was moved to its own line on the right.
+- Human review / changes made by the team: requested by Rodrigo Yepes.
+- Estimated time saved vs. manual work: 45 minutes.

@@ -43,7 +43,7 @@ which is a copy of it). For a plain-language walkthrough of what every part does
 | Documentation package             | [`deliverables/OnBoard_Documentation.docx`](deliverables/OnBoard_Documentation.docx) — the eight required documents in one Word file                                                            |
 | Source code                       | [`src/`](src/) (application), [`prisma/`](prisma/) (data model, migrations, seed), [`tests/`](tests/), [`scripts/`](scripts/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml)           |
 | Architecture diagrams             | [`docs/architecture/`](docs/architecture/) — PNG images and their Mermaid sources (`.mmd`); also embedded in the Word file, sections 3–5                                                        |
-| Slides                            | [`deliverables/OnBoard_Pitch.pptx`](deliverables/OnBoard_Pitch.pptx) — 16 slides with speaker notes; spoken script in [`deliverables/pitch-script.md`](deliverables/pitch-script.md)            |
+| Slides                            | [`deliverables/OnBoard_Pitch.pptx`](deliverables/OnBoard_Pitch.pptx) — 15 slides with speaker notes; spoken script in [`deliverables/pitch-script.md`](deliverables/pitch-script.md)            |
 | MVP                               | this repository: run it with [Setup](#setup-windows-powershell) or [Docker](#docker-one-command); a recorded walkthrough is in [`deliverables/demo-backup.webm`](deliverables/demo-backup.webm) |
 
 ### Required documentation (inside the Word file)
@@ -68,12 +68,12 @@ variables and the complete AI log.
 | --------------------------------- | ---------------------------------------------------- |
 | Problem and solution              | 2 The problem · 3 Our solution · 4 Users & MVP scope |
 | Project planning approach         | 5 Project planning                                   |
-| Logical architecture              | 6 Logical architecture                               |
-| Physical architecture             | 7 Physical architecture                              |
-| Product demonstration             | 8–11 Demo 1/4 … 4/4 (screenshots of the real app)    |
-| AI pipeline used                  | 12 AI pipeline · 13 Testing & quality                |
-| Lessons learned                   | 14 Lessons learned                                   |
-| Future roadmap and business value | 15 Roadmap & business value                          |
+| Logical architecture              | 6 How OnBoard is built (left half: logical)          |
+| Physical architecture             | 6 How OnBoard is built (right half: physical)        |
+| Product demonstration             | 7–10 Demo 1/4 … 4/4 (screenshots of the real app)    |
+| AI pipeline used                  | 11 AI pipeline · 12 Testing & quality                |
+| Lessons learned                   | 13 Lessons learned                                   |
+| Future roadmap and business value | 14 Roadmap & business value                          |
 
 ### Evaluation criteria → evidence
 
@@ -81,7 +81,7 @@ variables and the complete AI log.
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Innovation    | Orphaned-access alerts and real GitHub access automation for SMEs (Word 1.5, slide 3)                                    |
 | Planning      | WBS, schedule, RACI, risk register and planned vs actual (Word 3, slide 5)                                               |
-| Architecture  | Layered BCE design, diagrams and logical → physical mapping (Word 4–5, slides 6–7, `docs/architecture/`)                 |
+| Architecture  | Layered BCE design, diagrams and logical → physical mapping (Word 4–5, slide 6, `docs/architecture/`)                    |
 | Functionality | 10 functional requirements implemented and tested; see [`docs/traceability.md`](docs/traceability.md) and the demo video |
 | Documentation | The Word file, this README, [`docs/`](docs/)                                                                             |
 | Presentation  | The slides with speaker notes and [`deliverables/pitch-script.md`](deliverables/pitch-script.md) (timed to 10 minutes)   |

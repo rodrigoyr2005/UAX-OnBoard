@@ -7,7 +7,7 @@ script and the slides always match. Numbers come from the latest real test repor
 
 ## Timing
 
-Reading speed assumed: ~130 words per minute. The demo (slides 8–11, 2:30) is
+Reading speed assumed: ~130 words per minute. The demo (slides 7–10, 2:30) is
 presented with screenshots of the running application, one slide per step of the demo script, so the pitch does not
 depend on a laptop, the network or a live database.
 
@@ -18,29 +18,28 @@ depend on a laptop, the network or a live database.
 | 3 | Our solution | Javier Gómez | 0:50 | 2:00 | 95 | 0:44 |
 | 4 | Users & MVP scope | Javier Gómez | 0:40 | 2:40 | 75 | 0:35 |
 | 5 | Project planning | Javier Gómez | 0:50 | 3:30 | 106 | 0:49 |
-| 6 | Logical architecture | Rodrigo Yepes | 0:50 | 4:20 | 97 | 0:45 |
-| 7 | Physical architecture | Rodrigo Yepes | 0:40 | 5:00 | 71 | 0:33 |
-| 8 | Demo 1/4 — Register Ana García | Rodrigo Yepes | 0:45 | 5:45 | 97 | 0:45 |
-| 9 | Demo 2/4 — IT completes the tasks | Rodrigo Yepes | 0:35 | 6:20 | 63 | 0:29 |
-| 10 | Demo 3/4 — Offboard Ana | Rodrigo Yepes | 0:35 | 6:55 | 61 | 0:28 |
-| 11 | Demo 4/4 — Orphan alert and audit log | Rodrigo Yepes | 0:35 | 7:30 | 73 | 0:34 |
-| 12 | AI pipeline | Gabriel Hernanz | 0:50 | 8:20 | 104 | 0:48 |
-| 13 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
-| 14 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
-| 15 | Roadmap & business value | Gabriel Hernanz | 0:30 | 9:50 | 44 | 0:20 |
-| 16 | Thank you / Q&A | Gabriel Hernanz | 0:10 | 10:00 | 15 | 0:07 |
+| 6 | How OnBoard is built | Rodrigo Yepes | 1:30 | 5:00 | 169 | 1:18 |
+| 7 | Demo 1/4 — Register Ana García | Rodrigo Yepes | 0:45 | 5:45 | 97 | 0:45 |
+| 8 | Demo 2/4 — IT completes the tasks | Rodrigo Yepes | 0:35 | 6:20 | 63 | 0:29 |
+| 9 | Demo 3/4 — Offboard Ana | Rodrigo Yepes | 0:35 | 6:55 | 61 | 0:28 |
+| 10 | Demo 4/4 — Orphan alert and audit log | Rodrigo Yepes | 0:35 | 7:30 | 73 | 0:34 |
+| 11 | AI pipeline | Gabriel Hernanz | 0:50 | 8:20 | 104 | 0:48 |
+| 12 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
+| 13 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
+| 14 | Roadmap & business value | Gabriel Hernanz | 0:30 | 9:50 | 44 | 0:20 |
+| 15 | Thank you / Q&A | Gabriel Hernanz | 0:10 | 10:00 | 15 | 0:07 |
 | | **Total** | | **10:00** | | | read-aloud total: 8:51 |
 
 **Part 1 — Javier Gómez:** slides 1–5 (0:00–3:30, 3:30)  
-**Part 2 — Rodrigo Yepes:** slides 6–11 (3:30–7:30, 4:00)  
-**Part 3 — Gabriel Hernanz:** slides 12–16 (7:30–10:00, 2:30)
+**Part 2 — Rodrigo Yepes:** slides 6–10 (3:30–7:30, 4:00)  
+**Part 3 — Gabriel Hernanz:** slides 11–15 (7:30–10:00, 2:30)
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
 ## Before the pitch (checklist)
 
 1. Laptop on power, notifications off, slides tested on the projector (screenshots readable from the back of the room).
-2. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter). The demo slides (8–11) are
+2. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter). The demo slides (7–10) are
    screenshots of the real application, taken by `npm run screenshots` in **mock mode** (team decision): nothing has
    to run during the pitch.
 3. Optional, only if the jury asks to see the application live after the Q&A: double-click `start-demo.cmd` before
@@ -79,23 +78,15 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 > We had four days, from Thursday the seventeenth to this pitch. We broke the work into six work packages and six milestones: foundation, employee lifecycle, GitHub and audit, quality, documentation and the pitch. Our biggest risks were the short timeline, a GitHub failure during the demo and defects in AI-generated code. Our responses were a strict MVP scope, a mock mode with a backup video, and automated tests at every milestone. Planned versus actual: the git history shows 4 of the 4 development milestones finished on the first day, which left time for review and rehearsal. Rodrigo will now show you the architecture and the product.
 
-### 6. Logical architecture — 0:50
+### 6. How OnBoard is built — 1:30
 
 **Presenter:** Rodrigo Yepes
 
-> Thank you, Javier. The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has 100 % line coverage.
+> Thank you, Javier. This is how OnBoard is built. Logically, it is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces, so we can swap the real GitHub connector for a mock, and the domain has 100 % line coverage. Physically, it is one Next.js application with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository, and GitHub Actions runs lint, type checks, all tests and the build on every push to main.
 
-_Cues:_ The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.
+_Cues:_ Left half: logical architecture (point left to right: boundary, domain, infrastructure). Right half: physical architecture (container, volume, .env secrets, GitHub). Bottom: technology stack. The full diagrams are in the documentation, sections 4 and 5, and in docs/architecture.
 
-### 7. Physical architecture — 0:40
-
-**Presenter:** Rodrigo Yepes
-
-> Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.
-
-_Cues:_ The slide is a simplified drawing of docs/architecture/deployment-diagram (in the documentation, section 5.2).
-
-### 8. Demo 1/4 — Register Ana García — 0:45
+### 7. Demo 1/4 — Register Ana García — 0:45
 
 **Presenter:** Rodrigo Yepes
 
@@ -103,7 +94,7 @@ _Cues:_ The slide is a simplified drawing of docs/architecture/deployment-diagra
 
 _Cues:_ Left: point at the role template and the GitHub username. Right: point at the green Done badge and the “automated” label of GitHub, and the note “Invitation sent to @ana-garcia-dev”. The demo is shown with screenshots of the real application, so nothing has to run during the pitch. If the jury asks to see it live, run start-demo.cmd after the Q&A or play deliverables/demo-backup.webm.
 
-### 9. Demo 2/4 — IT completes the tasks — 0:35
+### 8. Demo 2/4 — IT completes the tasks — 0:35
 
 **Presenter:** Rodrigo Yepes
 
@@ -111,7 +102,7 @@ _Cues:_ Left: point at the role template and the GitHub username. Right: point a
 
 _Cues:_ Left: point at the Employee filter and the Done / Failed buttons. Right: point at the green Active badge and the 100 % progress bar.
 
-### 10. Demo 3/4 — Offboard Ana — 0:35
+### 9. Demo 3/4 — Offboard Ana — 0:35
 
 **Presenter:** Rodrigo Yepes
 
@@ -119,7 +110,7 @@ _Cues:_ Left: point at the Employee filter and the Done / Failed buttons. Right:
 
 _Cues:_ Left: point at the message “5 revoke tasks generated” and the Offboarding status. Right: point at GitHub Done (automated) and the four pending revokes.
 
-### 11. Demo 4/4 — Orphan alert and audit log — 0:35
+### 10. Demo 4/4 — Orphan alert and audit log — 0:35
 
 **Presenter:** Rodrigo Yepes
 
@@ -127,31 +118,31 @@ _Cues:_ Left: point at the message “5 revoke tasks generated” and the Offboa
 
 _Cues:_ Left: point at “Sofía Herrera still has VPN access · left 5 days ago”. Right: point at the System row (automated GitHub revoke), the IT rows and the Export CSV button.
 
-### 12. AI pipeline — 0:50
+### 11. AI pipeline — 0:50
 
 **Presenter:** Gabriel Hernanz
 
-> Thank you, Rodrigo. How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 50 problems found and fixed, and an estimated 69 to 90 hours saved. The AI made mistakes; the tests caught them.
+> Thank you, Rodrigo. How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 51 problems found and fixed, and an estimated 69 to 90 hours saved. The AI made mistakes; the tests caught them.
 
-### 13. Testing & quality — 0:30
+### 12. Testing & quality — 0:30
 
 **Presenter:** Gabriel Hernanz
 
 > Quality in numbers: 129 of 129 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies, and the whole pipeline is green on main.
 
-### 14. Lessons learned — 0:30
+### 13. Lessons learned — 0:30
 
 **Presenter:** Gabriel Hernanz
 
 > Three lessons. One: scope control. A strict MVP with clear priorities made four days realistic. Two: the specification is the product. The better our specification, the better the AI output. Three: never trust AI output without verification. Tests and human review caught the mistakes it made.
 
-### 15. Roadmap & business value — 0:30
+### 14. Roadmap & business value — 0:30
 
 **Presenter:** Gabriel Hernanz
 
 > Next steps: connectors for Google Workspace, Microsoft 365 and Slack, notifications, imports from HR systems, a multi-tenant SaaS, and periodic access reviews. The business model is a subscription per active employee per month: affordable for a small company, and it grows with the customer.
 
-### 16. Thank you / Q&A — 0:10
+### 15. Thank you / Q&A — 0:10
 
 **Presenter:** Gabriel Hernanz
 
