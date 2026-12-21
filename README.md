@@ -17,7 +17,7 @@ OnBoard is the **Capstone Project (Checkpoint 3)** of the course **Planning and 
 | Assignment         | Capstone Project Challenge — Checkpoint 3: design, architect, develop and pitch a complete software solution |
 | Team               | Rodrigo Yepes Rubio · Gabriel Hernanz · Javier Gómez                                                         |
 | Development window | Thursday 17 – Sunday 20 December 2026                                                                        |
-| Final pitch        | Monday 21 December 2026 (10 minutes, with live demo)                                                         |
+| Final pitch        | Monday 21 December 2026 (10 minutes, demo shown with screenshots)                                            |
 
 The assignment asks teams to conceive, plan, architect, develop, test and present an MVP that solves a real-world
 problem, **using AI agents in the design, development and testing** and documenting that usage. Accordingly, this
@@ -41,7 +41,7 @@ which is a copy of it). For a plain-language walkthrough of what every part does
 | Documentation package             | [`deliverables/OnBoard_Documentation.docx`](deliverables/OnBoard_Documentation.docx) — the eight required documents in one Word file                                                            |
 | Source code                       | [`src/`](src/) (application), [`prisma/`](prisma/) (data model, migrations, seed), [`tests/`](tests/), [`scripts/`](scripts/), [`.github/workflows/ci.yml`](.github/workflows/ci.yml)           |
 | Architecture diagrams             | [`docs/architecture/`](docs/architecture/) — PNG images and their Mermaid sources (`.mmd`); also embedded in the Word file, sections 3–5                                                        |
-| Slides                            | [`deliverables/OnBoard_Pitch.pptx`](deliverables/OnBoard_Pitch.pptx) — 13 slides with speaker notes; spoken script in [`deliverables/pitch-script.md`](deliverables/pitch-script.md)            |
+| Slides                            | [`deliverables/OnBoard_Pitch.pptx`](deliverables/OnBoard_Pitch.pptx) — 16 slides with speaker notes; spoken script in [`deliverables/pitch-script.md`](deliverables/pitch-script.md)            |
 | MVP                               | this repository: run it with [Setup](#setup-windows-powershell) or [Docker](#docker-one-command); a recorded walkthrough is in [`deliverables/demo-backup.webm`](deliverables/demo-backup.webm) |
 
 ### Required documentation (inside the Word file)
@@ -68,10 +68,10 @@ variables and the complete AI log.
 | Project planning approach         | 5 Project planning                                   |
 | Logical architecture              | 6 Logical architecture                               |
 | Physical architecture             | 7 Physical architecture                              |
-| Product demonstration             | 8 Live demo (steps in the speaker notes)             |
-| AI pipeline used                  | 9 AI pipeline · 10 Testing & quality                 |
-| Lessons learned                   | 11 Lessons learned                                   |
-| Future roadmap and business value | 12 Roadmap & business value                          |
+| Product demonstration             | 8–11 Demo 1/4 … 4/4 (screenshots of the real app)    |
+| AI pipeline used                  | 12 AI pipeline · 13 Testing & quality                |
+| Lessons learned                   | 14 Lessons learned                                   |
+| Future roadmap and business value | 15 Roadmap & business value                          |
 
 ### Evaluation criteria → evidence
 

@@ -73,7 +73,7 @@ npm start            # http://localhost:3000
 `admin@onboard.local` (security admin). The login page has HR, IT and Admin buttons that fill in the account with one
 click.
 
-**Demo script (the same as in the pitch):**
+**Demo script (the same steps as the pitch, where they are shown with screenshots on slides 8–11):**
 
 1. **HR:** Employees → Register employee → "Ana García", template Developer, start date today, GitHub username
    `ana-garcia-dev` → _Register and generate tasks_. Five tasks appear; the GitHub one is already _Done_ (automated).
@@ -86,8 +86,8 @@ click.
 Tip: a GitHub username containing `fail` makes the GitHub task fail on purpose, to show the error, the _Retry_ button
 or the _Change GitHub username_ form.
 
-**On the day of the pitch**, start with `start-demo.cmd` (or `npm run setup`) that same day, so that Sofía's dates are
-right (her end date is computed as "today minus five days").
+**If you run the application live** (for example after the Q&A), start it with `start-demo.cmd` (or `npm run setup`)
+that same day, so that Sofía's dates are right (her end date is computed as "today minus five days").
 
 ## 3. The three roles
 
@@ -321,7 +321,7 @@ into `main`. File: `.github/workflows/ci.yml`.
 | Deliverable                               | Location                                  |
 | ----------------------------------------- | ----------------------------------------- |
 | Documentation (Word, the eight documents) | `deliverables/OnBoard_Documentation.docx` |
-| Slides (13, with speaker notes)           | `deliverables/OnBoard_Pitch.pptx`         |
+| Slides (16, with speaker notes)           | `deliverables/OnBoard_Pitch.pptx`         |
 | Pitch and demo script                     | `deliverables/pitch-script.md`            |
 | Backup demo video                         | `deliverables/demo-backup.webm`           |
 | Diagrams                                  | `docs/architecture/`                      |

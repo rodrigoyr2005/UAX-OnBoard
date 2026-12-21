@@ -7,8 +7,9 @@ script and the slides always match. Numbers come from the latest real test repor
 
 ## Timing
 
-Reading speed assumed: ~130 words per minute. The demo (slide 8) is driven by actions on screen; its spoken text is
-short on purpose.
+Reading speed assumed: ~130 words per minute. The demo (slides 8–11, 2:30) is
+presented with screenshots of the running application, one slide per step of the demo script, so the pitch does not
+depend on a laptop, the network or a live database.
 
 | # | Slide | Presenter | Target | Cumulative | Words | Read-aloud estimate |
 |---|---|---|---|---|---|---|
@@ -19,28 +20,28 @@ short on purpose.
 | 5 | Project planning | Rodrigo Yepes Rubio | 0:50 | 3:30 | 96 | 0:44 |
 | 6 | Logical architecture | Rodrigo Yepes Rubio | 0:50 | 4:20 | 94 | 0:43 |
 | 7 | Physical architecture | Gabriel Hernanz | 0:40 | 5:00 | 71 | 0:33 |
-| 8 | Live demo | Rodrigo Yepes Rubio (drives the demo) and Gabriel Hernanz (narrates) | 2:30 | 7:30 | 122 | 0:56 |
-| 9 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
-| 10 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
-| 11 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
-| 12 | Roadmap & business value | Javier Gómez | 0:30 | 9:50 | 44 | 0:20 |
-| 13 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
-| | **Total** | | **10:00** | | | spoken slides (without demo): 6:27 |
+| 8 | Demo 1/4 — Register Ana García | Rodrigo Yepes Rubio | 0:45 | 5:45 | 97 | 0:45 |
+| 9 | Demo 2/4 — IT completes the tasks | Rodrigo Yepes Rubio | 0:35 | 6:20 | 63 | 0:29 |
+| 10 | Demo 3/4 — Offboard Ana | Rodrigo Yepes Rubio | 0:35 | 6:55 | 61 | 0:28 |
+| 11 | Demo 4/4 — Orphan alert and audit log | Rodrigo Yepes Rubio | 0:35 | 7:30 | 73 | 0:34 |
+| 12 | AI pipeline | Rodrigo Yepes Rubio | 0:50 | 8:20 | 101 | 0:47 |
+| 13 | Testing & quality | Gabriel Hernanz | 0:30 | 8:50 | 58 | 0:27 |
+| 14 | Lessons learned | Gabriel Hernanz | 0:30 | 9:20 | 46 | 0:21 |
+| 15 | Roadmap & business value | Javier Gómez | 0:30 | 9:50 | 44 | 0:20 |
+| 16 | Thank you / Q&A | Rodrigo Yepes Rubio | 0:10 | 10:00 | 15 | 0:07 |
+| | **Total** | | **10:00** | | | read-aloud total: 8:43 |
 
 If a presenter is absent on the day, another member takes their slides (the notes of every slide contain the full script).
 
 ## Before the pitch (checklist)
 
-1. Laptop on power, notifications off, browser zoom 100 %, screen resolution tested on the projector.
-2. `npm run setup` to reset the demo data (it re-creates the orphaned access case of Sofía Herrera, dated five days
-   before the reset, so run it on the day of the pitch). Then start the production build, which is faster than the
-   development server and shows no development overlay: `npm run build` and `npm start`. Open every page once.
-3. The demo runs in **mock mode** (team decision): no token is needed and nothing depends on the network. Leave
-   `GITHUB_MODE="mock"` in `.env`; _Settings_ shows "Mock" and a banner says so. Use the username `ana-garcia-dev`.
-   (A username containing "fail" makes the GitHub task fail, if you want to show the retry: correct it with
-   _Change GitHub username_ on the employee page.)
-4. Open the backup video `deliverables/demo-backup.webm` in a second window, ready to play.
-5. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter).
+1. Laptop on power, notifications off, slides tested on the projector (screenshots readable from the back of the room).
+2. Open `OnBoard_Pitch.pptx` in presenter view (notes visible to the presenter). The demo slides (8–11) are
+   screenshots of the real application, taken by `npm run screenshots` in **mock mode** (team decision): nothing has
+   to run during the pitch.
+3. Optional, only if the jury asks to see the application live after the Q&A: double-click `start-demo.cmd` before
+   the pitch (it resets the demo data and opens the browser on the login page), or keep the backup video
+   `deliverables/demo-backup.webm` (the same four steps, recorded from the real application) ready to play.
 
 ## Script
 
@@ -80,50 +81,73 @@ If a presenter is absent on the day, another member takes their slides (the note
 
 > The logical architecture is layered, inspired by Boundary, Control, Entity. The boundary is the web interface: pages and server actions that only validate input and check permissions. The control layer is our domain: plain TypeScript with all the business rules, such as which tasks to generate, when an employee becomes active, or what counts as orphaned access. The domain does not know the database or GitHub; it talks to them through interfaces. That is why we can swap the real GitHub connector for a mock, and why the domain has 100 % line coverage.
 
+_Cues:_ The slide is a simplified drawing of docs/architecture/component-diagram (Figure 3 of the documentation). Point left to right: browser, boundary, domain, infrastructure, external systems.
+
 ### 7. Physical architecture — 0:40
 
 **Presenter:** Gabriel Hernanz
 
 > Physically, OnBoard is one Next.js application in TypeScript with a SQLite database through Prisma. It starts with one command using Docker Compose, with the database in a volume and secrets in an environment file that is never committed. The only external call is to the GitHub REST API, with a token limited to one repository. GitHub Actions runs lint, type checks, all tests and the build on every push to main.
 
-### 8. Live demo — 2:30
+_Cues:_ The slide is a simplified drawing of docs/architecture/deployment-diagram (in the documentation, section 5.2).
 
-**Presenter:** Rodrigo Yepes Rubio (drives the demo) and Gabriel Hernanz (narrates)
-
-| Step | Time | Role | Action on screen | What to say |
-|---|---|---|---|---|
-| 1 | 0:00–0:45 | HR | Log in as hr@onboard.local. Employees → Register employee: “Ana García”, role template Developer, start date today, GitHub username ana-garcia-dev. Click Register and generate tasks. | “HR registers Ana once. OnBoard generates five grant tasks from the Developer template, and the GitHub one is already done: the connector granted it automatically. Today it runs in mock mode; with a token, the same code calls the real GitHub API.” |
-| 2 | 0:45–1:20 | IT | Log out. Log in as it@onboard.local. Task queue → filter by employee Ana García → click Done on Email, VPN, Slack and Jira. | “IT works from a single queue. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.” |
-| 3 | 1:20–1:55 | HR | Log out. Log in as HR. Employees → Ana García → Offboard with end date today. | “One action generates a revoke task for every access that was granted, and the GitHub access is revoked automatically by the connector.” |
-| 4 | 1:55–2:30 | Admin | Log out. Log in as admin@onboard.local. Point at the red orphaned access alert (Sofía Herrera, VPN). Open Audit log → filter → Export CSV. | “This is the forgotten case: Sofía's VPN access is still open five days after she left, and the admin sees it immediately. Every action is in an insert-only audit log that we can export as evidence.” |
-
-**Fallback:** if the network or GitHub fails, play `deliverables/demo-backup.webm` (about one minute, mock mode, same steps) and narrate over it.
-
-### 9. AI pipeline — 0:50
+### 8. Demo 1/4 — Register Ana García — 0:45
 
 **Presenter:** Rodrigo Yepes Rubio
 
-> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 45 problems found and fixed, and an estimated 67 to 87 hours saved. The AI made mistakes; the tests caught them.
+> Let me show you the whole lifecycle with screenshots of the running application. Hannah, from HR, registers our new developer, Ana García: name, work email, department, the Developer role template, her start date and her GitHub username. That is all HR types. When she clicks Register, OnBoard generates five grant tasks, one per system in the template, all due on her first day. Look at GitHub: it is already done, marked as automated. The connector granted the access by itself. Today it runs in mock mode; with a token, the same code calls the real GitHub API.
 
-### 10. Testing & quality — 0:30
+_Cues:_ Left: point at the role template and the GitHub username. Right: point at the green Done badge and the “automated” label of GitHub, and the note “Invitation sent to @ana-garcia-dev”. The demo is shown with screenshots of the real application, so nothing has to run during the pitch. If the jury asks to see it live, run start-demo.cmd after the Q&A or play deliverables/demo-backup.webm.
+
+### 9. Demo 2/4 — IT completes the tasks — 0:35
+
+**Presenter:** Rodrigo Yepes Rubio
+
+> Now Ivan, from IT. He works from one queue that he can filter by status, type, system or employee. Here are the four manual tasks for Ana: Email, Jira, Slack and VPN. He clicks Done on each one, or Failed with a note if something goes wrong. When the last task is done, Ana becomes Active automatically. Nobody sets the status by hand.
+
+_Cues:_ Left: point at the Employee filter and the Done / Failed buttons. Right: point at the green Active badge and the 100 % progress bar.
+
+### 10. Demo 3/4 — Offboard Ana — 0:35
+
+**Presenter:** Rodrigo Yepes Rubio
+
+> Some time later, Ana leaves the company. HR opens her page, enters her last working day and clicks Start offboarding. OnBoard generates one revoke task for every access that was granted: five revoke tasks. Again, GitHub is already revoked by the connector. The other four go to the IT queue, and Ana only becomes Offboarded when all of them are done.
+
+_Cues:_ Left: point at the message “5 revoke tasks generated” and the Offboarding status. Right: point at GitHub Done (automated) and the four pending revokes.
+
+### 11. Demo 4/4 — Orphan alert and audit log — 0:35
+
+**Presenter:** Rodrigo Yepes Rubio
+
+> But what if IT forgets one? That is the case of Sofía Herrera. She left five days ago and her VPN access is still open, so the security admin sees this red orphaned access alert as soon as they log in. And every action we just saw is in the audit log, including the automated GitHub actions. It cannot be edited or deleted, and it can be exported as CSV as audit evidence.
+
+_Cues:_ Left: point at “Sofía Herrera still has VPN access · left 5 days ago”. Right: point at the System row (automated GitHub revoke), the IT rows and the Export CSV button.
+
+### 12. AI pipeline — 0:50
+
+**Presenter:** Rodrigo Yepes Rubio
+
+> How did we build this in four days? With Claude in chat we worked out the business case, the requirements and the architecture, and we wrote everything into one specification file, CLAUDE dot md, with fixed requirement IDs. Claude Code, an AI coding agent, implemented it milestone by milestone. After each milestone it ran lint, type checks and every test, updated the traceability matrix and our AI log, and pushed to GitHub. The result: 73 source files, 129 automated tests, 49 problems found and fixed, and an estimated 69 to 90 hours saved. The AI made mistakes; the tests caught them.
+
+### 13. Testing & quality — 0:30
 
 **Presenter:** Gabriel Hernanz
 
 > Quality in numbers: 129 of 129 automated tests pass, from unit tests to end-to-end tests in a real browser. Line coverage of the domain is 100 %, above our 80 percent target, and axe finds 0 serious or critical accessibility violations. Every test is named after the requirement it verifies, and the whole pipeline is green on main.
 
-### 11. Lessons learned — 0:30
+### 14. Lessons learned — 0:30
 
 **Presenter:** Gabriel Hernanz
 
 > Three lessons. One: scope control. A strict MVP with clear priorities made four days realistic. Two: the specification is the product. The better our specification, the better the AI output. Three: never trust AI output without verification. Tests and human review caught the mistakes it made.
 
-### 12. Roadmap & business value — 0:30
+### 15. Roadmap & business value — 0:30
 
 **Presenter:** Javier Gómez
 
 > Next steps: connectors for Google Workspace, Microsoft 365 and Slack, notifications, imports from HR systems, a multi-tenant SaaS, and periodic access reviews. The business model is a subscription per active employee per month: affordable for a small company, and it grows with the customer.
 
-### 13. Thank you / Q&A — 0:10
+### 16. Thank you / Q&A — 0:10
 
 **Presenter:** Rodrigo Yepes Rubio
 
@@ -146,5 +170,7 @@ If a presenter is absent on the day, another member takes their slides (the note
 ## Rehearsal guide
 
 1. Rehearse the full pitch with a timer at least twice; each presenter keeps to the target time of their slides.
-2. Rehearse the demo alone three times, then once with the backup video, to practise the switch.
-3. After each rehearsal, reset the data with `npm run setup`.
+2. Rehearse the four demo slides alone at least three times: for each slide, say the text and point at the two
+   elements named in the cues (left screenshot, then right screenshot). Keep each step to its target time.
+3. Try the application once yourself (`start-demo.cmd`) following the same four steps, so you can answer questions
+   about what happens between the screenshots.
