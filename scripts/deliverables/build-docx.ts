@@ -390,10 +390,10 @@ function plannedVsActual(): string[][] {
 
 function projectPlan(): Block[] {
   const risks: [string, string, number, number, string, string][] = [
-    ["R1", "Very short timeline (4 days)", 4, 5, "Strict MVP scope, milestones, stretch items cut first", "Rodrigo Yepes Rubio"],
-    ["R2", "AI usage limits interrupt development", 3, 4, "Split work into sessions; teammates continue with their own tools", "Rodrigo Yepes Rubio"],
-    ["R3", "GitHub API or token problems during the demo", 3, 4, "Demo runs in mock mode (team decision, 18 Dec); backup video", "Rodrigo Yepes Rubio"],
-    ["R4", "Third team member not confirmed", 3, 2, "Roles reassigned between confirmed members (closed: Javier Gómez joined the team)", "Rodrigo Yepes Rubio"],
+    ["R1", "Very short timeline (4 days)", 4, 5, "Strict MVP scope, milestones, stretch items cut first", "Rodrigo Yepes"],
+    ["R2", "AI usage limits interrupt development", 3, 4, "Split work into sessions; teammates continue with their own tools", "Rodrigo Yepes"],
+    ["R3", "GitHub API or token problems during the demo", 3, 4, "Demo runs in mock mode (team decision, 18 Dec); backup video", "Rodrigo Yepes"],
+    ["R4", "Third team member not confirmed", 3, 2, "Roles reassigned between confirmed members (closed: Javier Gómez joined the team)", "Rodrigo Yepes"],
     ["R5", "Defects in AI-generated code", 3, 4, "Automated tests, CI, human review of each milestone", "Gabriel Hernanz"],
     ["R6", "Live demo failure", 2, 5, "Demo presented with screenshots of the real app (team decision, 21 Dec); backup video", "Javier Gómez"],
   ];
@@ -415,12 +415,12 @@ function projectPlan(): Block[] {
       "Work breakdown structure",
       ["WBS", "Work package", "Main deliverables", "Owner"],
       [
-        ["1", "Project management", "`CLAUDE.md` specification, milestone checklists, risk register", "Rodrigo Yepes Rubio"],
-        ["2", "Analysis & design", "Business case, FR/NFR, user stories, use cases, architecture, data model", "Rodrigo Yepes Rubio"],
-        ["3.1", "Development M1", "Scaffold, data model, auth, RBAC, catalog admin (FR-01–03)", "Rodrigo Yepes Rubio (AI-assisted)"],
-        ["3.2", "Development M2", "Employee lifecycle, task queue, orphan alerts, dashboard (FR-04–06, FR-08, FR-10)", "Rodrigo Yepes Rubio (AI-assisted)"],
-        ["3.3", "Development M3", "GitHub connector, retry, audit log, CSV export (FR-07, FR-09)", "Rodrigo Yepes Rubio (AI-assisted)"],
-        ["3.4", "Development M4", "Docker, reports, diagrams, backup video", "Rodrigo Yepes Rubio (AI-assisted)"],
+        ["1", "Project management", "`CLAUDE.md` specification, milestone checklists, risk register", "Rodrigo Yepes"],
+        ["2", "Analysis & design", "Business case, FR/NFR, user stories, use cases, architecture, data model", "Rodrigo Yepes"],
+        ["3.1", "Development M1", "Scaffold, data model, auth, RBAC, catalog admin (FR-01–03)", "Rodrigo Yepes (AI-assisted)"],
+        ["3.2", "Development M2", "Employee lifecycle, task queue, orphan alerts, dashboard (FR-04–06, FR-08, FR-10)", "Rodrigo Yepes (AI-assisted)"],
+        ["3.3", "Development M3", "GitHub connector, retry, audit log, CSV export (FR-07, FR-09)", "Rodrigo Yepes (AI-assisted)"],
+        ["3.4", "Development M4", "Docker, reports, diagrams, backup video", "Rodrigo Yepes (AI-assisted)"],
         ["4", "Testing", "Unit, integration, E2E, axe, CI workflow, test reports", "Gabriel Hernanz"],
         ["5", "Documentation", "README, traceability, AI log, this document", "Gabriel Hernanz"],
         ["6", "Pitch", "Slide deck, pitch script, demo rehearsal", "Javier Gómez"],
@@ -440,7 +440,7 @@ function projectPlan(): Block[] {
     p("R = Responsible, A = Accountable, C = Consulted, I = Informed. The assignments can be adjusted by the team."),
     ...table(
       "RACI matrix",
-      ["Activity", "Rodrigo Yepes Rubio\n(Project lead, lead developer)", "Gabriel Hernanz\n(QA, testing, doc review)", "Javier Gómez\n(UX review, pitch prep)"],
+      ["Activity", "Rodrigo Yepes\n(Project lead, lead developer)", "Gabriel Hernanz\n(QA, testing, doc review)", "Javier Gómez\n(UX review, pitch prep)"],
       [
         ["Specification (CLAUDE.md)", "A / R", "C", "C"],
         ["AI-assisted development (M1–M4)", "A / R", "C", "I"],
@@ -1056,7 +1056,7 @@ function aiSection(): Block[] {
     ]),
     p("**Review by each team member:**"),
     ...bullets([
-      "**Rodrigo Yepes Rubio** wrote and maintained the specification (`CLAUDE.md`), followed every milestone report and asked for changes, such as the quality audit, the README context and the filled-in table of contents.",
+      "**Rodrigo Yepes** wrote and maintained the specification (`CLAUDE.md`), followed every milestone report and asked for changes, such as the quality audit, the README context and the filled-in table of contents.",
       "**Gabriel Hernanz** reviewed the test results, the coverage and the traceability between requirements and tests, and ran the application with the three demo accounts.",
       "**Javier Gómez** joined on 18 December. He reviewed the user interface and the screenshots, and prepared the pitch and the demo rehearsal.",
     ]),

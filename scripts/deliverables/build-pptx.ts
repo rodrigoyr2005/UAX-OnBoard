@@ -45,7 +45,7 @@ const BG = "F8FAFC";
 const FONT = "Calibri";
 const W = 13.333;
 
-const RODRIGO = "Rodrigo Yepes Rubio";
+const RODRIGO = "Rodrigo Yepes";
 const GABRIEL = "Gabriel Hernanz";
 const MEMBER3 = "Javier Gómez";
 

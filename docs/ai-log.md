@@ -14,7 +14,7 @@ team reviewed, decided or asked to change.
   - The first unit test run caught a defect in `updateSystem`: the audit entry read the "previous" values after the update. Fixed by capturing them before updating.
   - Two E2E selectors were ambiguous (Next.js adds its own `role="alert"` route announcer); selectors were narrowed.
   - `npm audit` reports advisories only in development tooling (Prisma 6 CLI config loader, pptxgenjs image-size). Runtime dependencies have none; upgrading would require Prisma 7 (breaking). Accepted and documented.
-- Human review / changes made by the team: Milestone report read by the team before continuing; no changes requested at this point (later requests from the team have their own entries below). Rodrigo Yepes Rubio gave the go-ahead for the first push to GitHub.
+- Human review / changes made by the team: Milestone report read by the team before continuing; no changes requested at this point (later requests from the team have their own entries below). Rodrigo Yepes gave the go-ahead for the first push to GitHub.
 - Estimated time saved vs. manual work: about 10–12 hours of setup and boilerplate (estimate).
 
 ## 2026-12-17 — Milestone 2: Employee lifecycle, IT task queue, orphaned access and dashboard
@@ -96,7 +96,7 @@ team reviewed, decided or asked to change.
   - Due dates wrapped onto two lines in the employee task tables; the column no longer wraps.
   - The Word document and the slides still described the CI run on `main` as pending after the merge; they now read the real run (all steps passed) from `docs/test-results/ci-status.json`.
   - The GitHub repository is private: the evaluators need to be given access (or the repository made public) to see the source code.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio (check that every deliverable is complete and works). The team decided how to give the evaluators access to the private repository.
+- Human review / changes made by the team: Requested by Rodrigo Yepes (check that every deliverable is complete and works). The team decided how to give the evaluators access to the private repository.
 - Estimated time saved vs. manual work: about 2–3 hours (estimate).
 
 ## 2026-12-17 — Quality audit: code, security, GitHub accuracy and planning diagrams
@@ -112,7 +112,7 @@ team reviewed, decided or asked to change.
   - The user guide and the demo script named buttons that do not exist ("Mark done", "New employee"); the texts now use the labels of the application ("Done", "Register employee").
   - The WBS was a text tree with two items per line that was hard to read; it is now a diagram, and the schedule has a Gantt chart.
   - The defects table of the testing report had an empty first column for entries that are not milestones.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio (critical review of the whole project before the pitch).
+- Human review / changes made by the team: Requested by Rodrigo Yepes (critical review of the whole project before the pitch).
 - Estimated time saved vs. manual work: about 4–6 hours (estimate).
 
 ## 2026-12-18 — Final verification: Docker, production mode and demo readiness
@@ -123,7 +123,7 @@ team reviewed, decided or asked to change.
   - Slide 11 said that tests and review caught "every" mistake of the AI, which cannot be proven; it now says that the AI made mistakes and that tests and human review caught them, without claiming all of them.
   - Slide 10 listed the CI steps without the new format check.
   - Inside the development sandbox the Docker build cannot reach the npm registry without the sandbox proxy certificate; the image was built with a temporary copy of the Dockerfile that adds that certificate (the repository Dockerfile is unchanged), so the result is valid for the rest of the build and for the runtime image.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio (confirm that nothing is missing and that the demo is ready).
+- Human review / changes made by the team: Requested by Rodrigo Yepes (confirm that nothing is missing and that the demo is ready).
 - Estimated time saved vs. manual work: about 1–2 hours (estimate).
 
 ## 2026-12-18 — Team update: third member confirmed
@@ -131,7 +131,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team confirmed its third member, Javier Gómez; replace the placeholder everywhere.
 - What Claude Code generated: the placeholder `[Team member 3 — TBC]` was replaced by the name in the specification, the README, the Word document (cover, WBS, RACI, risk register), the slides and the pitch script (presenter of slides 2, 3 and 12); risk R4 is recorded as closed.
 - Problems found and how they were fixed: none.
-- Human review / changes made by the team: Rodrigo Yepes Rubio provided the name of the third member, Javier Gómez.
+- Human review / changes made by the team: Rodrigo Yepes provided the name of the third member, Javier Gómez.
 - Estimated time saved vs. manual work: under 1 hour (estimate).
 
 ## 2026-12-18 — Word table of contents filled in automatically
@@ -139,7 +139,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team asked for the Word table of contents to be complete without having to update fields by hand.
 - What Claude Code generated: bookmarked headings in `scripts/deliverables/lib/docx-helpers.ts`; `build-docx.ts` now renders the document with LibreOffice (when available), reads the page of every heading and writes a real Word TOC field pre-filled with titles, page numbers and links (TOC1–TOC3 styles). Without LibreOffice (e.g. on Windows) it falls back to a TOC that Word refreshes on open.
 - Problems found and how they were fixed: page numbers depend on the TOC length itself, so the script repeats the measurement until the page map is stable (at most three passes).
-- Human review / changes made by the team: Rodrigo Yepes Rubio asked the agent to fill in the table of contents so the document is ready without opening Word.
+- Human review / changes made by the team: Rodrigo Yepes asked the agent to fill in the table of contents so the document is ready without opening Word.
 - Estimated time saved vs. manual work: 30–45 minutes.
 
 ## 2026-12-18 — Team reflections and mock-mode demo decision
@@ -147,7 +147,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team asked the agent to draft the `[Team input]` reflections in their own words, approved the draft, and decided to run the live demo without a GitHub token (mock mode).
 - What Claude Code generated: the team texts in sections 3.6, 3.7, 8.4, 8.6 and 8.7 of the Word document (details still to confirm are highlighted in yellow: communication channel, check-in length, review hours); demo steps, pitch checklist, Q&A and rehearsal guide updated for mock mode; R3 response and README wording updated.
 - Problems found and how they were fixed: the pitch notes assumed a real invitation reaching a teammate, which is not true in mock mode; the spoken text now says the connector runs in mock mode and that real mode uses the same code path.
-- Human review / changes made by the team: draft approved by Rodrigo Yepes Rubio in the chat; at Rodrigo's request, the communication channel, meeting length and review hours were then filled in by the agent as team estimates for a project of about a week and a half (specification to pitch)
+- Human review / changes made by the team: draft approved by Rodrigo Yepes in the chat; at Rodrigo's request, the communication channel, meeting length and review hours were then filled in by the agent as team estimates for a project of about a week and a half (specification to pitch)
 - Estimated time saved vs. manual work: 1 hour.
 
 ## 2026-12-18 — One-click demo launcher for Windows
@@ -155,7 +155,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team asked for an easy way to run and try the demo after downloading the repository.
 - What Claude Code generated: `start-demo.cmd` (double-click) and `start-demo.ps1`: checks Node.js, installs dependencies and builds on the first run, creates `.env` with a random session secret (mock mode), resets the demo data, starts the app and opens the browser. README quick start and Word section 7.3 updated.
 - Problems found and how they were fixed: tested from a clean copy with PowerShell 7 on Linux (Windows-only parts simulated); opening the browser used a Windows-only option, so it was made non-critical. Not yet tried on a Windows machine.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio, who wanted a simple way to try the demo after downloading the repository as a zip.
+- Human review / changes made by the team: Requested by Rodrigo Yepes, who wanted a simple way to try the demo after downloading the repository as a zip.
 - Estimated time saved vs. manual work: 1 hour.
 
 ## 2026-12-18 — Visual redesign of the user interface
@@ -163,7 +163,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team found the interface too plain and asked for a more attractive, polished design.
 - What Claude Code generated: a new visual layer with no new dependencies: inline SVG icon set (`src/components/Icon.tsx`), initials avatars, logo mark, gradient sidebar with icons and user card, top bar with date and GitHub mode, split login page with the value proposition and one-click demo-account buttons, dashboard hero, KPI cards with icons, workforce bar and shortcut cards, avatars and progress bars in the employee list, employee detail with progress per task type, compact task actions and refreshed cards, tables, buttons and inputs. Screenshots, demo video, Word and slides regenerated.
 - Problems found and how they were fixed: axe flagged the demo-account buttons (accessible name did not contain the visible text, WCAG 2.5.3) — fixed with visually hidden text instead of `aria-label`; initials of names with brackets ("Alex Admin (Security)" → "A("), the demo password shown in capitals by an uppercase label, an unknown Tailwind shadow class and an overflowing task-actions column were caught in the screenshots and fixed. A Prisma client regenerated against a temporary copy during the launcher test broke the E2E database until it was regenerated.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio, who found the first interface too plain and asked for a more visual design.
+- Human review / changes made by the team: Requested by Rodrigo Yepes, who found the first interface too plain and asked for a more visual design.
 - Estimated time saved vs. manual work: 6–8 hours.
 
 ## 2026-12-18 — Project guide
@@ -171,7 +171,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team asked for a plain-language guide explaining how the product works and what each part does, first in Spanish for themselves and then in English in the repository.
 - What Claude Code generated: `docs/project-guide.md` (purpose, running the demo, roles, lifecycle, every page, GitHub integration, orphan alerts, audit log, security, architecture, folder map, database, tests, CI, deliverables, likely pitch questions and a glossary), linked from the README.
 - Problems found and how they were fixed: facts in the guide (audit action names, bcrypt cost, session lifetime, security headers, Docker volume) were checked against the code before publishing.
-- Human review / changes made by the team: Requested by Rodrigo Yepes Rubio (a text explaining how the project works); the team chose to publish it in English in the repository.
+- Human review / changes made by the team: Requested by Rodrigo Yepes (a text explaining how the project works); the team chose to publish it in English in the repository.
 - Estimated time saved vs. manual work: 2–3 hours.
 
 ## 2026-12-20 — Launcher made independent of PowerShell
@@ -179,7 +179,7 @@ team reviewed, decided or asked to change.
 - Task requested: the team reported that `start-demo.cmd` did not run on another person's computer after downloading the project.
 - What Claude Code generated: the launcher logic moved from `start-demo.ps1` to `scripts/start-demo.mjs` (plain Node.js, no dependencies); `start-demo.cmd` now only checks that the project was extracted and that Node.js is installed, with clear messages, and runs the Node script. README, project guide and Word user guide updated (extract the zip first, SmartScreen "Run anyway", macOS/Linux command).
 - Problems found and how they were fixed: the exact error on the other computer was not reported; the likely causes were running the file from inside the zip and PowerShell being blocked by execution policy, Smart App Control or antivirus on managed computers. Both are now avoided or explained. Tested from a clean copy: install, `.env`, demo data, build, start and admin login with the orphan alert all worked. Not yet tried on a Windows machine.
-- Human review / changes made by the team: Reported by Rodrigo Yepes Rubio: the previous launcher did not run on another person's computer; Rodrigo asked for a version that works there.
+- Human review / changes made by the team: Reported by Rodrigo Yepes: the previous launcher did not run on another person's computer; Rodrigo asked for a version that works there.
 - Estimated time saved vs. manual work: 1 hour.
 
 ## 2026-12-20 — Intermittent accessibility test fixed
@@ -192,16 +192,16 @@ team reviewed, decided or asked to change.
 
 ## 2026-12-21 — Demo presented with screenshots
 
-- Task requested: on the day of the pitch the team decided to present the demo with screenshots instead of running the application live, so that the presenter (Rodrigo Yepes Rubio) only has to talk over the slides.
+- Task requested: on the day of the pitch the team decided to present the demo with screenshots instead of running the application live, so that the presenter (Rodrigo Yepes) only has to talk over the slides.
 - What Claude Code generated: the screenshot script now continues the demo flow with Ana García (IT completes the tasks, HR offboards her, the admin opens the audit log) and saves eight cropped screenshots to `docs/screenshots/demo/`. The single "Live demo" slide became four slides (Demo 1/4 to 4/4), each with two screenshots, captions, key points, a one-sentence takeaway and speaker notes; the deck now has 16 slides and still totals 10:00. Pitch script, README, project guide and Word document updated (slide numbers, R3/R6 status, acceptance level).
 - Problems found and how they were fixed: full-page screenshots were unreadable at slide size, so the script crops each screenshot to the relevant part of the page and the slide gives each image the width it needs. The status badge text could not be located by exact text, so the script waits for the "Grant tasks (5/5 done)" heading instead.
-- Human review / changes made by the team: Decided by Rodrigo Yepes Rubio on the day of the pitch: the demo part of the deck, presented by Rodrigo, uses screenshots instead of running the application live.
+- Human review / changes made by the team: Decided by Rodrigo Yepes on the day of the pitch: the demo part of the deck, presented by Rodrigo, uses screenshots instead of running the application live.
 - Estimated time saved vs. manual work: 2 hours.
 
 ## 2026-12-21 — Pitch split into three parts
 
-- Task requested: give each team member one continuous part of the pitch, with the demo presented by Rodrigo Yepes Rubio.
-- What Claude Code generated: new presenters in the deck and the pitch script. Part 1, Javier Gómez: slides 1–5 (introduction, problem, solution, scope and planning). Part 2, Rodrigo Yepes Rubio: slides 6–11 (architecture and demo). Part 3, Gabriel Hernanz: slides 12–16 (AI pipeline, testing, lessons learned, roadmap and Q&A). Short hand-off sentences were added between parts, and the pitch script now lists the three parts with their times. The total is still 10:00.
+- Task requested: give each team member one continuous part of the pitch, with the demo presented by Rodrigo Yepes.
+- What Claude Code generated: new presenters in the deck and the pitch script. Part 1, Javier Gómez: slides 1–5 (introduction, problem, solution, scope and planning). Part 2, Rodrigo Yepes: slides 6–11 (architecture and demo). Part 3, Gabriel Hernanz: slides 12–16 (AI pipeline, testing, lessons learned, roadmap and Q&A). Short hand-off sentences were added between parts, and the pitch script now lists the three parts with their times. The total is still 10:00.
 - Problems found and how they were fixed: none; every slide still fits its target time when read aloud at 130 words per minute.
-- Human review / changes made by the team: requested by Rodrigo Yepes Rubio, who chose to present the demo.
+- Human review / changes made by the team: requested by Rodrigo Yepes, who chose to present the demo and asked to show one surname per member ("Rodrigo Yepes") everywhere.
 - Estimated time saved vs. manual work: 30 minutes.
